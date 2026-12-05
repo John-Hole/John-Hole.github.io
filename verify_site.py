@@ -14,7 +14,16 @@ ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "projects.json"
 
 FORBIDDEN_TERMS = [
-    # Excluded projects
+    # Excluded / removed projects
+    "giornalino",
+    "dealfinder",
+    "rizzo-flow",
+    "rizzo flow",
+    "libri digitali",
+    "screenshot ebook",
+    "hub young",
+    "sanoma",
+    "gb_browser",
     "streamdownload",
     "streamgrid",
     "360pallix",
@@ -66,7 +75,11 @@ def main() -> int:
     errors: list[str] = []
 
     # 1. Expected HTML files
-    html_files = [ROOT / "index.html", ROOT / "404.html"]
+    html_files = [ROOT / "index.html", ROOT / "404.html", ROOT / "chi-sono" / "index.html"]
+    for hf in list(html_files):
+        if not hf.is_file() or hf.stat().st_size < 1000:
+            errors.append(f"Missing or empty core HTML file: {hf}")
+
     for p in projects:
         page = ROOT / "projects" / p["slug"] / "index.html"
         if not page.is_file() or page.stat().st_size < 2000:
@@ -74,8 +87,16 @@ def main() -> int:
         else:
             html_files.append(page)
 
+    # Ensure no leftover stale directories inside projects/
+    expected_slugs = {p["slug"] for p in projects}
+    for d in (ROOT / "projects").iterdir():
+        if d.is_dir() and d.name not in expected_slugs:
+            errors.append(f"Stale project directory found: {d.relative_to(ROOT)}")
+
     # 2. Internal links, asset references & H1 sanity
     for html_file in html_files:
+        if not html_file.is_file():
+            continue
         content = html_file.read_text(encoding="utf-8")
         parser = LinkExtractor()
         parser.feed(content)

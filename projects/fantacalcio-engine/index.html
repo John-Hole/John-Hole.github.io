@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fantacalcio Autonomous Engine &amp; Simulator — Giovanni Buco</title>
-  <meta name="description" content="Pipeline autonoma con multi-scraper, cron ogni 15 minuti e simulatore Monte Carlo 10k+">
+  <title>Fantacalcio Assistant &amp; Simulator — Giovanni Buco</title>
+  <meta name="description" content="Motore automatico che raccoglie formazioni, simula migliaia di partite e mi avvisa prima della giornata">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
   <script>try{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}catch(e){}</script>
@@ -23,8 +23,8 @@
       </a>
       <nav aria-label="Navigazione principale">
         <ul class="nav-links">
-          <li><a href="../../index.html#always-on">Always-On Agents</a></li>
-          <li><a href="../../index.html#progetti">Progetti Principali</a></li>
+          <li><a href="../../chi-sono/index.html">Chi sono</a></li>
+          <li><a href="../../index.html#progetti">Progetti</a></li>
           <li><a href="../../index.html#archivio">Altri Progetti</a></li>
           <li><a href="../../index.html#stack">Stack</a></li>
         </ul>
@@ -44,18 +44,18 @@
         <nav class="breadcrumb" aria-label="Percorso">
           <a href="../../index.html">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="../../index.html#progetti">Sistemi Principali</a>
+          <a href="../../index.html#progetti">Progetti Principali</a>
           <span aria-hidden="true">/</span>
-          <span>Fantacalcio Autonomous Engine &amp; Simulator</span>
+          <span>Fantacalcio Assistant &amp; Simulator</span>
         </nav>
 
         <div class="card-meta">
-          <span class="pill">AI &amp; Agenti</span>
+          <span class="pill">AI &amp; Automazione</span>
           <span class="pill pill-live">Attivo via cron 15m</span>
         </div>
 
-        <h1 class="detail-title">Fantacalcio Autonomous Engine &amp; Simulator</h1>
-        <p class="detail-subtitle">Pipeline autonoma con multi-scraper, cron ogni 15 minuti e simulatore Monte Carlo 10k+</p>
+        <h1 class="detail-title">Fantacalcio Assistant &amp; Simulator</h1>
+        <p class="detail-subtitle">Motore automatico che raccoglie formazioni, simula migliaia di partite e mi avvisa prima della giornata</p>
 
         <div class="detail-actions">
           <a class="btn" href="../../index.html#progetti">← Torna ai progetti</a>
@@ -75,7 +75,7 @@
           <h2 id="arch-heading">Architettura del sistema</h2>
         </div>
         <div class="diagram-wrap">
-          <svg class="diagram-svg" viewBox="0 0 1244 134" role="img" aria-label="Diagramma architetturale di Fantacalcio Autonomous Engine &amp; Simulator">
+          <svg class="diagram-svg" viewBox="0 0 1244 134" role="img" aria-label="Diagramma architetturale di Fantacalcio Assistant &amp; Simulator">
 <defs>
 <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path>
@@ -113,7 +113,7 @@
     <section class="section" aria-labelledby="deep-dive-heading">
       <div class="container detail-columns">
         <div class="prose-block">
-          <p class="section-kicker">Analisi Tecnica</p>
+          <p class="section-kicker">Approfondimento</p>
           <h2 id="deep-dive-heading">Il problema che risolve</h2>
           <p>Le decisioni di formazione settimanali richiedono incrociare fonti eterogenee (probabili formazioni, ballottaggi, infermeria, calendario lega, regole personalizzate) con tempistiche critiche a ridosso dell&#x27;inizio giornata.</p>
 
@@ -122,14 +122,14 @@
             <li>Multi-Source Scraping Resiliente: 5 moduli dedicati acquisiscono rose, statistiche, probabili formazioni, bollettini infermeria e calendario Serie A salvando snapshot storici in SQLite (13 tabelle).</li><li>Modello Statistico &amp; Simulatore Monte Carlo: simulator.py calcola Fixture Difficulty Rating (FDR), confronta i moduli tattici e lancia 10.000+ simulazioni Monte Carlo per stimare distribuzioni di probabilità e punteggi attesi.</li><li>Pipeline Multi-Modalità: pipeline.py supporta esecuzioni full, weekly (giovedì/venerdì), prematch (check a -2h e -1h) e postmatch.</li><li>Scheduler Autonomo &amp; Dashboard: cron ogni 15 minuti con lock flock (scheduler_tick.py), genera automaticamente dashboard.html statica e lancia notifiche solo quando cambia una soglia critica.</li>
           </ol>
 
-          <h2>Scelte ingegneristiche &amp; guardrails</h2>
+          <h2>Scelte ingegneristiche &amp; dettagli tecnici</h2>
           <ul class="decision-list">
             <li>Lock di sistema flock sugli script cron per evitare sovrapposizioni in caso di rete lenta.</li><li>Separazione tra raccolta grezza (data/snapshots, raw JSON), normalizzazione team_map.py e motore di simulazione pura.</li><li>Architettura event-driven per la modalità prematch: silenzio durante la settimana, massima frequenza sotto deadline.</li>
           </ul>
         </div>
 
         <div>
-          <p class="section-kicker">Evidenze dal Codice</p>
+          <p class="section-kicker">Sotto il cofano</p>
           <h2 class="evidence-heading">Moduli e file chiave</h2>
           <table class="evidence-table">
             <thead>
@@ -142,7 +142,7 @@
 
           <p class="section-kicker stack-kicker">Stack Tecnologico</p>
           <div class="tag-row">
-            <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Cron + flock</span><span class="tag">HTML Generator</span>
+            <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Cron + flock</span><span class="tag">HTML Dashboard</span>
           </div>
         </div>
       </div>
@@ -155,11 +155,11 @@
         <div class="pager-grid">
           <a class="pager-link" href="../second-brain-jarvis/index.html">
             <span class="pager-dir">← Progetto precedente</span>
-            <span class="pager-name">Personal Jarvis &amp; Multi-Agent Second Brain</span>
+            <span class="pager-name">Personal Jarvis &amp; Second Brain</span>
           </a>
           <a class="pager-link pager-link--next" href="../banco-alimentare-vision/index.html">
             <span class="pager-dir">Progetto successivo →</span>
-            <span class="pager-name">Banco Alimentare — AI Vision &amp; Scanner WIA</span>
+            <span class="pager-name">Banco Alimentare — Scanner &amp; AI Vision</span>
           </a>
         </div>
       </div>
@@ -168,13 +168,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Giovanni Buco</strong> · AI Systems &amp; Always-On Agents Builder
-        <p class="footer-note">Sito statico zero-dipendenze · Metriche verificate dal codice reale · Dati sensibili anonimizzati</p>
+        <strong>Giovanni Buco</strong> · Studente di Informatica &amp; Builder
+        <p class="footer-note">Portfolio personale · Dati sensibili anonimizzati</p>
       </div>
       <div class="footer-links">
+        <a href="../../chi-sono/index.html">Chi sono</a>
         <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
         <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) ↗</a>
-        <a href="../../index.html#progetti">Tutti i progetti</a>
       </div>
     </div>
   </footer>

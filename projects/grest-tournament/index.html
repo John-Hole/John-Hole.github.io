@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GREST — Sistema Gestione Torneo — Giovanni Buco</title>
-  <meta name="description" content="Applicazione full-stack Node.js per tornei estivi con classifica live, bonus/malus e pannello admin">
+  <meta name="description" content="Web app PWA full-stack Next.js 16 per tornei multi-giorno a 6 squadre con classifica live, bonus/malus e oltre 18 API">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
   <script>try{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}catch(e){}</script>
@@ -23,8 +23,8 @@
       </a>
       <nav aria-label="Navigazione principale">
         <ul class="nav-links">
-          <li><a href="../../index.html#always-on">Always-On Agents</a></li>
-          <li><a href="../../index.html#progetti">Progetti Principali</a></li>
+          <li><a href="../../chi-sono/index.html">Chi sono</a></li>
+          <li><a href="../../index.html#progetti">Progetti</a></li>
           <li><a href="../../index.html#archivio">Altri Progetti</a></li>
           <li><a href="../../index.html#stack">Stack</a></li>
         </ul>
@@ -51,18 +51,18 @@
 
         <div class="card-meta">
           <span class="pill">GREST &amp; Eventi</span>
-          <span class="pill">Usato dal vivo</span>
+          <span class="pill pill-live">Funzionante · Next.js 16</span>
         </div>
 
         <h1 class="detail-title">GREST — Sistema Gestione Torneo</h1>
-        <p class="detail-subtitle">Applicazione full-stack Node.js per tornei estivi con classifica live, bonus/malus e pannello admin</p>
+        <p class="detail-subtitle">Web app PWA full-stack Next.js 16 per tornei multi-giorno a 6 squadre con classifica live, bonus/malus e oltre 18 API</p>
 
         <div class="detail-actions">
           <a class="btn btn-primary" href="https://github.com/John-Hole/GREST" target="_blank" rel="noopener noreferrer">Codice su GitHub ↗</a><a class="btn" href="../../index.html#progetti">← Torna ai progetti</a>
         </div>
 
         <div class="kpi-strip">
-          <div class="kpi-box"><div class="kpi-box-val">Node.js</div><div class="kpi-box-lbl">Full-stack self-hosted</div></div><div class="kpi-box"><div class="kpi-box-val">Live</div><div class="kpi-box-lbl">Classifica e bonus/malus</div></div><div class="kpi-box"><div class="kpi-box-val">1-Clic</div><div class="kpi-box-lbl">Avvio immediato in LAN</div></div>
+          <div class="kpi-box"><div class="kpi-box-val">18+ API</div><div class="kpi-box-lbl">Endpoint Next.js 16 App Router</div></div><div class="kpi-box"><div class="kpi-box-val">6 Squadre</div><div class="kpi-box-lbl">Round-robin &amp; bonus/malus</div></div><div class="kpi-box"><div class="kpi-box-val">PWA</div><div class="kpi-box-lbl">React 19 + Chart.js + SQLite</div></div>
         </div>
         
       </div>
@@ -83,24 +83,23 @@
 </defs>
 <rect x="14" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.5"></rect>
 <text x="26" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">01</text>
-<text x="26" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">Avvio 1-Clic Node.js</text>
-<text x="26" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Server locale http://3000</text>
+<text x="26" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">PWA Next.js 16 + React 19</text>
+<text x="26" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Classifica &amp; grafici Chart.js</text>
 <line x1="234" y1="67" x2="258" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
 <rect x="264" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.5"></rect>
 <text x="276" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">02</text>
-<text x="276" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">API Gestione Torneo</text>
-<text x="276" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Partite, squadre, bonus/malus</text>
+<text x="276" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">18+ API App Router</text>
+<text x="276" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Validazione Zod + JWT (jose)</text>
 <line x1="484" y1="67" x2="508" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
 <rect x="514" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.5"></rect>
 <text x="526" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">03</text>
-<text x="526" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">Area Admin Protetta</text>
-<text x="526" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Inserimento rapido risultati</text>
+<text x="526" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">SQLite / Turso (@libsql)</text>
+<text x="526" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Partite, 6 squadre, bonus/malus</text>
 <line x1="734" y1="67" x2="758" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
 <rect x="764" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.5"></rect>
 <text x="776" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">04</text>
-<text x="776" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">Classifica &amp; Calendario</text>
-<text x="776" y="70" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">Live</text>
-<text x="776" y="87" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Vista pubblico &amp; proiettore</text>
+<text x="776" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">Tooling Python &amp; .bat</text>
+<text x="776" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Round-robin &amp; gestione rapida</text>
 </svg>
         </div>
       </div>
@@ -109,36 +108,36 @@
     <section class="section" aria-labelledby="deep-dive-heading">
       <div class="container detail-columns">
         <div class="prose-block">
-          <p class="section-kicker">Analisi Tecnica</p>
+          <p class="section-kicker">Approfondimento</p>
           <h2 id="deep-dive-heading">Il problema che risolve</h2>
-          <p>Durante un torneo estivo con decine di ragazzi, fogli volanti e classifiche aggiornate a fine giornata creano confusione continua su punteggi, spareggi e calendario.</p>
+          <p>Durante un torneo estivo multi-giorno con 6 squadre e decine di ragazzi, fogli volanti e classifiche aggiornate a mano creano confusione su punteggi, spareggi e calendario.</p>
 
           <h2>Come funziona passo dopo passo</h2>
           <ol class="step-list">
-            <li>Server Locale Zero-Config: avviabile con doppio clic tramite script .bat (AVVIA_SERVER.bat) anche senza connessione internet sul PC dell&#x27;oratorio.</li><li>Classifica Live &amp; Bonus/Malus: l&#x27;area admin registra risultati e punti extra di gioco/comportamento, aggiornando istantaneamente classifica e grafici.</li><li>Separazione Ruoli: vista pubblica leggibile da telefono/proiettore e pannello amministratore protetto da accesso dedicato.</li>
+            <li>Stack Full-Stack Moderno (Next.js 16 + React 19 + PWA): oltre 18 endpoint API in App Router con validazione Zod e grafici interattivi Chart.js.</li><li>Database &amp; Autenticazione: persistenza su SQLite/Turso (@libsql/client) con autenticazione JWT (jose, bcryptjs) per distinguere operatore, admin e vista pubblica.</li><li>Generatore Round-Robin &amp; Operatività: script Python di supporto per generare calendari bilanciati e lanciare o resettare rapidamente l&#x27;ambiente in oratorio.</li>
           </ol>
 
-          <h2>Scelte ingegneristiche &amp; guardrails</h2>
+          <h2>Scelte ingegneristiche &amp; dettagli tecnici</h2>
           <ul class="decision-list">
-            <li>Progettato per funzionare su LAN locale senza dipendere dal Wi-Fi esterno durante gli eventi estivi.</li><li>Strumenti operativi completi di backup/reset per preparare rapidamente una nuova edizione.</li>
+            <li>Oltre 18 API dedicate e schema validato con Zod per evitare inserimenti incoerenti durante la frenesia del torneo.</li><li>Supporto sia a server locale self-hosted per l&#x27;oratorio sia a database Turso/libSQL.</li>
           </ul>
         </div>
 
         <div>
-          <p class="section-kicker">Evidenze dal Codice</p>
+          <p class="section-kicker">Sotto il cofano</p>
           <h2 class="evidence-heading">Moduli e file chiave</h2>
           <table class="evidence-table">
             <thead>
               <tr><th>Modulo / File</th><th>Responsabilità</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>Grest/ &amp; frontend/</code></td><td>Server Node.js, logiche torneo e interfaccia grafica classifica</td></tr><tr><td><code>AVVIA_SERVER.bat &amp; RESET_DB.bat</code></td><td>Automazione avvio e manutenzione per animatori non tecnici</td></tr>
+              <tr><td><code>frontend/app/api (18+ endpoint)</code></td><td>API Next.js validate con Zod per partite, classifica e bonus/malus</td></tr><tr><td><code>tournament.db (@libsql/client) + JWT</code></td><td>Persistenza SQLite/Turso e autenticazione admin/operatore</td></tr><tr><td><code>execution/ &amp; AVVIA_SERVER.bat</code></td><td>Generatore round-robin Python e script di avvio rapido</td></tr>
             </tbody>
           </table>
 
           <p class="section-kicker stack-kicker">Stack Tecnologico</p>
           <div class="tag-row">
-            <span class="tag">Node.js</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Local Server</span><span class="tag">Admin Panel</span>
+            <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">SQLite / Turso</span><span class="tag">JWT / Zod</span><span class="tag">Chart.js</span><span class="tag">PWA</span>
           </div>
         </div>
       </div>
@@ -149,13 +148,13 @@
     <section class="section" aria-label="Navigazione tra progetti">
       <div class="container">
         <div class="pager-grid">
-          <a class="pager-link" href="../dealfinder-cli/index.html">
+          <a class="pager-link" href="../pluviometro-esp32/index.html">
             <span class="pager-dir">← Progetto precedente</span>
-            <span class="pager-name">DealFinder — Agent-Ready Price Comparator</span>
+            <span class="pager-name">Pluviometro &amp; Sensori IoT ESP32</span>
           </a>
           <a class="pager-link pager-link--next" href="../realmong-us/index.html">
             <span class="pager-dir">Progetto successivo →</span>
-            <span class="pager-name">Realmong Us — Live Multiplayer Platform</span>
+            <span class="pager-name">Realmong Us — Live Multiplayer</span>
           </a>
         </div>
       </div>
@@ -164,13 +163,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Giovanni Buco</strong> · AI Systems &amp; Always-On Agents Builder
-        <p class="footer-note">Sito statico zero-dipendenze · Metriche verificate dal codice reale · Dati sensibili anonimizzati</p>
+        <strong>Giovanni Buco</strong> · Studente di Informatica &amp; Builder
+        <p class="footer-note">Portfolio personale · Dati sensibili anonimizzati</p>
       </div>
       <div class="footer-links">
+        <a href="../../chi-sono/index.html">Chi sono</a>
         <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
         <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) ↗</a>
-        <a href="../../index.html#progetti">Tutti i progetti</a>
       </div>
     </div>
   </footer>

@@ -2,161 +2,144 @@
   "site_meta": {
     "name": "Giovanni Buco",
     "handle": "John-Hole",
-    "role": "AI Systems & Always-On Agents Builder",
-    "tagline": "Sistemi multi-agente, orchestrazione asincrona e software che gira davvero 24/7.",
-    "intro": "Progetto e mando in produzione agenti autonomi stateful, pipeline AI Vision e automazioni end-to-end su Raspberry Pi Linux ARM64, desktop Windows e web app. Sotto il cofano di ogni progetto: state guard deterministici, SQLite WAL/FTS5, test automatici e zero fuffa.",
+    "role": "Studente di Informatica & Builder",
+    "tagline": "Ciao, sono Giovanni. Costruisco software, agenti AI e automazioni per problemi veri.",
+    "intro": "Ho 17 anni, studio Informatica a Perugia e nel tempo libero progetto sistemi che uso davvero ogni giorno: assistenti personali, agenti autonomi sul mio Raspberry Pi acceso 24/7, app per il volontariato, hardware su ESP32 e strumenti per la scuola e gli eventi dal vivo. Qui trovi chi sono e quello che ho costruito finora.",
     "github_url": "https://github.com/John-Hole",
     "email": "giovannibuco2020@gmail.com",
     "hero_metrics": [
       {
-        "value": "65k+",
-        "label": "Righe di codice first-party",
-        "detail": "Python, TypeScript, JS e SQLite su sistemi reali"
-      },
-      {
-        "value": "5 / 5",
-        "label": "Primitive Always-On Agents",
-        "detail": "Inbox, Timers, Memory, Guardrails, Outbox testate"
-      },
-      {
-        "value": "56",
-        "label": "Test automatici pytest",
-        "detail": "Su state guard, pre-send gate e fisica paper-trading"
+        "value": "19",
+        "label": "Progetti nel portfolio",
+        "detail": "Tra AI, app usate sul campo, hardware ESP32 e web"
       },
       {
         "value": "24 / 7",
-        "label": "Homelab Linux ARM64 attivo",
-        "detail": "Systemd, cron con flock, Docker, MQTT e tunnel"
+        "label": "Raspberry Pi a casa",
+        "detail": "Il mio piccolo server dove girano script e agenti"
+      },
+      {
+        "value": "AI + HW",
+        "label": "Agenti, Vision & Embedded",
+        "detail": "Python, Next.js, C++/ESP32, smartwatch Zepp OS e Vision AI"
+      },
+      {
+        "value": "Sul campo",
+        "label": "Costruiti per essere usati",
+        "detail": "Volontariato, scuola, sport, bollette e campi estivi"
       }
     ],
+    "about_preview": [
+      {
+        "title": "Builder pratico",
+        "text": "Parto quasi sempre da un problema concreto mio o di chi mi sta intorno e costruisco uno strumento vero per risolverlo, imparando sul campo."
+      },
+      {
+        "title": "AI, Automazioni & Homelab",
+        "text": "Ho un Raspberry Pi sempre acceso dove sperimento con agenti AI, automazioni giornaliere, scraping dati e integrazioni con servizi reali."
+      },
+      {
+        "title": "Hardware, Sport & Comunità",
+        "text": "Metto le mani su ESP32, stampanti 3D, smartwatch e PC Windows, oltre a correre, giocare a tennis, fare scout e volontariato."
+      }
+    ],
+    "about_page": {
+      "subtitle": "17 anni, studente di Informatica all'ITTS \"A. Volta\" di Perugia, smanettone curioso con un debole per l'AI applicata, l'hardware e i progetti che funzionano davvero.",
+      "story_paragraphs": [
+        "Ho iniziato a scrivere codice 3-4 anni fa costruendo i miei primi siti web quasi per gioco, provando a fare piccole interfacce responsive e pagine interattive. Da lì non ho più smesso di smanettare: ogni volta che mi trovavo davanti a qualcosa di noioso, ripetitivo o scomodo, provavo a costruirmi uno strumento su misura.",
+        "Oggi passo volentieri da un'app desktop usata davvero dai volontari durante la Colletta Alimentare (con scanner fisico, Excel e AI Vision a cascata) a firmware su ESP32-CAM, app per smartwatch Amazfit, controlli hardware USB/SMBus su Windows e agenti autonomi che girano 24/7 sul mio Raspberry Pi.",
+        "Mi piace capire come funzionano le cose sotto il cofano e trasformare un'idea in qualcosa di concreto in poco tempo: meno teoria astratta, più prototipi che girano davvero e migliorano col tempo."
+      ],
+      "setup_items": [
+        {
+          "title": "Homelab Linux (Raspberry Pi ARM64)",
+          "detail": "Un piccolo server acceso 24/7 dove girano agenti autonomi, sync automatici, database locali SQLite, container Docker e tunnel sicuri."
+        },
+        {
+          "title": "Ecosistema AI pratico",
+          "detail": "Lavoro ogni giorno con modelli e tool AI (Claude, Gemini, OpenRouter, Vision AI a cascata, orchestrazione multi-agente e integrazioni API)."
+        },
+        {
+          "title": "Hardware, Embedded & Low-Level",
+          "detail": "Microcontrollori ESP32 / ESP32-CAM, mini-app per smartwatch Zepp OS, scanner fisici WIA, stampante 3D Bambu Lab A1 convertita in pen plotter e controlli USB HID / SMBus e PowerShell su Windows."
+        }
+      ],
+      "life_items": [
+        {
+          "title": "Corsa & Tennis",
+          "detail": "Mezzofondista appassionato (PB 5 km 18:26, 10 km 37:49) e tennista: proprio l'esigenza di incastrare allenamenti, sonno e studio mi ha spinto a creare il mio Second Brain e persino un cronometro su misura su smartwatch."
+        },
+        {
+          "title": "Scout, GREST & Volontariato",
+          "detail": "Animazione estiva e Colletta Alimentare del Banco Alimentare: la miglior palestra per creare software semplice che chiunque riesca ad usare al primo clic."
+        },
+        {
+          "title": "Collaborazioni & Startup",
+          "detail": "Cerco sfide concrete in cui mettermi alla prova, imparare velocemente da persone più esperte e dare una mano reale costruendo prototipi e strumenti funzionanti."
+        }
+      ]
+    },
     "stack_matrix": [
       {
-        "group": "AI, Agenti & Harnesses",
+        "group": "AI, Agenti & Vision",
         "items": [
-          "Claude Code & Multi-Subagent Orchestration",
-          "Gemini API, Vision & Omni Flash",
-          "Hermes Agent, Antigravity & MCP",
-          "Custom Agent Skills modulari (Markdown + CLI)",
-          "Anti-Sycophancy Challenger & Evals (JSONL)",
-          "Pre-Send Quality Gate deterministico"
+          "Claude, Gemini & OpenRouter (multi-provider)",
+          "Orchestrazione multi-agente & sub-agenti",
+          "Vision AI a cascata con arbitri deterministici",
+          "Anti-Sycophancy Skeptic & Evals (JSONL)",
+          "Pre-Send Quality Gate deterministico",
+          "MCP, Antigravity, Hermes & Skill modulari"
         ]
       },
       {
-        "group": "Backend, Data & Testing",
+        "group": "Backend, Data & Web",
         "items": [
-          "Python 3.13 / 3.14 (stdlib + Pydantic)",
-          "SQLite WAL + Full-Text Search (FTS5)",
-          "pytest & unittest (56+ test automatici)",
-          "NumPy & Pandas (simulazioni Monte Carlo)",
-          "Node.js & Firebase Realtime Database",
-          "XML/CSV Open Data & Web Scraping resiliente"
+          "Python 3.11–3.14 (Pydantic, FastAPI/Flask, NumPy)",
+          "SQLite WAL + Full-Text Search (FTS5) & Turso",
+          "Next.js 16, React 19, TypeScript & Prisma",
+          "Node.js, Firebase Auth & Realtime Database",
+          "pytest & unittest (decine di test automatici)",
+          "HTML5 / CSS3 / JS Vanilla & PWA Offline-First"
         ]
       },
       {
-        "group": "Frontend, Vision & Hardware",
+        "group": "Hardware, Embedded & Desktop",
         "items": [
-          "HTML5 / CSS3 moderno / JS vanilla (zero-bloat)",
-          "PWA Offline-First & Service Worker",
-          "Next.js & TypeScript",
-          "Windows WIA Scanner + Excel OpenPyXL",
-          "PyMuPDF Bézier Extraction & G-code 3MF",
-          "Design System accessibili (WCAG AA)"
+          "C++ / Arduino su ESP32 & ESP32-CAM (OV2640)",
+          "Zepp OS Mini Program API v3.0 (Smartwatch)",
+          "USB HID & SMBus diretto + PowerShell Windows",
+          "CustomTkinter, OpenCV, PyMuPDF & Windows WIA",
+          "G-code / .3mf, curve di Bézier & CAD STL/STEP",
+          "Excel Automation (openpyxl / pywin32)"
         ]
       },
       {
         "group": "Ops, Infrastruttura & Integrazioni",
         "items": [
-          "Raspberry Pi Linux ARM64 (systemd + cron/flock)",
-          "Docker, Portainer & Mosquitto MQTT",
+          "Raspberry Pi Linux ARM64 24/7 (systemd + cron/flock)",
+          "Docker, Portainer, Mosquitto MQTT",
           "Cloudflare Tunnel & Tailscale Mesh",
-          "Google Calendar / Drive / Gmail API",
+          "Google Calendar / Drive / Gmail & Trello API",
           "Intervals.icu, Strava & Registro Spaggiari",
-          "GitHub Actions & GitHub Pages"
+          "Vercel & GitHub Pages"
         ]
       }
     ]
   },
-  "always_on_primitives": [
-    {
-      "id": "event-inbox",
-      "tab_label": "1. Event Inbox",
-      "title": "Event Inbox — Acquisizione Durabile e Asincrona",
-      "theory": "Un agente always-on resta a riposo a costo zero e si sveglia solo su trigger concreti (webhook, email, anomalie, cron), accodandoli in sicurezza senza race condition.",
-      "implementation": "In Business Brain v2 ogni email in ingresso, segnale o anomalia finisce come evento JSON nella coda su disco INBOX/events/, gestita in FIFO atomico con lock di processo (flock) prima del triage.",
-      "modules": [
-        "engine/event_triage.py (triage FIFO + logging conversazionale)",
-        "scripts/inbox_sync.py (sync email sicuro con whitelist)",
-        "b2b_agency_project/engine/daily_price_collector.py (emit_anomaly_event)",
-        "INBOX/events/ -> INBOX/processed/"
-      ],
-      "project_slug": "business-brain"
-    },
-    {
-      "id": "timers",
-      "tab_label": "2. Timers",
-      "title": "Timers & Schedules — Routine e Follow-Up Dinamici",
-      "theory": "Oltre ai cron fissi, l'agente deve poter schedulare sveglie one-shot e controlli di staleness per riprendere task a distanza di ore o giorni.",
-      "implementation": "Store persistente timers.json con API deterministiche (add_timer, cancel_timer, fire_due_timers), discovery scheduler per opportunità ferme, demoni systemd 24/7 (paper_lab) e cron protetti da flock ogni 15 minuti.",
-      "modules": [
-        "engine/state_guard.py (add_timer / fire_due_timers)",
-        "engine/discovery_scheduler.py (find_stale_opportunities)",
-        "systemd: business-weekly-test.service (arena 24/7)",
-        "cron + flock: Fantacalcio (15m), Second Brain & ARERA (daily)"
-      ],
-      "project_slug": "business-brain"
-    },
-    {
-      "id": "memory",
-      "tab_label": "3. Memory",
-      "title": "Memory — Indice Snello + Archivi Profondi Validati",
-      "theory": "Separare un piccolo indice di contesto sempre carico dai repository completi evita il context bloat e mantiene la continuità tra sessioni.",
-      "implementation": "Ogni workspace usa un manuale compatto (AGENTS.md) + BRIEF.md pre-calcolato; sotto, SQLite WAL + FTS5 (1.203 chunk nel Second Brain) e store JSON validati con Pydantic dove state_guard impedisce cancellazioni silenziose.",
-      "modules": [
-        "brain/_generated/BRIEF.md + corse.db (SQLite WAL + FTS5)",
-        "engine/state_guard.py (Pydantic validator + anti-deletion guard)",
-        "engine/state_guard.py (compact_conversation_log + snapshot)",
-        "memory/heuristics.json + run_evals.jsonl (34 run valutate)"
-      ],
-      "project_slug": "second-brain-jarvis"
-    },
-    {
-      "id": "permissions",
-      "tab_label": "4. Permissions",
-      "title": "Permissions & Guardrails — Isolamento e Approvazioni",
-      "theory": "Un agente autonomo che gira da solo ha bisogno di confini rigidi su credenziali, budget API e azioni irreversibili o esterne.",
-      "implementation": "Azioni sensibili messe in coda dentro OUTBOX/pending_approvals/ (propose_approval / decide_approval), budget token controllato da quota_guard.py, utente OS isolato per esecuzioni autonome e verifica SPF/DKIM in ingresso.",
-      "modules": [
-        "OUTBOX/pending_approvals/ + memory/approvals.json",
-        "scripts/quota_guard.py + state/quota_ledger.json",
-        "scripts/fix_system_permissions.sh (isolamento utente dedicato)",
-        "Whitelist mittenti con verifica SPF/DKIM prima del triage"
-      ],
-      "project_slug": "business-brain"
-    },
-    {
-      "id": "outbox",
-      "tab_label": "5. Outbox",
-      "title": "Outbox — Consegna Deliberata e Quality Gate",
-      "theory": "L'agente non deve spammare l'utente né inviare output incompleti o accomodanti: decide se e quando interrompere e valida il messaggio prima dell'invio.",
-      "implementation": "Prima che esca qualsiasi email o report interviene pre_send_gate.py: gate deterministico che blocca placeholder (TODO/TBD), frasi sycophantic ('funziona al 100%'), gergo superfluo e supporta report compatti nei giorni senza novità.",
-      "modules": [
-        "engine/pre_send_gate.py (evaluate_report deterministico)",
-        "DAILY_QUIET_SECTIONS (anti notification-fatigue)",
-        "scripts/mailer.py (consegna solo dopo gate PASS)",
-        "tests/test_pre_send_gate.py & test_always_on_primitives.py"
-      ],
-      "project_slug": "business-brain"
-    }
-  ],
   "projects": [
     {
       "slug": "business-brain",
       "title": "Business Brain v2 + Paper Lab",
-      "subtitle": "Piattaforma autonoma multi-agente con primitive Always-On, Meta-Coach e arena paper-trading 24/7",
+      "subtitle": "Assistente autonomo 24/7 che ricerca idee di micro-business, esegue simulazioni di trading su dati reali e verifica ogni report prima di spedirlo",
       "tier": "flagship",
-      "category": "AI & Agenti",
+      "category": "AI & Automazione",
       "status": "In produzione 24/7",
-      "card_summary": "Sistema multi-agente always-on in Python (~37.6k LOC, 56 test pytest) con orchestratore a fasi, Anti-Sycophancy Skeptic, Quality Gate pre-invio, Meta-Coach settimanale e laboratorio trading 24/7 via systemd.",
+      "card_summary": "Un hub autonomo che gira 24/7 sul mio Raspberry Pi per ricercare opportunità, testare idee di micro-business e far girare strategie di trading simulato su dati reali, con controlli automatici che verificano ogni report prima di inviarmelo via email.",
+      "card_highlights": [
+        "Analizza ogni giorno idee B2B e strategie su dati reali",
+        "Un agente 'scettico' ricontrolla le proposte per smontare errori",
+        "Arena paper-trading 24/7 con 7 strategie e 56 test automatici"
+      ],
       "problem": "Gli agenti autonomi lasciati in esecuzione su cicli giornalieri tendono a perdere stato, degradare il contesto, diventare eccessivamente ottimisti (sycophancy) e inviare report pieni di fuffa o dati inventati.",
       "how_it_works": [
         "Event Triage & Inbox FIFO: acquisisce email e segnali asincroni dentro INBOX/events/ con file lock, li valida per mittente e li accoda in ordine deterministico.",
@@ -192,18 +175,18 @@
         {"value": "34", "label": "Run cognitive evals tracciate"},
         {"value": "7", "label": "Strategie paper-trading 24/7"}
       ],
-      "tech_stack": ["Python 3.13", "Pydantic", "pytest", "SQLite WAL", "systemd", "Claude & Gemini", "flock"],
+      "tech_stack": ["Python 3.13", "Pydantic", "pytest", "SQLite WAL", "systemd", "Claude & Gemini"],
       "github_url": "",
       "live_url": ""
     },
     {
       "slug": "second-brain-jarvis",
-      "title": "Personal Jarvis & Multi-Agent Second Brain",
-      "subtitle": "Assistente personale e coach atletico con 5 sub-agenti, SQLite FTS5 e sync API automatici",
+      "title": "Personal Jarvis & Second Brain",
+      "subtitle": "Il mio assistente personale per incastrare corsa, tennis, sonno, calendario e scuola in un unico posto",
       "tier": "flagship",
-      "category": "AI & Agenti",
+      "category": "AI & Automazione",
       "status": "Attivo ogni giorno",
-      "card_summary": "Ecosistema operativo personale (~7.1k LOC Python) con 5 sub-agenti specializzati, indice istantaneo pre-calcolato (BRIEF.md), ricerca full-text SQLite FTS5 su 1.203 chunk e sync cron multi-API.",
+      "card_summary": "Il mio assistente personale quotidiano: mette insieme allenamenti di corsa e tennis, sonno, calendario, scuola e appunti in un unico posto, preparandomi ogni giorno il riepilogo pronto all'uso senza dover cercare nulla a mano.",
       "problem": "Coordinare preparazione atletica (corsa/tennis), recupero fisiologico (HRV/sonno), scuola e calendario senza far esplorare decine di file agli agenti AI ad ogni turno (risparmiando tempo e token).",
       "how_it_works": [
         "Pre-Computed Context Loading: invece di fare esplorare il filesystem, l'optimizer genera brain/_generated/BRIEF.md con pronto stato, metrica recupero, agenda 48h e note recenti.",
@@ -236,18 +219,18 @@
         {"value": "5", "label": "Sub-agenti orchestrati"},
         {"value": "4", "label": "Integrazioni API via cron"}
       ],
-      "tech_stack": ["Python", "SQLite WAL + FTS5", "Google Calendar API", "Intervals.icu", "Strava API", "Subagents"],
+      "tech_stack": ["Python", "SQLite FTS5", "Google Calendar API", "Intervals.icu", "Strava API", "Subagents"],
       "github_url": "",
       "live_url": ""
     },
     {
       "slug": "fantacalcio-engine",
-      "title": "Fantacalcio Autonomous Engine & Simulator",
-      "subtitle": "Pipeline autonoma con multi-scraper, cron ogni 15 minuti e simulatore Monte Carlo 10k+",
+      "title": "Fantacalcio Assistant & Simulator",
+      "subtitle": "Motore automatico che raccoglie formazioni, simula migliaia di partite e mi avvisa prima della giornata",
       "tier": "flagship",
-      "category": "AI & Agenti",
+      "category": "AI & Automazione",
       "status": "Attivo via cron 15m",
-      "card_summary": "Sistema decisionale autonomo (~7.3k LOC Python, 13 tabelle SQLite) che raccoglie probabili formazioni e infortuni, simula i matchup con 10.000+ iterazioni Monte Carlo, genera dashboard HTML e invia alert pre-partita.",
+      "card_summary": "Un assistente automatico per il Fantacalcio che controlla probabili formazioni, infortuni e calendario, simula migliaia di scenari possibili per suggerirmi la formazione migliore e mi avvisa prima che inizi la giornata.",
       "problem": "Le decisioni di formazione settimanali richiedono incrociare fonti eterogenee (probabili formazioni, ballottaggi, infermeria, calendario lega, regole personalizzate) con tempistiche critiche a ridosso dell'inizio giornata.",
       "how_it_works": [
         "Multi-Source Scraping Resiliente: 5 moduli dedicati acquisiscono rose, statistiche, probabili formazioni, bollettini infermeria e calendario Serie A salvando snapshot storici in SQLite (13 tabelle).",
@@ -279,61 +262,61 @@
         {"value": "10.000+", "label": "Iterazioni Monte Carlo / run"},
         {"value": "15 min", "label": "Frequenza tick con flock"}
       ],
-      "tech_stack": ["Python", "SQLite", "NumPy", "Pandas", "Cron + flock", "HTML Generator"],
+      "tech_stack": ["Python", "SQLite", "NumPy", "Pandas", "Cron + flock", "HTML Dashboard"],
       "github_url": "",
       "live_url": ""
     },
     {
       "slug": "banco-alimentare-vision",
-      "title": "Banco Alimentare — AI Vision & Scanner WIA",
-      "subtitle": "Software desktop con scanner fisico, estrazione AI Vision a cascata e validazione matematica per il volontariato",
+      "title": "Banco Alimentare — Scanner & AI Vision",
+      "subtitle": "App desktop Windows usata davvero dai volontari per digitalizzare in Excel le schede della Colletta Alimentare",
       "tier": "flagship",
-      "category": "Hardware & Vision",
+      "category": "Hardware & Embedded",
       "status": "Usato sul campo · v4.3",
-      "card_summary": "Applicazione desktop Windows costruita per la Giornata Nazionale della Colletta Alimentare: acquisisce moduli cartacei da scanner ADF/WIA, estrae i dati con AI Vision a cascata, verifica le somme algebriche e scrive direttamente nei file Excel gestionali.",
+      "card_summary": "Un programma per PC Windows usato davvero dai volontari durante la Colletta Alimentare: scansiona le schede cartacee, legge automaticamente i numeri con l'AI, ricontrolla le somme per evitare errori e compila da solo il file Excel finale.",
       "problem": "Durante la Colletta Alimentare centinaia di schede corriere cartacee (MOD. A) compilate a mano devono essere trascritte in Excel in poche ore senza errori di somma o battitura, da volontari non tecnici.",
       "how_it_works": [
-        "Bootstrap 1-Clic Zero Competenze Tecniche: lo script AVVIA_BANCO_ALIMENTARE.bat configura ambiente e dipendenze al primo lancio e apre subito l'interfaccia grafica.",
-        "Acquisizione Hardware Diretta: modulo WIA (Windows Image Acquisition) che pilota scanner ADF multi-pagina o piano vetro direttamente dall'app, oltre all'import di file esistenti.",
-        "AI Vision Extraction a Cascata: modelli Vision analizzano le tabelle compilate a mano seguendo un prompt strutturato per estrarre categorie, colli e pesi.",
-        "Validazione Deterministica + Output Excel: prima di scrivere il file Excel gestionale (MOD. A), il motore verifica matematicamente righe, totali e coerenza segnalando eventuali discrepanze da correggere in UI."
+        "Acquisizione Hardware Diretta (WIA + PDF/Immagini): pilota scanner fisici ADF multi-pagina o piano vetro via pywin32/WIA e pre-processa le scansioni con OpenCV, Pillow e PyMuPDF.",
+        "Architettura AI Vision a Cascata a 3 Livelli: combina Gemini (via google-genai) e fallback multi-modello via OpenRouter per leggere tabelle manoscritte, codici e pesi con alta affidabilità.",
+        "Arbitro Matematico & Fuzzy Matching: valida automaticamente le somme di riga e colonna prima del salvataggio e abbina i punti vendita su un elenco di 399 supermercati.",
+        "Output Excel & Workflow Volontari: aggiorna direttamente i fogli Excel gestionali (openpyxl), integra Trello per il tracciamento e si avvia con 1 clic da AVVIA_BANCO_ALIMENTARE.bat."
       ],
       "architecture_nodes": [
-        {"label": "Scanner ADF / WIA", "sub": "Acquisizione hardware diretta"},
-        {"label": "AI Vision a Cascata", "sub": "Estrazione strutturata MOD. A"},
-        {"label": "Validatore Matematico", "sub": "Controllo somme & anomalie"},
-        {"label": "UI Revisione Rapida", "sub": "Conferma operatore umano"},
-        {"label": "Scrittura Excel Master", "sub": "Compilazione automatica"}
+        {"label": "Scanner WIA + OpenCV", "sub": "Acquisizione ADF/PDF & pulizia"},
+        {"label": "Vision AI a 3 Livelli", "sub": "Gemini + OpenRouter fallback"},
+        {"label": "Arbitro Matematico", "sub": "Somme + 399 supermercati"},
+        {"label": "UI CustomTkinter", "sub": "Revisione rapida volontari"},
+        {"label": "Excel + Trello + GitHub", "sub": "Aggiornamento MOD. A & v4.3"}
       ],
       "engineering_decisions": [
-        "Human-in-the-loop guidato dalla matematica: l'AI estrae, ma la validazione deterministica dei totali blocca gli errori silenziosi prima del salvataggio su Excel.",
-        "Distribuzione tramite GitHub Releases e pacchetto 1-clic per funzionare su PC Windows di magazzino senza Git né competenze CLI.",
-        "Architettura modulare separando driver scanner, estrattori AI, validazione e layer Excel."
+        "Human-in-the-loop guidato da un Arbitro Matematico: l'AI estrae, ma la validazione algebrica blocca gli errori silenziosi prima della scrittura su Excel.",
+        "Cascata multi-provider (Gemini + OpenRouter) per garantire continuità anche sotto picchi di carico o rate limit nel giorno della Colletta.",
+        "Copertura con circa 24 file di test in APP_DATA/tests e script di rilascio automatico su GitHub Releases."
       ],
       "evidence_modules": [
-        {"name": "APP_DATA/main_v3.py & src/ui/", "role": "Entry point e interfaccia operativa per i volontari"},
-        {"name": "APP_DATA/src/scanner/", "role": "Integrazione Windows WIA per scanner ADF e piano vetro"},
-        {"name": "APP_DATA/src/extractors/ & services/", "role": "Pipeline AI Vision a cascata guidata da prompt strutturato"},
-        {"name": "APP_DATA/src/validation/ & excel/", "role": "Verifica algebrica somme e scrittura su gestionale Excel"}
+        {"name": "APP_DATA/main_v3.py & src/ui/", "role": "Interfaccia CustomTkinter 1-clic per operatori non tecnici"},
+        {"name": "APP_DATA/src/scanner/ (WIA + OpenCV)", "role": "Acquisizione scanner ADF/vetro e pre-processing immagini"},
+        {"name": "APP_DATA/src/extractors/ & services/", "role": "Cascata AI Vision a 3 livelli (google-genai + OpenRouter) e sync Trello"},
+        {"name": "APP_DATA/src/validation/ & excel/", "role": "Arbitro Matematico, fuzzy matching 399 supermercati e scrittura openpyxl"}
       ],
       "metrics": [
-        {"value": "v4.3", "label": "Release sul campo"},
-        {"value": "WIA + AI", "label": "Hardware scanner + Vision"},
-        {"value": "100%", "label": "Check matematico somme"},
-        {"value": "1-Clic", "label": "Avvio zero-terminale (.bat)"}
+        {"value": "v4.3", "label": "Usato davvero (Colletta 2026)"},
+        {"value": "399", "label": "Supermercati con fuzzy match"},
+        {"value": "3 Livelli", "label": "Cascata AI + Arbitro Matematico"},
+        {"value": "~24", "label": "File di test in APP_DATA/tests"}
       ],
-      "tech_stack": ["Python", "AI Vision", "Windows WIA", "Excel Automation", "Desktop UI", "GitHub Releases"],
+      "tech_stack": ["Python", "CustomTkinter", "Gemini & OpenRouter", "OpenCV / WIA", "openpyxl", "Pydantic"],
       "github_url": "https://github.com/John-Hole/banco-alimentare-gestione-schede",
       "live_url": ""
     },
     {
       "slug": "contratti-arera",
-      "title": "Monitor Contratti & Bollette (ARERA Open Data)",
-      "subtitle": "Motore giornaliero zero-dipendenze che analizza offerte Luce, Gas e Fibra sugli Open Data ufficiali ARERA",
+      "title": "Monitor Contratti & Bollette (ARERA)",
+      "subtitle": "Analizzatore giornaliero che confronta le tariffe ufficiali di Luce, Gas, Fibra e SIM con i consumi delle bollette",
       "tier": "flagship",
-      "category": "AI & Agenti",
+      "category": "AI & Automazione",
       "status": "Attivo · Anonimizzato",
-      "card_summary": "Sistema automatico in Python puro (zero dipendenze esterne) che scarica ogni giorno gli Open Data XML/CSV di ARERA, simula il costo annuo reale sui profili estratti dalle bollette (fasce F1/F2/F3 e PCS gas) e genera report di risparmio con diff giornaliero.",
+      "card_summary": "Un monitor automatico che confronta ogni giorno le offerte ufficiali di luce, gas, fibra e SIM rispetto ai consumi reali delle bollette di casa, segnalando solo quando esce un'offerta davvero più conveniente.",
       "problem": "Capire se una tariffa luce, gas o fibra conviene davvero rispetto alla bolletta attuale è quasi impossibile a occhio tra quote fisse, fasce orarie, coefficiente PCS locale del gas, sconti temporanei e condizioni per clienti vulnerabili.",
       "how_it_works": [
         "Ingestione Open Data ARERA: monitor_offerte.py interroga ogni giorno l'indice ufficiale del Portale Offerte ARERA e scarica i dataset XML/CSV di luce e gas con sola libreria standard Python.",
@@ -371,45 +354,84 @@
     },
     {
       "slug": "scuola-spaggiari",
-      "title": "Ecosistema Scuola & Spaggiari (+ ClasseMorta WIP)",
-      "subtitle": "OrarioScuola PWA con Gemini Vision, sync automatico registro → Google Calendar e nuovo progetto ClasseMorta",
+      "title": "Ecosistema Scuola & Spaggiari (+ ClasseMorta)",
+      "subtitle": "OrarioScuola PWA con Vision AI su Vercel, sync automatico registro → calendario e il nuovo client ClasseMorta",
       "tier": "other",
-      "category": "AI & Automazione",
+      "category": "Scuola & Web",
       "status": "Attivo + In sviluppo",
-      "card_summary": "Tre tasselli collegati attorno al registro scolastico Spaggiari: PWA OrarioScuola con Gemini Vision API e widget Samsung, cron sync_classeviva.py verso Google Calendar/SQLite e nuovo client sperimentale ClasseMorta.",
-      "problem": "Gli strumenti scolastici ufficiali hanno UI lente, nessuna integrazione nativa con calendari personali o assistenti AI e richiedono consultazione manuale continua di orari, compiti e verifiche.",
+      "card_summary": "Tutto quello che ho costruito attorno al registro scolastico Spaggiari: un'app web per leggere l'orario da immagini/PDF con widget per telefono, la sincronizzazione automatica di compiti sul calendario e ClasseMorta, una nuova interfaccia alternativa al registro.",
+      "problem": "Gli strumenti scolastici ufficiali hanno UI lente, nessuna integrazione nativa con widget smartphone o calendari personali e richiedono consultazione manuale continua di orari, compiti e verifiche.",
       "how_it_works": [
-        "OrarioScuola PWA (GitHub): prende uno screenshot o URL dell'orario Spaggiari EDT, estrae lezioni, aule e docenti tramite Gemini Vision API e li serve in una PWA offline-first con Live Timeline.",
-        "Widget Feed Tempo Reale: espone un endpoint compatibile con widget Samsung Galaxy S24 (One UI / AOD) per vedere prossima materia e aula a colpo d'occhio.",
-        "ClasseViva Sync nel Second Brain: sync_classeviva.py gira via cron ogni giorno sincronizzando compiti, verifiche e assenze su Google Calendar e dentro corse.db (tabella classeviva_events).",
-        "Nuovo progetto in sviluppo — ClasseMorta: evoluzione attualmente in progettazione per creare un'esperienza alternativa più veloce, pulita e automatizzabile sopra i flussi Spaggiari."
+        "OrarioScuola PWA (Vercel + GitHub Actions): acquisisce immagini/PDF Spaggiari EDT tramite doppia scansione Vision AI con riconciliazione automatica (catena di fallback multi-modello Gemini) e caching MD5/ETag.",
+        "Widget Multi-Piattaforma: espone feed live via Vercel Serverless Functions per Samsung Galaxy S24 (One UI / KWGT) e iPhone (Scriptable), con 13 file di test (.mjs e .py).",
+        "ClasseViva Sync nel Second Brain: sync_classeviva.py gira via cron ogni giorno sincronizzando compiti, verifiche e assenze su Google Calendar e dentro corse.db.",
+        "Nuovo progetto online — ClasseMorta (classemorta.free.nf/login): nuova interfaccia web alternativa a Spaggiari attualmente in sviluppo per offrire un flusso più veloce e comodo."
       ],
       "architecture_nodes": [
-        {"label": "Screenshot / API Spaggiari", "sub": "Orari, compiti, verifiche"},
-        {"label": "Gemini Vision + Sync Script", "sub": "Estrazione strutturata"},
-        {"label": "OrarioScuola PWA", "sub": "Offline Timeline + Widget S24"},
-        {"label": "Google Calendar + SQLite", "sub": "48 eventi in Second Brain"},
-        {"label": "ClasseMorta (WIP)", "sub": "Nuovo client in sviluppo"}
+        {"label": "Immagini / PDF Spaggiari", "sub": "Cron settimanale + cron daily"},
+        {"label": "Doppia Scansione Vision AI", "sub": "Fallback Gemini + MD5/ETag"},
+        {"label": "Vercel Serverless + PWA", "sub": "Widget S24 (KWGT) & iPhone"},
+        {"label": "Google Calendar + SQLite", "sub": "Sync compiti & verifiche"},
+        {"label": "ClasseMorta (Live WIP)", "sub": "classemorta.free.nf/login"}
       ],
       "engineering_decisions": [
-        "Uso di Gemini Vision per trasformare tabelle grafiche scolastiche (spesso esportate solo come immagini) in dati JSON strutturati senza trascrizioni manuali.",
-        "Integrazione diretta col Second Brain per incrociare il carico di verifiche scolastiche con allenamenti di corsa e sonno.",
-        "Sviluppo incrementale: da PWA singola (OrarioScuola) a demone cron (sync_classeviva.py) fino alla progettazione della nuova generazione (ClasseMorta)."
+        "Doppia scansione con riconciliazione automatica e catena di fallback fra modelli Gemini per eliminare errori di lettura su orari scolastici complessi.",
+        "Caching intelligente MD5/ETag per ridurre le chiamate inutili e servire aggiornamenti istantanei ai widget del telefono.",
+        "13 suite di test (.mjs e .py) a protezione della logica di parsing e degli endpoint."
       ],
       "evidence_modules": [
-        {"name": "John-Hole/OrarioScuola (api/, public/, tests/)", "role": "PWA offline, parser Gemini Vision API e feed JSON widget"},
-        {"name": "run/sync_classeviva.py & src/sync/classeviva.py", "role": "Cron giornaliero verso Google Calendar e tabella SQLite classeviva_events"},
-        {"name": "ClasseMorta (In sviluppo)", "role": "Progettazione nuova interfaccia e workflow rapidi per studenti"}
+        {"name": "ClasseMorta (classemorta.free.nf/login)", "role": "Nuova versione/client alternativo per Spaggiari in sviluppo attivo"},
+        {"name": "OrarioScuola (api/, public/, scripts/sync_timetable.py)", "role": "PWA offline, serverless Vercel, fallback Gemini Vision e feed KWGT/Scriptable"},
+        {"name": "tests/ (13 file .mjs / .py)", "role": "Suite automatica su parser orari, riconciliazione e API"},
+        {"name": "run/sync_classeviva.py", "role": "Cron giornaliero verso Google Calendar e database locale"}
       ],
-      "note_wip": "ClasseMorta è il nuovo cantiere collegato a questo filone: l'obiettivo è unire le lezioni apprese tra OrarioScuola e il sync automatico del Second Brain in una nuova app/workflow dedicata.",
+      "note_wip": "ClasseMorta è la nuova versione in sviluppo collegata a questo filone ed è già raggiungibile all'anteprima login (classemorta.free.nf/login): l'obiettivo è costruire un client più veloce e comodo per la gestione scolastica quotidiana.",
       "metrics": [
-        {"value": "PWA", "label": "Offline-first + Galaxy Widget"},
-        {"value": "Vision", "label": "Parsing orari da screenshot"},
-        {"value": "48+", "label": "Eventi scuola sincronizzati in DB"},
-        {"value": "WIP", "label": "Nuova versione ClasseMorta"}
+        {"value": "Live WIP", "label": "Nuova app ClasseMorta"},
+        {"value": "13", "label": "File di test (.mjs e .py)"},
+        {"value": "S24 + iOS", "label": "Feed widget KWGT & Scriptable"},
+        {"value": "MD5/ETag", "label": "Doppia scansione + cache"}
       ],
-      "tech_stack": ["JavaScript", "Gemini Vision API", "Python", "PWA / Service Worker", "Google Calendar API", "SQLite"],
+      "tech_stack": ["PWA / Vanilla JS", "Vercel Serverless", "Gemini Vision AI", "Python", "GitHub Actions", "SQLite"],
       "github_url": "https://github.com/John-Hole/OrarioScuola",
+      "live_url": "https://classemorta.free.nf/login"
+    },
+    {
+      "slug": "volta-planetarium",
+      "title": "Volta Planetarium — Prenotazione Visite",
+      "subtitle": "Web app full-stack Next.js con gestione utenti, ruoli e controllo capienza per gli eventi del Planetario",
+      "tier": "other",
+      "category": "Scuola & Web",
+      "status": "Prototipo avviato",
+      "card_summary": "Una web app pensata per gestire le prenotazioni delle visite e degli eventi al Planetario della scuola, distinguendo studenti, esterni e amministratori con controllo automatico dei posti disponibili.",
+      "problem": "Gestire prenotazioni scolastiche ed esterne per turni a capienza limitata tramite moduli generici rende scomodo distinguere i ruoli e tenere aggiornati i posti residui.",
+      "how_it_works": [
+        "Modello Dati con Prisma ORM: schema relazionale su SQLite (dev.db) per eventi, capienza massima e prenotazioni.",
+        "Autenticazione & Ruoli: NextAuth v5 gestisce tre profili distinti (INTERNAL, EXTERNAL, ADMIN) per abilitare viste e permessi mirati.",
+        "Frontend Moderno: interfaccia in Next.js 16, React 19, TypeScript e Tailwind CSS v4 (con stub iniziale FastAPI per eventuali microservizi esterni)."
+      ],
+      "architecture_nodes": [
+        {"label": "Next.js 16 + Tailwind v4", "sub": "UI prenotazione eventi"},
+        {"label": "NextAuth v5", "sub": "Ruoli INTERNAL / EXTERNAL / ADMIN"},
+        {"label": "Prisma ORM", "sub": "Logica capienza & slot"},
+        {"label": "SQLite (dev.db)", "sub": "Persistenza utenti & eventi"}
+      ],
+      "engineering_decisions": [
+        "Scelta di Next.js 16 + Prisma + NextAuth per validare rapidamente autenticazione a ruoli e modello dati in un unico repo tipizzato.",
+        "Prototipo strutturato in modo chiaro per poter separare in futuro la parte backend."
+      ],
+      "evidence_modules": [
+        {"name": "Next.js 16 App Router + Tailwind v4", "role": "Interfaccia utente per consultazione eventi e prenotazioni"},
+        {"name": "Prisma Schema & dev.db", "role": "Modello utenti, ruoli e gestione capienza eventi"},
+        {"name": "NextAuth v5 & backend/main.py", "role": "Gestione sessioni e stub iniziale FastAPI"}
+      ],
+      "metrics": [
+        {"value": "3 Ruoli", "label": "Internal, External, Admin"},
+        {"value": "Next.js 16", "label": "React 19 + TypeScript"},
+        {"value": "Prisma", "label": "ORM tipizzato su SQLite"}
+      ],
+      "tech_stack": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "NextAuth v5", "Prisma / SQLite"],
+      "github_url": "",
       "live_url": ""
     },
     {
@@ -417,32 +439,32 @@
       "title": "Bambu Lab A1 Calligraphic Pen Plotter",
       "subtitle": "Trasforma una stampante 3D in un plotter corsivo estraendo la calligrafia vettoriale da iPad fino al G-code",
       "tier": "other",
-      "category": "Hardware & Vision",
+      "category": "Hardware & Embedded",
       "status": "Pubblico su GitHub",
-      "card_summary": "Suite Python (~4.7k LOC) che cattura curve di Bézier dalla scrittura Apple Pencil su iPad, sintetizza legature corsive naturali con micro-variazioni umane, compila file .gcode.3mf per Bambu Lab A1 e li invia via FTPS sulla stampante.",
+      "card_summary": "Un software che trasforma la mia stampante 3D Bambu Lab A1 in una mano meccanica capace di scrivere su veri quaderni a righe imitando la mia calligrafia corsiva naturale presa dall'iPad.",
       "problem": "Scrivere su quaderni veri tramite stampante 3D produce normalmente caratteri rigidi e robotici con continui stacchi della penna tra una lettera e l'altra.",
       "how_it_works": [
         "Acquisizione Vettoriale da iPad: extract_ipad_handwriting.py legge fogli di calibrazione compilati con Apple Pencil in PDF ed estrae le curve matematiche di Bézier tramite PyMuPDF (fitz).",
         "Motore Corsivo & Humanizer: notebook_writer.py impagina su righe reali da quaderno (rigatura italiana 1R da 8.0 mm), calcola legature fluide tra lettere senza sollevamenti inutili e aggiunge micro-variazioni realistiche.",
-        "Compilazione G-code & 3MF: genera percorsi utensile ottimizzati con alzate rapide sull'asse Z e impacchetta il risultato nel formato .gcode.3mf nativo per Bambu Studio.",
-        "Anteprima & Deploy Wireless: genera specimen diagnostici ad alta risoluzione (PNG/SVG) e trasferisce il job direttamente sulla MicroSD della stampante via FTPS implicito."
+        "Hardware CAD + G-code .3mf: include modelli CAD STL/STEP per il supporto penna fisico sulla testina, genera file .gcode.3mf con alzate rapide sull'asse Z e carica il lavoro via FTPS implicito sulla MicroSD.",
+        "Anteprima & Test Suite: genera specimen diagnostici (PNG/SVG) e include suite automatica in tests/test_plotter.py."
       ],
       "architecture_nodes": [
         {"label": "iPad PDF (Apple Pencil)", "sub": "Foglio calibrazione compilato"},
         {"label": "PyMuPDF Bézier Extractor", "sub": "Normalizzazione font JSON"},
         {"label": "Notebook Writer + Humanizer", "sub": "Legature corsive su rigo 1R"},
-        {"label": "G-code + .3mf Packager", "sub": "Z-hop rapido & specimen PNG"},
+        {"label": "G-code + .3mf + CAD STL", "sub": "Supporto penna & Z-hop"},
         {"label": "FTPS Implicito (990)", "sub": "Upload diretto su stampante"}
       ],
       "engineering_decisions": [
         "Estrazione matematica pura delle curve vettoriali dal PDF invece di rasterizzare e vettorializzare immagini (precisione sub-millimetrica).",
         "Specimen visivo di debug per ogni glifo con marker verde di attacco e rosso di stacco per tarare le connessioni corsive.",
-        "Preset fisici tarati sulla rigatura reale 1R da 8.0 mm dei quaderni italiani."
+        "Modelli CAD STL/STEP progettati insieme al software per chiudere il cerchio tra stampa 3D fisica e codice."
       ],
       "evidence_modules": [
         {"name": "extract_ipad_handwriting.py", "role": "Estrazione curve di Bézier da PDF Apple Pencil e normalizzazione baseline"},
-        {"name": "notebook_writer.py", "role": "Impaginazione quaderno 1R, legature corsive, humanizer e compilatore .gcode.3mf"},
-        {"name": "generate_alphabet_specimen.py", "role": "Rendering analitico con punti di attacco/stacco e guida rigo"},
+        {"name": "notebook_writer.py & tests/test_plotter.py", "role": "Impaginazione quaderno 1R, legature corsive, humanizer, .gcode.3mf e test"},
+        {"name": "hardware_models/ (STL / STEP)", "role": "Modelli CAD del porta-penna fisico per la testa della Bambu Lab A1"},
         {"name": "upload_to_printer.py", "role": "Client FTPS implicito per invio diretto su MicroSD (credenziali locali non committate)"}
       ],
       "images": [
@@ -461,226 +483,373 @@
         {"value": "4.7k", "label": "LOC Python"},
         {"value": "Bézier", "label": "Vettoriale puro da Apple Pencil"},
         {"value": "8.0 mm", "label": "Tarato su rigatura reale 1R"},
-        {"value": ".gcode.3mf", "label": "Compilazione & FTPS diretto"}
+        {"value": "CAD + SW", "label": "Modelli STL/STEP + G-code .3mf"}
       ],
-      "tech_stack": ["Python", "PyMuPDF (fitz)", "G-code / 3MF", "Bézier Curves", "FTPS", "Hardware 3D"],
+      "tech_stack": ["Python", "PyMuPDF (fitz)", "G-code / 3MF", "CAD STL/STEP", "FTPS", "Test Suite"],
       "github_url": "https://github.com/John-Hole/Bambulab-Plotter",
       "live_url": ""
     },
     {
-      "slug": "giornalino-redazione",
-      "title": "Redazione AI — Editorial Multi-Agent Second Brain",
-      "subtitle": "Redazione giornalistica aumentata con 5 sub-agenti, profilo di stile anti-cliché e SQLite FTS5",
+      "slug": "esp32-cam-studio",
+      "title": "ESP32-CAM Photo Studio",
+      "subtitle": "Firmware C++/Arduino ad alta velocità (921.600 baud) e app desktop Python per anteprima live e scatto via seriale",
       "tier": "other",
-      "category": "AI & Automazione",
-      "status": "Attivo",
-      "card_summary": "Sistema editoriale per il giornalino d'istituto basato su SQLite FTS5 (redazione.db), CLI redazione.py, analisi quantitativa dello stile di scrittura reale e guardrails rigidi contro i cliché da LLM.",
-      "problem": "I modelli linguistici scrivono articoli pieni di frasi fatte e toni artificiali, perdendo il filo delle fonti e delle interviste tra un numero e l'altro.",
+      "category": "Hardware & Embedded",
+      "status": "Funzionante su 3 moduli",
+      "card_summary": "Firmware custom per microcontrollore ESP32-CAM abbinato a un'app desktop su PC che permette di vedere la live preview della telecamera, controllare il flash e scattare foto ad alta velocità direttamente via cavo seriale.",
+      "problem": "Le schede ESP32-CAM di solito trasmettono solo via Wi-Fi con latenza variabile e configurazioni scomode quando si vuole integrarle rapidamente su scrivania via USB.",
       "how_it_works": [
-        "Training sullo Stile Reale: il comando redazione.py analizza-stile estrae metriche dagli articoli precedenti dell'autore per preservare ritmo e voce autentica.",
-        "Guardrails Anti-Cliché in AGENTS.md: elenco esplicito di formule vietate e obbligo di zero invenzioni su date, circolari o dichiarazioni.",
-        "Archivio Redazionale FTS5: articoli, messaggi per interviste e rubrica fonti indicizzati in SQLite FTS5 per recupero istantaneo.",
-        "Flusso Idea → Articolo: comando CLI redazione.py idea genera scheda fonti e bozza messaggi pronti per raccogliere dichiarazioni."
+        "Firmware C++ Dedicato (PhotoStudioFirmware.ino): gira su modulo AI-Thinker ESP32-CAM (sensore OV2640) inviando frame JPEG impacchettati su seriale ad alta velocità (921.600 baud).",
+        "Framing Binario Custom: un protocollo seriale leggero separa in sicurezza i pacchetti immagine dai comandi di controllo flash e scatto.",
+        "App Desktop Python (tkinter + pyserial + Pillow): decodifica il flusso in tempo reale mostrando la preview live su schermo e salvando gli scatti ad alta qualità in locale."
       ],
       "architecture_nodes": [
-        {"label": "Training Corpus", "sub": "Analisi stile reale"},
-        {"label": "CLI redazione.py", "sub": "idea / msg / search / list"},
-        {"label": "SQLite FTS5 (redazione.db)", "sub": "Articoli, fonti, stile"},
-        {"label": "5 Ruoli Redazionali", "sub": "Scout, Interviste, Stesura, Edit"},
-        {"label": "Guardrail Zero-Cliché", "sub": "Verifica fonti & voce umana"}
+        {"label": "ESP32-CAM (OV2640)", "sub": "PhotoStudioFirmware.ino"},
+        {"label": "Seriale 921.600 baud", "sub": "Framing binario custom"},
+        {"label": "Parser pyserial", "sub": "Sync pacchetti & comandi flash"},
+        {"label": "UI Desktop (Tkinter)", "sub": "Live view & salvataggio scatti"}
       ],
       "engineering_decisions": [
-        "Stessa architettura collaudata del Second Brain adattata a un dominio completamente diverso (produzione editoriale).",
-        "Divieto esplicito di allucinazione su citazioni e dati: se manca una fonte, l'agente prepara la domanda per l'intervista invece di inventare."
+        "Protocollo binario custom su seriale a 921.600 baud al posto di HTTP over Wi-Fi per ottenere scatti deterministici anche offline.",
+        "Testato fisicamente e diagnosticato su 3 diversi moduli hardware ESP32-CAM."
       ],
       "evidence_modules": [
-        {"name": "redazione.py", "role": "CLI con sottocomandi brief, idea, msg, analizza-stile, search, status, list"},
-        {"name": "redazione.db", "role": "Database SQLite con tabelle articoli, messaggi, storico_stile e fts_redazione"},
-        {"name": "AGENTS.md & brain/", "role": "Regole anti-AI-slop e rubrica fonti strutturata"}
+        {"name": "PhotoStudioFirmware.ino", "role": "Firmware C++/Arduino per sensore OV2640, flash e invio seriale"},
+        {"name": "App Python (tkinter, pyserial, Pillow)", "role": "Decodifica stream binario custom, live preview e salvataggio scatti"},
+        {"name": "hardware_status.md", "role": "Diagnostica hardware su 3 moduli ESP32-CAM"}
       ],
       "metrics": [
-        {"value": "FTS5", "label": "Ricerca full-text su fonti/bozze"},
-        {"value": "5", "label": "Ruoli editoriali specializzati"},
-        {"value": "CLI", "label": "Workflow completo da terminale"}
+        {"value": "921.6k", "label": "Baud rate seriale custom"},
+        {"value": "3 Moduli", "label": "Testati fisicamente"},
+        {"value": "OV2640", "label": "Live view + flash + scatto"}
       ],
-      "tech_stack": ["Python", "SQLite FTS5", "Style Profiling", "Prompt Guardrails", "CLI"],
+      "tech_stack": ["C++ / Arduino", "ESP32-CAM", "Python", "pyserial", "Tkinter", "Pillow"],
       "github_url": "",
       "live_url": ""
     },
     {
-      "slug": "dealfinder-cli",
-      "title": "DealFinder — Agent-Ready Price Comparator",
-      "subtitle": "Comparatore prezzi multi-marketplace con normalizzazione FX in €/mese e output JSON per agenti",
+      "slug": "shuttle-timer",
+      "title": "ShuttleTimer (Smartwatch Amazfit)",
+      "subtitle": "Cronometro al centesimo di secondo scritto in Zepp OS v3.0 controllato coi tasti fisici per allenamenti",
       "tier": "other",
-      "category": "AI & Automazione",
-      "status": "Completato · 6 file test",
-      "card_summary": "Package Python modulare (~3k LOC, 6 suite di test) per interrogare marketplace digitali, normalizzare valute e durate in €/mese, importare pagine HTML salvate offline ed esporre JSON pulito pronto per tool-calling agentico.",
-      "problem": "I prezzi di servizi digitali su marketplace internazionali variano per valuta, durata (1/3/12 mesi) e tipologia di offerta, rendendo il confronto manuale lento e difficile da automatizzare.",
+      "category": "Hardware & Embedded",
+      "status": "Funzionante · v1.0.4",
+      "card_summary": "Una mini-app scritta per il mio smartwatch Amazfit Active 2: un cronometro preciso al centesimo di secondo pensato per allenamenti, navette e giri in moto, comandato dai tasti fisici laterali e con schermo sempre attivo.",
+      "problem": "Durante navette o sessioni con i guanti/mano sudata usare il touchscreen sullo smartwatch è scomodo e lo schermo che si spegne al movimento del polso blocca il cronometro sul più bello.",
       "how_it_works": [
-        "Query & Scraping Flessibile: raccoglie offerte via API dei marketplace accessibili o da snapshot HTML salvati localmente nella cartella inbox/.",
-        "Classificazione & Normalizzazione FX: classify.py etichetta automaticamente la tipologia di offerta (senza scarti silenziosi) e fx.py converte tutto in costo mensile equivalente in EUR.",
-        "Doppio Output (Umano + Agente): genera automaticamente report Markdown leggibili in reports/ oppure JSON strutturato (--json --no-save) pensati per pipeline agentiche."
+        "Controllo a Tasti Fisici: intercetta gli eventi dei pulsanti laterali dell'orologio per start, stop e lap senza toccare il display.",
+        "Schermo Sempre Attivo: gestisce le API display di Zepp OS sospendendo il gesture wrist-off durante la sessione attiva.",
+        "Build & Deploy con QR Code: compilato con zeus CLI per Zepp OS v3.0 (v1.0.4) con generazione automatica del QR per installazione rapida sul polso."
       ],
       "architecture_nodes": [
-        {"label": "CLI Query (--months, --max)", "sub": "cli.py & query.py"},
-        {"label": "Sources / HTML Inbox", "sub": "API o parsing offline"},
-        {"label": "Classify + FX Engine", "sub": "Tagging + €/mese in EUR"},
-        {"label": "Report MD o Raw JSON", "sub": "Output per umani o agenti AI"}
+        {"label": "Tasti Fisici Orologio", "sub": "Start / Stop / Lap senza touch"},
+        {"label": "Zepp OS Mini Program v3", "sub": "@zos/ui, @zos/sensor, @zos/display"},
+        {"label": "Display Always-On", "sub": "Sospensione wrist-off"},
+        {"label": "Zeus CLI + QR Deploy", "sub": "Installazione su Amazfit Active 2"}
       ],
       "engineering_decisions": [
-        "Design agent-ready: flag --json --no-save per trasformare il tool in una skill/tool invocabile da un agente superiore.",
-        "6 moduli di test separati per FX, parsing query, classificazione, report e sorgenti."
+        "Priorità ai tasti fisici e alla leggibilità immediata al centesimo di secondo rispetto a interfacce grafiche complesse.",
+        "Sospensione mirata dello spegnimento polso solo durante il cronometraggio attivo per preservare batteria."
       ],
       "evidence_modules": [
-        {"name": "dealfinder/cli.py & models.py", "role": "Interfaccia CLI e modelli dati tipizzati per offerte e query"},
-        {"name": "dealfinder/classify.py & fx.py", "role": "Classificazione offerte e conversione valuta normalizzata al mese"},
-        {"name": "tests/ (6 suite)", "role": "test_classify, test_fx, test_query, test_report, test_sources, test_legacy_real_data"}
+        {"name": "Zepp OS v3.0 App (@zos/ui, @zos/sensor, @zos/display)", "role": "Logica cronometro al centesimo, input tasti fisici e lock display"},
+        {"name": "zeus CLI & QR Installer", "role": "Build v1.0.4 e pacchettizzazione installabile su smartwatch"}
       ],
       "metrics": [
-        {"value": "3.0k", "label": "LOC Python package"},
-        {"value": "6", "label": "File suite di test unitari"},
-        {"value": "JSON/MD", "label": "Output nativo agent-ready"}
+        {"value": "0.01s", "label": "Precisione al centesimo"},
+        {"value": "v1.0.4", "label": "Zepp OS API v3.0"},
+        {"value": "Amazfit", "label": "Testato su Active 2"}
       ],
-      "tech_stack": ["Python", "CLI / JSON", "HTML Parsing", "FX Normalization", "unittest"],
+      "tech_stack": ["JavaScript", "Zepp OS v3.0", "Wearable UI", "zeus CLI", "QR Code Deploy"],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "slug": "pagina-quota-gemini",
+      "title": "Monitor Quote Modelli AI (+ ESP32)",
+      "subtitle": "Dashboard Flask locale con client RPC verso l'IDE per monitorare le quote residue dei modelli AI anche su display ESP32",
+      "tier": "other",
+      "category": "Hardware & Embedded",
+      "status": "Funzionante",
+      "card_summary": "Una piccola dashboard web locale che legge dal language server dell'IDE quante quote residue ho sui modelli AI e le espone in JSON pulito, così posso vederle al volo da browser o su un mini display ESP32 sulla scrivania.",
+      "problem": "Lavorando tutto il giorno con più modelli AI dentro l'IDE è comodo sapere a colpo d'occhio quanta quota residua rimane prima di colpire un limite, senza aprire menu ogni volta.",
+      "how_it_works": [
+        "Client RPC Locale (ls_client.py / ls_rpc.py): interroga direttamente il language server locale dell'IDE per leggere lo stato delle quote dei modelli.",
+        "Cache TTL 20s & Server Flask: evita di sovraccaricare il processo locale mantenendo dati freschi aggiornati ogni 20 secondi.",
+        "Doppio Output (Dashboard + Endpoint ESP32): serve sia una pagina web leggibile da desktop sia un endpoint JSON essenziale pronto per essere mostrato su schermi ESP32."
+      ],
+      "architecture_nodes": [
+        {"label": "IDE Language Server", "sub": "Stato quote modelli"},
+        {"label": "Client RPC (ls_rpc.py)", "sub": "Lettura locale + probe"},
+        {"label": "Flask + Cache TTL 20s", "sub": "Aggregazione leggera"},
+        {"label": "Web UI & JSON ESP32", "sub": "Browser o display scrivania"}
+      ],
+      "engineering_decisions": [
+        "Caching con TTL breve (20s) per mantenere i dati reattivi senza stressare il language server.",
+        "Payload JSON ridotto al minimo così anche un microcontrollore ESP32 con poca RAM può parsarlo al volo."
+      ],
+      "evidence_modules": [
+        {"name": "ls_client.py & ls_rpc.py", "role": "Client RPC verso il language server locale dell'IDE"},
+        {"name": "Flask App & ricerca/", "role": "Dashboard web, endpoint JSON per ESP32 e script di probe"}
+      ],
+      "metrics": [
+        {"value": "20s TTL", "label": "Cache leggera in RAM"},
+        {"value": "RPC", "label": "Letto dal language server"},
+        {"value": "JSON+Web", "label": "Pronto anche per ESP32"}
+      ],
+      "tech_stack": ["Python 3.11+", "Flask", "Local RPC", "JSON API", "ESP32 Ready"],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "slug": "rgbpc-controller",
+      "title": "RGBPC — Controller LED Hardware",
+      "subtitle": "Utility desktop Python (GUI + CLI) a zero consumo in background che pilota LED di scheda madre e RAM via USB HID e SMBus",
+      "tier": "other",
+      "category": "Hardware & Embedded",
+      "status": "Usato davvero",
+      "card_summary": "Un programma leggerissimo scritto in Python per controllare direttamente i colori e gli effetti dei LED sulla scheda madre e sulle RAM del mio PC, senza dover tenere accesi software pesanti in background.",
+      "problem": "I software ufficiali di gestione RGB per PC consumano centinaia di MB di RAM e CPU in background, spesso rallentando il sistema solo per mantenere un colore statico o un effetto su LED fisici.",
+      "how_it_works": [
+        "Accesso Hardware Diretto (USB HID & SMBus): comunica direttamente col controller della scheda madre (MSI B550) e con i banchi RAM (Corsair Vengeance RGB PRO) su thread asincroni.",
+        "Zero Overhead in Background: applica i 10 effetti hardware, la luminosità e le zone desiderate (GUI o CLI) e termina lasciando il controller hardware autonomo.",
+        "Ripristino al Boot & Toggle SignalRGB: script Batch/VBS applicano il profilo automaticamente all'avvio di Windows."
+      ],
+      "architecture_nodes": [
+        {"label": "GUI / CLI Python", "sub": "src/rgbpc/ + profili"},
+        {"label": "Thread Asincroni", "sub": "Controllo per banco/header"},
+        {"label": "USB HID + SMBus", "sub": "MSI B550 & RAM Corsair"},
+        {"label": "Boot Restore (.bat/.vbs)", "sub": "Zero processi in background"}
+      ],
+      "engineering_decisions": [
+        "Scrittura diretta dei registri/pacchetti USB HID e SMBus per eliminare servizi pesanti residenti in memoria.",
+        "Controllo granulare per singolo banco RAM e header ARGB con toggle rapido verso SignalRGB quando serve."
+      ],
+      "evidence_modules": [
+        {"name": "src/rgbpc/", "role": "Driver Python USB HID / SMBus, GUI e CLI per controllo per banco/header"},
+        {"name": "Script Batch / VBS & Toggle", "role": "Ripristino profilo al boot di Windows e switch rapido SignalRGB"}
+      ],
+      "metrics": [
+        {"value": "0 MB", "label": "Servizi pesanti in background"},
+        {"value": "10 Effetti", "label": "Hardware nativi su RAM/Mobo"},
+        {"value": "HID+SMBus", "label": "Comunicazione hardware diretta"}
+      ],
+      "tech_stack": ["Python", "USB HID", "SMBus", "Desktop GUI & CLI", "Windows Boot Scripts"],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "slug": "potenzapc",
+      "title": "PotenzaPC — Automazione Energetica Windows",
+      "subtitle": "Utility PowerShell che osserva inattività e stato dei monitor per commutare automaticamente i piani energetici del PC",
+      "tier": "other",
+      "category": "Hardware & Embedded",
+      "status": "Usato davvero",
+      "card_summary": "Uno script PowerShell che gira leggero su Windows e cambia automaticamente tra modalità Prestazioni ed Efficienza energetica guardando se sto usando il PC o se gli schermi sono spenti, registrando anche i consumi nel tempo.",
+      "problem": "Dimenticare il PC fisso su profilo Prestazioni elevate quando ci si allontana dalla scrivania spreca energia e scalda inutilmente, mentre farlo a mano ogni volta è scomodo.",
+      "how_it_works": [
+        "Watcher in Tempo Reale (watcher.ps1): monitora inattività utente e stato fisico dei monitor con polling leggero.",
+        "Switch Automatico Piani Energetici: commuta tra profili ad alte prestazioni (quando attivo) ed efficienza energetica (in idle/monitor spenti).",
+        "Dashboard Live, Doctor & Logger CSV: traccia i cambi di stato e i consumi misurati in file CSV storici con comando diagnostico integrato."
+      ],
+      "architecture_nodes": [
+        {"label": "Watcher Idle & Monitor", "sub": "watcher.ps1"},
+        {"label": "Motore Regole JSON", "sub": "PotenzaPC.psm1"},
+        {"label": "Switch Piano Windows", "sub": "Prestazioni <-> Efficienza"},
+        {"label": "Dashboard & Log CSV", "sub": "3-RISULTATI/ + doctor"}
+      ],
+      "engineering_decisions": [
+        "Scritto in PowerShell 5.1 nativo così non richiede installazioni extra su Windows.",
+        "Diagnostica integrata (doctor) e benchmark reali salvati in CSV per misurare l'impatto effettivo."
+      ],
+      "evidence_modules": [
+        {"name": "PotenzaPC.psm1 & potenzapc.ps1", "role": "Modulo core, dashboard live e diagnostica doctor"},
+        {"name": "watcher.ps1 & 3-RISULTATI/", "role": "Daemon di monitoraggio idle/schermi e archivio benchmark CSV"}
+      ],
+      "metrics": [
+        {"value": "Nativo", "label": "PowerShell 5.1 zero dipendenze"},
+        {"value": "CSV Log", "label": "Storico consumi e stati reali"},
+        {"value": "Auto", "label": "Switch Prestazioni / Efficienza"}
+      ],
+      "tech_stack": ["PowerShell 5.1", "Windows Power API", "JSON Config", "CSV Telemetry"],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "slug": "pluviometro-esp32",
+      "title": "Pluviometro & Sensori IoT ESP32",
+      "subtitle": "Firmware Arduino/C++ per stazione meteo pluviometrica a bascula (0.173 mm/impulso) più esperimenti RFID e I2C",
+      "tier": "other",
+      "category": "Hardware & Embedded",
+      "status": "Prototipo IoT",
+      "card_summary": "Un progetto di elettronica e IoT su scheda ESP32: combina un sensore pioggia analogico con un pluviometro meccanico a bascula calibrato al millimetro, affiancato da prove con lettori RFID e bus I2C.",
+      "problem": "I semplici sensori di pioggia resistivi rilevano solo se la superficie è bagnata, senza poter misurare davvero quanti millimetri di acqua siano caduti.",
+      "how_it_works": [
+        "Doppia Rilevazione Pioggia: unisce il sensore analogico (presenza pioggia istantanea) a un sensore magnetico Hall collegato a una bascula calibrata.",
+        "Calibrazione Fisica: ogni scatto della bascula genera un impulso preciso pari a 0.173 mm di pioggia accumulata.",
+        "Laboratorio Sensori ESP32: nello stesso percorso IoT ho realizzato anche sketch di prova per moduli RFID e dispositivi su bus I2C."
+      ],
+      "architecture_nodes": [
+        {"label": "Bascula + Sensore Hall", "sub": "0.173 mm / impulso"},
+        {"label": "Sensore Pioggia Analogico", "sub": "Rilevamento gocce istantaneo"},
+        {"label": "Microcontrollore ESP32", "sub": "Firmware C++ / Arduino"},
+        {"label": "Moduli Lab RFID & I2C", "sub": "Prototipazione bus & tag"}
+      ],
+      "engineering_decisions": [
+        "Conteggio a interrupt su sensore Hall per non perdere impulsi di pioggia intensa.",
+        "Combinazione di rilevamento qualitativo (analogico) e quantitativo (bascula) per evitare falsi accumuli."
+      ],
+      "evidence_modules": [
+        {"name": "pluviometro_completo (ESP32 .ino)", "role": "Firmware C++/Arduino con calcolo 0.173 mm/impulso e lettura analogica"},
+        {"name": "Sketch Lab RFID & I2C", "role": "Sperimentazioni su lettura tag RFID e comunicazione I2C su ESP32"}
+      ],
+      "metrics": [
+        {"value": "0.173 mm", "label": "Risoluzione per impulso bascula"},
+        {"value": "ESP32", "label": "Firmware C++ / Arduino"},
+        {"value": "IoT Lab", "label": "Hall + Analogico + RFID/I2C"}
+      ],
+      "tech_stack": ["C++ / Arduino", "ESP32", "Sensore Hall", "I2C", "RFID"],
       "github_url": "",
       "live_url": ""
     },
     {
       "slug": "grest-tournament",
       "title": "GREST — Sistema Gestione Torneo",
-      "subtitle": "Applicazione full-stack Node.js per tornei estivi con classifica live, bonus/malus e pannello admin",
+      "subtitle": "Web app PWA full-stack Next.js 16 per tornei multi-giorno a 6 squadre con classifica live, bonus/malus e oltre 18 API",
       "tier": "other",
       "category": "GREST & Eventi",
-      "status": "Usato dal vivo",
-      "card_summary": "Suite web Node.js progettata per gestire sul campo tornei di oratori e campi estivi: calendario partite, classifica aggiornata in tempo reale, gestione bonus/malus e avvio server locale con 1 clic.",
-      "problem": "Durante un torneo estivo con decine di ragazzi, fogli volanti e classifiche aggiornate a fine giornata creano confusione continua su punteggi, spareggi e calendario.",
+      "status": "Funzionante · Next.js 16",
+      "card_summary": "Una web app completa fatta per gestire i tornei estivi dell'oratorio a 6 squadre: genera automaticamente il calendario, aggiorna la classifica dal vivo con grafici e gestisce bonus, malus e ruoli admin/operatore.",
+      "problem": "Durante un torneo estivo multi-giorno con 6 squadre e decine di ragazzi, fogli volanti e classifiche aggiornate a mano creano confusione su punteggi, spareggi e calendario.",
       "how_it_works": [
-        "Server Locale Zero-Config: avviabile con doppio clic tramite script .bat (AVVIA_SERVER.bat) anche senza connessione internet sul PC dell'oratorio.",
-        "Classifica Live & Bonus/Malus: l'area admin registra risultati e punti extra di gioco/comportamento, aggiornando istantaneamente classifica e grafici.",
-        "Separazione Ruoli: vista pubblica leggibile da telefono/proiettore e pannello amministratore protetto da accesso dedicato."
+        "Stack Full-Stack Moderno (Next.js 16 + React 19 + PWA): oltre 18 endpoint API in App Router con validazione Zod e grafici interattivi Chart.js.",
+        "Database & Autenticazione: persistenza su SQLite/Turso (@libsql/client) con autenticazione JWT (jose, bcryptjs) per distinguere operatore, admin e vista pubblica.",
+        "Generatore Round-Robin & Operatività: script Python di supporto per generare calendari bilanciati e lanciare o resettare rapidamente l'ambiente in oratorio."
       ],
       "architecture_nodes": [
-        {"label": "Avvio 1-Clic Node.js", "sub": "Server locale http://3000"},
-        {"label": "API Gestione Torneo", "sub": "Partite, squadre, bonus/malus"},
-        {"label": "Area Admin Protetta", "sub": "Inserimento rapido risultati"},
-        {"label": "Classifica & Calendario Live", "sub": "Vista pubblico & proiettore"}
+        {"label": "PWA Next.js 16 + React 19", "sub": "Classifica & grafici Chart.js"},
+        {"label": "18+ API App Router", "sub": "Validazione Zod + JWT (jose)"},
+        {"label": "SQLite / Turso (@libsql)", "sub": "Partite, 6 squadre, bonus/malus"},
+        {"label": "Tooling Python & .bat", "sub": "Round-robin & gestione rapida"}
       ],
       "engineering_decisions": [
-        "Progettato per funzionare su LAN locale senza dipendere dal Wi-Fi esterno durante gli eventi estivi.",
-        "Strumenti operativi completi di backup/reset per preparare rapidamente una nuova edizione."
+        "Oltre 18 API dedicate e schema validato con Zod per evitare inserimenti incoerenti durante la frenesia del torneo.",
+        "Supporto sia a server locale self-hosted per l'oratorio sia a database Turso/libSQL."
       ],
       "evidence_modules": [
-        {"name": "Grest/ & frontend/", "role": "Server Node.js, logiche torneo e interfaccia grafica classifica"},
-        {"name": "AVVIA_SERVER.bat & RESET_DB.bat", "role": "Automazione avvio e manutenzione per animatori non tecnici"}
+        {"name": "frontend/app/api (18+ endpoint)", "role": "API Next.js validate con Zod per partite, classifica e bonus/malus"},
+        {"name": "tournament.db (@libsql/client) + JWT", "role": "Persistenza SQLite/Turso e autenticazione admin/operatore"},
+        {"name": "execution/ & AVVIA_SERVER.bat", "role": "Generatore round-robin Python e script di avvio rapido"}
       ],
       "metrics": [
-        {"value": "Node.js", "label": "Full-stack self-hosted"},
-        {"value": "Live", "label": "Classifica e bonus/malus"},
-        {"value": "1-Clic", "label": "Avvio immediato in LAN"}
+        {"value": "18+ API", "label": "Endpoint Next.js 16 App Router"},
+        {"value": "6 Squadre", "label": "Round-robin & bonus/malus"},
+        {"value": "PWA", "label": "React 19 + Chart.js + SQLite"}
       ],
-      "tech_stack": ["Node.js", "JavaScript", "HTML/CSS", "Local Server", "Admin Panel"],
+      "tech_stack": ["Next.js 16", "React 19", "SQLite / Turso", "JWT / Zod", "Chart.js", "PWA"],
       "github_url": "https://github.com/John-Hole/GREST",
       "live_url": ""
     },
     {
       "slug": "realmong-us",
-      "title": "Realmong Us — Live Multiplayer Platform",
-      "subtitle": "Among Us nella vita reale sincronizzato in tempo reale con Firebase Realtime Database e schermi dedicati",
+      "title": "Realmong Us — Live Multiplayer",
+      "subtitle": "Among Us nella vita reale in oratorio con mappa SVG personalizzata, Firebase Auth/Realtime DB e schermi dedicati",
       "tier": "other",
       "category": "GREST & Eventi",
       "status": "Usato dal vivo",
-      "card_summary": "Piattaforma web multiplayer per giocare ad Among Us dal vivo in campi estivi, GREST e feste: sincronizza istantaneamente telefoni dei giocatori, vista Master, ruolo Scienziato e maxischermo di sala via Firebase.",
-      "problem": "Organizzare un gioco di deduzione dal vivo con 15-30 partecipanti è caotico senza un sistema centrale che assegni ruoli segreti, tracci task completate e coordini votazioni e riunioni di emergenza in tempo reale.",
+      "card_summary": "Una web app per giocare ad Among Us dal vivo in oratorio: disegna la mappa reale degli spazi, assegna i ruoli ai partecipanti sui telefoni e sincronizza task, timer, sirene e votazioni in tempo reale.",
+      "problem": "Organizzare un gioco di deduzione dal vivo con 15-30 partecipanti è caotico senza un sistema centrale che assegni ruoli segreti, mostri dove fare le task fisiche e coordini votazioni e riunioni di emergenza in tempo reale.",
       "how_it_works": [
-        "Viste Multi-Ruolo Dedicate: interfacce separate per Giocatore (giocatore.html), Regia Master (master.html), Scienziato (scienziato.html) e Maxischermo comune (schermo.html).",
-        "Stato Real-Time su Firebase: Firebase Realtime Database propaga in millisecondi stato partita, sabotaggi, riunioni d'emergenza e avanzamento task a tutti i dispositivi connessi.",
-        "Security Rules & Deploy Rapido: regole Firebase dedicate (firebase-rules.json) e deploy immediato su Vercel."
+        "Mappa SVG dell'Oratorio & Ruoli: interfacce dedicate per Giocatore, Scienziato, Master e Maxischermo con mappa SVG personalizzata e task fisiche reali.",
+        "Stato Real-Time su Firebase: Firebase Auth + Firebase Realtime Database propagano in millisecondi ruoli, timer round, stato task e audio sirena su tutti i telefoni.",
+        "Deploy Rapido su Vercel: pronto con un comando (deploy.bat) senza bisogno di installare alcuna app dagli store."
       ],
       "architecture_nodes": [
-        {"label": "Master Console", "sub": "master.html (regia partita)"},
-        {"label": "Firebase Realtime DB", "sub": "Sync stato + firebase-rules"},
-        {"label": "Client Giocatori", "sub": "giocatore.html & scienziato.html"},
-        {"label": "Maxischermo Sala", "sub": "schermo.html (progress & vote)"}
+        {"label": "Master & Regia", "sub": "master.html + timer round"},
+        {"label": "Firebase Auth + Realtime DB", "sub": "Stanze real-time & security rules"},
+        {"label": "App Giocatori & Mappa SVG", "sub": "Task fisiche & ruolo scienziato"},
+        {"label": "Maxischermo & Sirena", "sub": "schermo.html + alert audio"}
       ],
       "engineering_decisions": [
-        "Separazione degli endpoint HTML per ruolo per ridurre al minimo il carico UI su smartphone durante la corsa dal vivo.",
-        "Sincronizzazione basata su stato condiviso Firebase per zero necessità di installare app dagli store."
+        "Separazione degli endpoint HTML in ES Modules per ruolo per ridurre al minimo il carico UI su smartphone durante la corsa dal vivo.",
+        "Mappa SVG su misura dell'oratorio per rendere subito intuitivo dove trovare le task fisiche."
       ],
       "evidence_modules": [
-        {"name": "master.html, giocatore.html, scienziato.html, schermo.html", "role": "4 interfacce sincronizzate per ogni attore del gioco dal vivo"},
-        {"name": "js/ & firebase-rules.json", "role": "Logica di stato real-time e regole di accesso Firebase"},
-        {"name": "vercel.json", "role": "Configurazione deploy immediato HTTPS"}
+        {"name": "master.html, giocatore.html, scienziato.html, schermo.html", "role": "4 viste live sincronizzate con mappa SVG dell'oratorio"},
+        {"name": "js/ (ES Modules) & firebase-rules.json", "role": "Firebase Auth, gestione stanze Realtime DB e regole sicurezza"},
+        {"name": "deploy.bat & vercel.json", "role": "Deploy rapido su Vercel con audio sirena integrato"}
       ],
       "metrics": [
-        {"value": "4 Viste", "label": "Master, Player, Scientist, Screen"},
-        {"value": "Real-Time", "label": "Sync Firebase multi-device"},
-        {"value": "Zero App", "label": "Giocabile subito da browser"}
+        {"value": "4 Viste", "label": "Player, Scientist, Master, Screen"},
+        {"value": "Mappa SVG", "label": "Piantina reale dell'oratorio"},
+        {"value": "Real-Time", "label": "Firebase Auth + Realtime DB"}
       ],
-      "tech_stack": ["JavaScript", "Firebase Realtime DB", "HTML5/CSS3", "Vercel", "Multi-Screen UX"],
+      "tech_stack": ["JS ES Modules", "Firebase Auth", "Firebase Realtime DB", "SVG Map", "Vercel"],
       "github_url": "https://github.com/John-Hole/Realmong-Us",
       "live_url": ""
     },
     {
       "slug": "bans-player",
-      "title": "BANS — Offline-First Audio PWA",
-      "subtitle": "Web app audio progressiva con cache Service Worker per animazione, campi estivi e attività scout",
+      "title": "BANS — Offline Audio PWA",
+      "subtitle": "PWA stile Spotify (bans.grest2026.it) con oltre 30 tracce audio offline e generazione automatica della playlist",
       "tier": "other",
       "category": "GREST & Eventi",
-      "status": "Usato dal vivo",
-      "card_summary": "Progressive Web App leggera e installabile per gestire playlist di bans e canzoni d'animazione in contesti all'aperto (GREST e scout) con funzionamento garantito anche a zero segnale.",
-      "problem": "Nei campi estivi o in montagna la connessione dati manca proprio quando serve far partire al volo una base musicale o un gioco d'animazione dal telefono collegato alle casse.",
+      "status": "Live · bans.grest2026.it",
+      "card_summary": "Un player musicale in stile Spotify fatto per i balli di gruppo e l'animazione estiva (online su bans.grest2026.it): tiene oltre 30 tracce già salvate per funzionare al 100% anche offline.",
+      "problem": "Nei campi estivi o in montagna la connessione dati manca proprio quando serve far partire al volo una base musicale o un ballo di gruppo dal telefono collegato alle casse.",
       "how_it_works": [
-        "Caching Completo via Service Worker: sw.js pre-carica asset, playlist e tracce audio per la riproduzione istantanea senza rete.",
-        "Generazione Automatica Playlist: script Node.js (generate-playlist.js) indicizza i file audio presenti in un indice JSON pronto per il player.",
-        "UX da Palco / Campo: pulsanti grandi e ricerca rapida in app.js ottimizzata per uso veloce su smartphone."
+        "Caching Completo via Service Worker: sw.js pre-carica asset e le oltre 30 tracce audio della cartella Bans/ per suonare istantaneamente anche senza rete.",
+        "Generazione Automatica Playlist: script Node.js (generate-playlist.js) scansiona i brani e aggiorna l'indice playlist.json automaticamente.",
+        "UI Stile Spotify da Palco: comandi grandi, ricerca istantanea e installabilità diretta da browser su qualsiasi smartphone."
       ],
       "architecture_nodes": [
-        {"label": "Playlist Builder", "sub": "generate-playlist.js -> JSON"},
-        {"label": "Service Worker (sw.js)", "sub": "Precache asset & tracce"},
-        {"label": "PWA Mobile Player", "sub": "Riproduzione 100% offline"}
+        {"label": "30+ Tracce Audio", "sub": "generate-playlist.js -> JSON"},
+        {"label": "Service Worker (sw.js)", "sub": "Precache 100% offline"},
+        {"label": "PWA Mobile (bans.grest2026.it)", "sub": "Player stile Spotify"}
       ],
       "engineering_decisions": [
-        "Scelta di PWA zero-framework (vanilla JS + Service Worker) per massima reattività anche su smartphone economici.",
-        "Pipeline di build playlist automatizzata per aggiungere nuove tracce senza toccare il codice dell'interfaccia."
+        "PWA zero-framework in vanilla JS + Service Worker per massima reattività anche su telefoni datati.",
+        "Pipeline di indicizzazione automatica delle tracce per aggiornare la scaletta in secondi."
       ],
       "evidence_modules": [
-        {"name": "app.js, sw.js & manifest.json", "role": "Core player audio, caching offline Service Worker e installabilità PWA"},
-        {"name": "generate-playlist.js & playlist.json", "role": "Indicizzazione automatica del catalogo tracce"}
+        {"name": "app.js, sw.js & manifest.json", "role": "Core player stile Spotify, cache offline Service Worker e installabilità PWA"},
+        {"name": "generate-playlist.js & Bans/", "role": "Indicizzazione automatica di oltre 30 tracce audio"}
       ],
       "metrics": [
-        {"value": "100%", "label": "Offline-ready via Service Worker"},
-        {"value": "PWA", "label": "Installabile su iOS/Android"},
+        {"value": "30+ Brani", "label": "Disponibili 100% offline"},
+        {"value": "PWA Live", "label": "Attiva su bans.grest2026.it"},
         {"value": "Zero deps", "label": "Vanilla JS senza framework"}
       ],
       "tech_stack": ["JavaScript", "PWA", "Service Worker", "HTML5 Audio", "Node.js tooling"],
       "github_url": "https://github.com/John-Hole/BANS",
-      "live_url": ""
+      "live_url": "https://bans.grest2026.it"
     },
     {
       "slug": "crypto-robber",
       "title": "CryptoRobber",
-      "subtitle": "Sito web interattivo bilingue IT/EN pubblicato su GitHub Pages",
+      "subtitle": "Vecchio esperimento web bilingue fatto 3-4 anni fa per divertimento e per imparare HTML/CSS/JS",
       "tier": "other",
-      "category": "Web & Showcase",
-      "status": "Live su GitHub Pages",
-      "card_summary": "Progetto web leggero dedicato a una storia narrativa a tema crypto, dotato di switch linguistico istantaneo Italiano/Inglese e pubblicato direttamente su GitHub Pages.",
-      "problem": "Costruire un micro-sito narrativo rapido da navigare su qualsiasi dispositivo e consultabile sia in italiano sia in inglese senza ricaricare la pagina.",
+      "category": "Primi Progetti",
+      "status": "Archivio · 3-4 anni fa",
+      "card_summary": "Uno dei miei primi vecchi progetti fatti un po' a caso 3-4 anni fa per divertimento e per imparare HTML, CSS e JavaScript: un piccolo sito narrativo bilingue (italiano/inglese) pubblicato su GitHub Pages.",
+      "problem": "È uno dei miei primi esperimenti di 3-4 anni fa, quando smanettavo con le basi del web senza framework solo per il gusto di mettere qualcosa online e provare un'interfaccia in due lingue.",
       "how_it_works": [
-        "Switch Bilingue Istantaneo: script.js aggiorna dinamicamente i testi dell'interfaccia tra italiano e inglese lato client.",
-        "Static Hosting Pulito: zero build step complessi, solo HTML/CSS/JS serviti direttamente via GitHub Pages."
+        "Switch Bilingue Istantaneo: script.js aggiorna dinamicamente i testi della pagina tra italiano e inglese lato client.",
+        "Static Hosting su GitHub Pages: tutto in tre file essenziali (index.html, style.css, script.js) pubblicati direttamente online."
       ],
       "architecture_nodes": [
-        {"label": "Markup Semantico", "sub": "index.html + style.css"},
-        {"label": "Motore i18n Client", "sub": "Switch IT / EN in script.js"},
-        {"label": "GitHub Pages CDN", "sub": "john-hole.github.io/CryptoRobber"}
+        {"label": "HTML / CSS Base", "sub": "index.html + style.css"},
+        {"label": "Switch IT / EN", "sub": "JavaScript puro (script.js)"},
+        {"label": "GitHub Pages", "sub": "john-hole.github.io/CryptoRobber"}
       ],
       "engineering_decisions": [
-        "Zero framework e peso minimo per caricamento istantaneo da mobile."
+        "Tenuto in archivio con piacere per ricordare da dove sono partito rispetto ai sistemi di oggi."
       ],
       "evidence_modules": [
-        {"name": "index.html, style.css, script.js", "role": "Interfaccia statica e switch lingua istantaneo IT/EN"}
+        {"name": "index.html, style.css, script.js", "role": "Vecchio prototipo statico con switch lingua IT/EN"}
       ],
       "metrics": [
+        {"value": "3-4 anni fa", "label": "Uno dei primi esperimenti"},
         {"value": "IT / EN", "label": "Switch bilingue live"},
         {"value": "Live", "label": "Ospitato su GitHub Pages"}
       ],
@@ -691,29 +860,30 @@
     {
       "slug": "opera-restaurant",
       "title": "L'Opera Restaurant",
-      "subtitle": "Landing page mobile-first per gastronomia e take away pubblicata su GitHub Pages",
+      "subtitle": "Vecchio esperimento di web design di 3-4 anni fa: semplice vetrina ristorante mobile-first",
       "tier": "other",
-      "category": "Web & Showcase",
-      "status": "Live su GitHub Pages",
-      "card_summary": "Sito vetrina responsivo e veloce progettato per ristorante e take away con navigazione da smartphone e chiamata diretta click-to-call.",
-      "problem": "Dare a un'attività di ristorazione locale una presenza web immediata, pulita su mobile e orientata all'azione diretta del cliente (menu e telefonata).",
+      "category": "Primi Progetti",
+      "status": "Archivio · 3-4 anni fa",
+      "card_summary": "Un altro vecchio esperimento fatto 3-4 anni fa così a caso per fare pratica col web design: una semplice vetrina responsiva per un ristorante take away con apertura rapida da telefono.",
+      "problem": "Un altro progettino fatto 3-4 anni fa quasi per gioco per allenarmi con layout responsivi, media query e pubblicazione statica su GitHub Pages.",
       "how_it_works": [
-        "Layout Mobile-First: ottimizzato prima per schermi smartphone (dove arrivano quasi tutte le visite locali) con adattamento pulito su desktop.",
-        "Azioni Rapide: pulsante click-to-call diretto e struttura semplice servita in statico su GitHub Pages."
+        "Layout Mobile-First: impaginazione semplice pensata per vedersi bene prima su smartphone e poi su desktop.",
+        "Azioni Dirette: collegamento rapido click-to-call e menu essenziale servito in statico su GitHub Pages."
       ],
       "architecture_nodes": [
-        {"label": "Struttura Vetrina", "sub": "index.html + static/"},
-        {"label": "Layout Mobile-First", "sub": "Click-to-call & menu chiaro"},
+        {"label": "HTML / CSS Statico", "sub": "index.html + static/"},
+        {"label": "Layout Responsive", "sub": "Ottimizzato smartphone"},
         {"label": "GitHub Pages", "sub": "john-hole.github.io/Opera-Restaurant"}
       ],
       "engineering_decisions": [
-        "Priorità assoluta a velocità di apertura da rete mobile e zero dipendenze esterne pesanti."
+        "Conservato nell'archivio dei primi lavori per mostrare l'evoluzione dai primi esercizi di HTML/CSS ai sistemi di oggi."
       ],
       "evidence_modules": [
-        {"name": "index.html & static/", "role": "Landing page statica e asset ottimizzati"}
+        {"name": "index.html & static/", "role": "Vecchia landing page statica e asset grafici"}
       ],
       "metrics": [
-        {"value": "Mobile 1st", "label": "Ottimizzata smartphone"},
+        {"value": "3-4 anni fa", "label": "Vecchio esperimento web"},
+        {"value": "Mobile 1st", "label": "Layout responsivo"},
         {"value": "Live", "label": "Ospitato su GitHub Pages"}
       ],
       "tech_stack": ["HTML5", "CSS3", "Responsive Design", "GitHub Pages"],

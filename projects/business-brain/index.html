@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Business Brain v2 + Paper Lab — Giovanni Buco</title>
-  <meta name="description" content="Piattaforma autonoma multi-agente con primitive Always-On, Meta-Coach e arena paper-trading 24/7">
+  <meta name="description" content="Assistente autonomo 24/7 che ricerca idee di micro-business, esegue simulazioni di trading su dati reali e verifica ogni report prima di spedirlo">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
   <script>try{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}catch(e){}</script>
@@ -23,8 +23,8 @@
       </a>
       <nav aria-label="Navigazione principale">
         <ul class="nav-links">
-          <li><a href="../../index.html#always-on">Always-On Agents</a></li>
-          <li><a href="../../index.html#progetti">Progetti Principali</a></li>
+          <li><a href="../../chi-sono/index.html">Chi sono</a></li>
+          <li><a href="../../index.html#progetti">Progetti</a></li>
           <li><a href="../../index.html#archivio">Altri Progetti</a></li>
           <li><a href="../../index.html#stack">Stack</a></li>
         </ul>
@@ -44,18 +44,18 @@
         <nav class="breadcrumb" aria-label="Percorso">
           <a href="../../index.html">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="../../index.html#progetti">Sistemi Principali</a>
+          <a href="../../index.html#progetti">Progetti Principali</a>
           <span aria-hidden="true">/</span>
           <span>Business Brain v2 + Paper Lab</span>
         </nav>
 
         <div class="card-meta">
-          <span class="pill">AI &amp; Agenti</span>
+          <span class="pill">AI &amp; Automazione</span>
           <span class="pill pill-live">In produzione 24/7</span>
         </div>
 
         <h1 class="detail-title">Business Brain v2 + Paper Lab</h1>
-        <p class="detail-subtitle">Piattaforma autonoma multi-agente con primitive Always-On, Meta-Coach e arena paper-trading 24/7</p>
+        <p class="detail-subtitle">Assistente autonomo 24/7 che ricerca idee di micro-business, esegue simulazioni di trading su dati reali e verifica ogni report prima di spedirlo</p>
 
         <div class="detail-actions">
           <a class="btn" href="../../index.html#progetti">← Torna ai progetti</a>
@@ -115,7 +115,7 @@
     <section class="section" aria-labelledby="deep-dive-heading">
       <div class="container detail-columns">
         <div class="prose-block">
-          <p class="section-kicker">Analisi Tecnica</p>
+          <p class="section-kicker">Approfondimento</p>
           <h2 id="deep-dive-heading">Il problema che risolve</h2>
           <p>Gli agenti autonomi lasciati in esecuzione su cicli giornalieri tendono a perdere stato, degradare il contesto, diventare eccessivamente ottimisti (sycophancy) e inviare report pieni di fuffa o dati inventati.</p>
 
@@ -124,14 +124,14 @@
             <li>Event Triage &amp; Inbox FIFO: acquisisce email e segnali asincroni dentro INBOX/events/ con file lock, li valida per mittente e li accoda in ordine deterministico.</li><li>Pipeline Multi-Agente a Fasi: l&#x27;orchestratore esegue Scout + Lab (test reali su dati e siti veri), poi passa l&#x27;output a un Anti-Sycophancy Challenger che cerca falle tecniche e infine allo Strategist.</li><li>Validazione Deterministica (State Guard + Pre-Send Gate): Pydantic valida ogni scrittura su memoria JSON con protezione anti-cancellazione; pre_send_gate.py blocca TODO, gergo o affermazioni assolute non dimostrate.</li><li>Meta-Coach Settimanale: ogni lunedì legge i log run_evals.jsonl, la scorecard del Paper Lab e i diff Git per aggiornare in autonomia le euristiche decisionali.</li><li>Paper Lab &amp; Modulo B2B: parallelamente un demone systemd esegue 7 strategie di paper-trading con fisica di mercato realistica su SQLite WAL e alimenta uno scanner B2B con generazione report PDF.</li>
           </ol>
 
-          <h2>Scelte ingegneristiche &amp; guardrails</h2>
+          <h2>Scelte ingegneristiche &amp; dettagli tecnici</h2>
           <ul class="decision-list">
             <li>Separazione netta tra memoria strutturata validata (JSON + Pydantic) e viste Markdown renderizzate in sola lettura per gli agenti.</li><li>Anti-Sycophancy esplicito sia a livello di ruolo agentico (Skeptic) sia deterministico via regex/regole nel pre_send_gate.py.</li><li>Suite pytest dedicata alle 5 primitive Always-On (test_always_on_primitives.py) più 16 test di resilienza per il Paper Lab.</li><li>Quota guard e pending approvals per evitare spesa API incontrollata o azioni esterne senza consenso.</li>
           </ul>
         </div>
 
         <div>
-          <p class="section-kicker">Evidenze dal Codice</p>
+          <p class="section-kicker">Sotto il cofano</p>
           <h2 class="evidence-heading">Moduli e file chiave</h2>
           <table class="evidence-table">
             <thead>
@@ -144,7 +144,7 @@
 
           <p class="section-kicker stack-kicker">Stack Tecnologico</p>
           <div class="tag-row">
-            <span class="tag">Python 3.13</span><span class="tag">Pydantic</span><span class="tag">pytest</span><span class="tag">SQLite WAL</span><span class="tag">systemd</span><span class="tag">Claude &amp; Gemini</span><span class="tag">flock</span>
+            <span class="tag">Python 3.13</span><span class="tag">Pydantic</span><span class="tag">pytest</span><span class="tag">SQLite WAL</span><span class="tag">systemd</span><span class="tag">Claude &amp; Gemini</span>
           </div>
         </div>
       </div>
@@ -161,7 +161,7 @@
           </a>
           <a class="pager-link pager-link--next" href="../second-brain-jarvis/index.html">
             <span class="pager-dir">Progetto successivo →</span>
-            <span class="pager-name">Personal Jarvis &amp; Multi-Agent Second Brain</span>
+            <span class="pager-name">Personal Jarvis &amp; Second Brain</span>
           </a>
         </div>
       </div>
@@ -170,13 +170,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Giovanni Buco</strong> · AI Systems &amp; Always-On Agents Builder
-        <p class="footer-note">Sito statico zero-dipendenze · Metriche verificate dal codice reale · Dati sensibili anonimizzati</p>
+        <strong>Giovanni Buco</strong> · Studente di Informatica &amp; Builder
+        <p class="footer-note">Portfolio personale · Dati sensibili anonimizzati</p>
       </div>
       <div class="footer-links">
+        <a href="../../chi-sono/index.html">Chi sono</a>
         <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
         <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) ↗</a>
-        <a href="../../index.html#progetti">Tutti i progetti</a>
       </div>
     </div>
   </footer>

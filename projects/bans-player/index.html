@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BANS — Offline-First Audio PWA — Giovanni Buco</title>
-  <meta name="description" content="Web app audio progressiva con cache Service Worker per animazione, campi estivi e attività scout">
+  <title>BANS — Offline Audio PWA — Giovanni Buco</title>
+  <meta name="description" content="PWA stile Spotify (bans.grest2026.it) con oltre 30 tracce audio offline e generazione automatica della playlist">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
   <script>try{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}catch(e){}</script>
@@ -23,8 +23,8 @@
       </a>
       <nav aria-label="Navigazione principale">
         <ul class="nav-links">
-          <li><a href="../../index.html#always-on">Always-On Agents</a></li>
-          <li><a href="../../index.html#progetti">Progetti Principali</a></li>
+          <li><a href="../../chi-sono/index.html">Chi sono</a></li>
+          <li><a href="../../index.html#progetti">Progetti</a></li>
           <li><a href="../../index.html#archivio">Altri Progetti</a></li>
           <li><a href="../../index.html#stack">Stack</a></li>
         </ul>
@@ -46,23 +46,23 @@
           <span aria-hidden="true">/</span>
           <a href="../../index.html#archivio">Altri Progetti</a>
           <span aria-hidden="true">/</span>
-          <span>BANS — Offline-First Audio PWA</span>
+          <span>BANS — Offline Audio PWA</span>
         </nav>
 
         <div class="card-meta">
           <span class="pill">GREST &amp; Eventi</span>
-          <span class="pill">Usato dal vivo</span>
+          <span class="pill pill-live">Live · bans.grest2026.it</span>
         </div>
 
-        <h1 class="detail-title">BANS — Offline-First Audio PWA</h1>
-        <p class="detail-subtitle">Web app audio progressiva con cache Service Worker per animazione, campi estivi e attività scout</p>
+        <h1 class="detail-title">BANS — Offline Audio PWA</h1>
+        <p class="detail-subtitle">PWA stile Spotify (bans.grest2026.it) con oltre 30 tracce audio offline e generazione automatica della playlist</p>
 
         <div class="detail-actions">
-          <a class="btn btn-primary" href="https://github.com/John-Hole/BANS" target="_blank" rel="noopener noreferrer">Codice su GitHub ↗</a><a class="btn" href="../../index.html#progetti">← Torna ai progetti</a>
+          <a class="btn btn-primary" href="https://github.com/John-Hole/BANS" target="_blank" rel="noopener noreferrer">Codice su GitHub ↗</a><a class="btn" href="https://bans.grest2026.it" target="_blank" rel="noopener noreferrer">Apri Live Demo ↗</a><a class="btn" href="../../index.html#progetti">← Torna ai progetti</a>
         </div>
 
         <div class="kpi-strip">
-          <div class="kpi-box"><div class="kpi-box-val">100%</div><div class="kpi-box-lbl">Offline-ready via Service Worker</div></div><div class="kpi-box"><div class="kpi-box-val">PWA</div><div class="kpi-box-lbl">Installabile su iOS/Android</div></div><div class="kpi-box"><div class="kpi-box-val">Zero deps</div><div class="kpi-box-lbl">Vanilla JS senza framework</div></div>
+          <div class="kpi-box"><div class="kpi-box-val">30+ Brani</div><div class="kpi-box-lbl">Disponibili 100% offline</div></div><div class="kpi-box"><div class="kpi-box-val">PWA Live</div><div class="kpi-box-lbl">Attiva su bans.grest2026.it</div></div><div class="kpi-box"><div class="kpi-box-val">Zero deps</div><div class="kpi-box-lbl">Vanilla JS senza framework</div></div>
         </div>
         
       </div>
@@ -75,7 +75,7 @@
           <h2 id="arch-heading">Architettura del sistema</h2>
         </div>
         <div class="diagram-wrap">
-          <svg class="diagram-svg" viewBox="0 0 744 134" role="img" aria-label="Diagramma architetturale di BANS — Offline-First Audio PWA">
+          <svg class="diagram-svg" viewBox="0 0 744 134" role="img" aria-label="Diagramma architetturale di BANS — Offline Audio PWA">
 <defs>
 <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path>
@@ -83,18 +83,19 @@
 </defs>
 <rect x="14" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.5"></rect>
 <text x="26" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">01</text>
-<text x="26" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">Playlist Builder</text>
+<text x="26" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">30+ Tracce Audio</text>
 <text x="26" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">generate-playlist.js -&gt; JSON</text>
 <line x1="234" y1="67" x2="258" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
 <rect x="264" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.5"></rect>
 <text x="276" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">02</text>
 <text x="276" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">Service Worker (sw.js)</text>
-<text x="276" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Precache asset &amp; tracce</text>
+<text x="276" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Precache 100% offline</text>
 <line x1="484" y1="67" x2="508" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
 <rect x="514" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.5"></rect>
 <text x="526" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">03</text>
-<text x="526" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">PWA Mobile Player</text>
-<text x="526" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Riproduzione 100% offline</text>
+<text x="526" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">PWA Mobile</text>
+<text x="526" y="70" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">(bans.grest2026.it)</text>
+<text x="526" y="87" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Player stile Spotify</text>
 </svg>
         </div>
       </div>
@@ -103,30 +104,30 @@
     <section class="section" aria-labelledby="deep-dive-heading">
       <div class="container detail-columns">
         <div class="prose-block">
-          <p class="section-kicker">Analisi Tecnica</p>
+          <p class="section-kicker">Approfondimento</p>
           <h2 id="deep-dive-heading">Il problema che risolve</h2>
-          <p>Nei campi estivi o in montagna la connessione dati manca proprio quando serve far partire al volo una base musicale o un gioco d&#x27;animazione dal telefono collegato alle casse.</p>
+          <p>Nei campi estivi o in montagna la connessione dati manca proprio quando serve far partire al volo una base musicale o un ballo di gruppo dal telefono collegato alle casse.</p>
 
           <h2>Come funziona passo dopo passo</h2>
           <ol class="step-list">
-            <li>Caching Completo via Service Worker: sw.js pre-carica asset, playlist e tracce audio per la riproduzione istantanea senza rete.</li><li>Generazione Automatica Playlist: script Node.js (generate-playlist.js) indicizza i file audio presenti in un indice JSON pronto per il player.</li><li>UX da Palco / Campo: pulsanti grandi e ricerca rapida in app.js ottimizzata per uso veloce su smartphone.</li>
+            <li>Caching Completo via Service Worker: sw.js pre-carica asset e le oltre 30 tracce audio della cartella Bans/ per suonare istantaneamente anche senza rete.</li><li>Generazione Automatica Playlist: script Node.js (generate-playlist.js) scansiona i brani e aggiorna l&#x27;indice playlist.json automaticamente.</li><li>UI Stile Spotify da Palco: comandi grandi, ricerca istantanea e installabilità diretta da browser su qualsiasi smartphone.</li>
           </ol>
 
-          <h2>Scelte ingegneristiche &amp; guardrails</h2>
+          <h2>Scelte ingegneristiche &amp; dettagli tecnici</h2>
           <ul class="decision-list">
-            <li>Scelta di PWA zero-framework (vanilla JS + Service Worker) per massima reattività anche su smartphone economici.</li><li>Pipeline di build playlist automatizzata per aggiungere nuove tracce senza toccare il codice dell&#x27;interfaccia.</li>
+            <li>PWA zero-framework in vanilla JS + Service Worker per massima reattività anche su telefoni datati.</li><li>Pipeline di indicizzazione automatica delle tracce per aggiornare la scaletta in secondi.</li>
           </ul>
         </div>
 
         <div>
-          <p class="section-kicker">Evidenze dal Codice</p>
+          <p class="section-kicker">Sotto il cofano</p>
           <h2 class="evidence-heading">Moduli e file chiave</h2>
           <table class="evidence-table">
             <thead>
               <tr><th>Modulo / File</th><th>Responsabilità</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>app.js, sw.js &amp; manifest.json</code></td><td>Core player audio, caching offline Service Worker e installabilità PWA</td></tr><tr><td><code>generate-playlist.js &amp; playlist.json</code></td><td>Indicizzazione automatica del catalogo tracce</td></tr>
+              <tr><td><code>app.js, sw.js &amp; manifest.json</code></td><td>Core player stile Spotify, cache offline Service Worker e installabilità PWA</td></tr><tr><td><code>generate-playlist.js &amp; Bans/</code></td><td>Indicizzazione automatica di oltre 30 tracce audio</td></tr>
             </tbody>
           </table>
 
@@ -145,7 +146,7 @@
         <div class="pager-grid">
           <a class="pager-link" href="../realmong-us/index.html">
             <span class="pager-dir">← Progetto precedente</span>
-            <span class="pager-name">Realmong Us — Live Multiplayer Platform</span>
+            <span class="pager-name">Realmong Us — Live Multiplayer</span>
           </a>
           <a class="pager-link pager-link--next" href="../crypto-robber/index.html">
             <span class="pager-dir">Progetto successivo →</span>
@@ -158,13 +159,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Giovanni Buco</strong> · AI Systems &amp; Always-On Agents Builder
-        <p class="footer-note">Sito statico zero-dipendenze · Metriche verificate dal codice reale · Dati sensibili anonimizzati</p>
+        <strong>Giovanni Buco</strong> · Studente di Informatica &amp; Builder
+        <p class="footer-note">Portfolio personale · Dati sensibili anonimizzati</p>
       </div>
       <div class="footer-links">
+        <a href="../../chi-sono/index.html">Chi sono</a>
         <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
         <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) ↗</a>
-        <a href="../../index.html#progetti">Tutti i progetti</a>
       </div>
     </div>
   </footer>

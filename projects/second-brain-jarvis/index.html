@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Personal Jarvis &amp; Multi-Agent Second Brain — Giovanni Buco</title>
-  <meta name="description" content="Assistente personale e coach atletico con 5 sub-agenti, SQLite FTS5 e sync API automatici">
+  <title>Personal Jarvis &amp; Second Brain — Giovanni Buco</title>
+  <meta name="description" content="Il mio assistente personale per incastrare corsa, tennis, sonno, calendario e scuola in un unico posto">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
   <script>try{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}catch(e){}</script>
@@ -23,8 +23,8 @@
       </a>
       <nav aria-label="Navigazione principale">
         <ul class="nav-links">
-          <li><a href="../../index.html#always-on">Always-On Agents</a></li>
-          <li><a href="../../index.html#progetti">Progetti Principali</a></li>
+          <li><a href="../../chi-sono/index.html">Chi sono</a></li>
+          <li><a href="../../index.html#progetti">Progetti</a></li>
           <li><a href="../../index.html#archivio">Altri Progetti</a></li>
           <li><a href="../../index.html#stack">Stack</a></li>
         </ul>
@@ -44,18 +44,18 @@
         <nav class="breadcrumb" aria-label="Percorso">
           <a href="../../index.html">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="../../index.html#progetti">Sistemi Principali</a>
+          <a href="../../index.html#progetti">Progetti Principali</a>
           <span aria-hidden="true">/</span>
-          <span>Personal Jarvis &amp; Multi-Agent Second Brain</span>
+          <span>Personal Jarvis &amp; Second Brain</span>
         </nav>
 
         <div class="card-meta">
-          <span class="pill">AI &amp; Agenti</span>
+          <span class="pill">AI &amp; Automazione</span>
           <span class="pill pill-live">Attivo ogni giorno</span>
         </div>
 
-        <h1 class="detail-title">Personal Jarvis &amp; Multi-Agent Second Brain</h1>
-        <p class="detail-subtitle">Assistente personale e coach atletico con 5 sub-agenti, SQLite FTS5 e sync API automatici</p>
+        <h1 class="detail-title">Personal Jarvis &amp; Second Brain</h1>
+        <p class="detail-subtitle">Il mio assistente personale per incastrare corsa, tennis, sonno, calendario e scuola in un unico posto</p>
 
         <div class="detail-actions">
           <a class="btn" href="../../index.html#progetti">← Torna ai progetti</a>
@@ -75,7 +75,7 @@
           <h2 id="arch-heading">Architettura del sistema</h2>
         </div>
         <div class="diagram-wrap">
-          <svg class="diagram-svg" viewBox="0 0 1244 134" role="img" aria-label="Diagramma architetturale di Personal Jarvis &amp; Multi-Agent Second Brain">
+          <svg class="diagram-svg" viewBox="0 0 1244 134" role="img" aria-label="Diagramma architetturale di Personal Jarvis &amp; Second Brain">
 <defs>
 <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path>
@@ -115,7 +115,7 @@
     <section class="section" aria-labelledby="deep-dive-heading">
       <div class="container detail-columns">
         <div class="prose-block">
-          <p class="section-kicker">Analisi Tecnica</p>
+          <p class="section-kicker">Approfondimento</p>
           <h2 id="deep-dive-heading">Il problema che risolve</h2>
           <p>Coordinare preparazione atletica (corsa/tennis), recupero fisiologico (HRV/sonno), scuola e calendario senza far esplorare decine di file agli agenti AI ad ogni turno (risparmiando tempo e token).</p>
 
@@ -124,14 +124,14 @@
             <li>Pre-Computed Context Loading: invece di fare esplorare il filesystem, l&#x27;optimizer genera brain/_generated/BRIEF.md con pronto stato, metrica recupero, agenda 48h e note recenti.</li><li>Hybrid Storage (Markdown + SQLite WAL/FTS5): 70 nodi Markdown leggibili dall&#x27;umano e indicizzati automaticamente in corse.db (1.203 chunk FTS5, 1.895 eventi calendario, 453 record wellness).</li><li>Orchestratore + 5 Sub-Agenti: John delega analisi parallele a 5 ruoli specializzati definiti via skill (fisiologia/sport, stratega domenicale, agenda scuola/scout, nutrizione, manutenzione/ottimizzazione).</li><li>Sync Cron Multi-API: due volte al giorno sync_all.py sincronizza Intervals.icu, Strava, Google Calendar e registro scolastico Spaggiari in locale.</li>
           </ol>
 
-          <h2>Scelte ingegneristiche &amp; guardrails</h2>
+          <h2>Scelte ingegneristiche &amp; dettagli tecnici</h2>
           <ul class="decision-list">
             <li>Regola di inviolabilità dei file di sistema: AGENTS.md resta puro manuale di routing, i dati vivono solo nei nodi brain/ e in SQLite.</li><li>Single-call context loading tramite BRIEF.md e CLI (python3 coach.py search) invece di grep lenti su decine di note.</li><li>Separazione tra eventi calendario e regole anti-notifica per zero interruzioni indesiderate.</li>
           </ul>
         </div>
 
         <div>
-          <p class="section-kicker">Evidenze dal Codice</p>
+          <p class="section-kicker">Sotto il cofano</p>
           <h2 class="evidence-heading">Moduli e file chiave</h2>
           <table class="evidence-table">
             <thead>
@@ -144,7 +144,7 @@
 
           <p class="section-kicker stack-kicker">Stack Tecnologico</p>
           <div class="tag-row">
-            <span class="tag">Python</span><span class="tag">SQLite WAL + FTS5</span><span class="tag">Google Calendar API</span><span class="tag">Intervals.icu</span><span class="tag">Strava API</span><span class="tag">Subagents</span>
+            <span class="tag">Python</span><span class="tag">SQLite FTS5</span><span class="tag">Google Calendar API</span><span class="tag">Intervals.icu</span><span class="tag">Strava API</span><span class="tag">Subagents</span>
           </div>
         </div>
       </div>
@@ -161,7 +161,7 @@
           </a>
           <a class="pager-link pager-link--next" href="../fantacalcio-engine/index.html">
             <span class="pager-dir">Progetto successivo →</span>
-            <span class="pager-name">Fantacalcio Autonomous Engine &amp; Simulator</span>
+            <span class="pager-name">Fantacalcio Assistant &amp; Simulator</span>
           </a>
         </div>
       </div>
@@ -170,13 +170,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Giovanni Buco</strong> · AI Systems &amp; Always-On Agents Builder
-        <p class="footer-note">Sito statico zero-dipendenze · Metriche verificate dal codice reale · Dati sensibili anonimizzati</p>
+        <strong>Giovanni Buco</strong> · Studente di Informatica &amp; Builder
+        <p class="footer-note">Portfolio personale · Dati sensibili anonimizzati</p>
       </div>
       <div class="footer-links">
+        <a href="../../chi-sono/index.html">Chi sono</a>
         <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
         <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) ↗</a>
-        <a href="../../index.html#progetti">Tutti i progetti</a>
       </div>
     </div>
   </footer>

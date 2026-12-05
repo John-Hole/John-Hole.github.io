@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monitor Contratti &amp; Bollette (ARERA Open Data) — Giovanni Buco</title>
-  <meta name="description" content="Motore giornaliero zero-dipendenze che analizza offerte Luce, Gas e Fibra sugli Open Data ufficiali ARERA">
+  <title>Monitor Contratti &amp; Bollette (ARERA) — Giovanni Buco</title>
+  <meta name="description" content="Analizzatore giornaliero che confronta le tariffe ufficiali di Luce, Gas, Fibra e SIM con i consumi delle bollette">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
   <script>try{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}catch(e){}</script>
@@ -23,8 +23,8 @@
       </a>
       <nav aria-label="Navigazione principale">
         <ul class="nav-links">
-          <li><a href="../../index.html#always-on">Always-On Agents</a></li>
-          <li><a href="../../index.html#progetti">Progetti Principali</a></li>
+          <li><a href="../../chi-sono/index.html">Chi sono</a></li>
+          <li><a href="../../index.html#progetti">Progetti</a></li>
           <li><a href="../../index.html#archivio">Altri Progetti</a></li>
           <li><a href="../../index.html#stack">Stack</a></li>
         </ul>
@@ -44,18 +44,18 @@
         <nav class="breadcrumb" aria-label="Percorso">
           <a href="../../index.html">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="../../index.html#progetti">Sistemi Principali</a>
+          <a href="../../index.html#progetti">Progetti Principali</a>
           <span aria-hidden="true">/</span>
-          <span>Monitor Contratti &amp; Bollette (ARERA Open Data)</span>
+          <span>Monitor Contratti &amp; Bollette (ARERA)</span>
         </nav>
 
         <div class="card-meta">
-          <span class="pill">AI &amp; Agenti</span>
+          <span class="pill">AI &amp; Automazione</span>
           <span class="pill pill-live">Attivo · Anonimizzato</span>
         </div>
 
-        <h1 class="detail-title">Monitor Contratti &amp; Bollette (ARERA Open Data)</h1>
-        <p class="detail-subtitle">Motore giornaliero zero-dipendenze che analizza offerte Luce, Gas e Fibra sugli Open Data ufficiali ARERA</p>
+        <h1 class="detail-title">Monitor Contratti &amp; Bollette (ARERA)</h1>
+        <p class="detail-subtitle">Analizzatore giornaliero che confronta le tariffe ufficiali di Luce, Gas, Fibra e SIM con i consumi delle bollette</p>
 
         <div class="detail-actions">
           <a class="btn" href="../../index.html#progetti">← Torna ai progetti</a>
@@ -75,7 +75,7 @@
           <h2 id="arch-heading">Architettura del sistema</h2>
         </div>
         <div class="diagram-wrap">
-          <svg class="diagram-svg" viewBox="0 0 1244 134" role="img" aria-label="Diagramma architetturale di Monitor Contratti &amp; Bollette (ARERA Open Data)">
+          <svg class="diagram-svg" viewBox="0 0 1244 134" role="img" aria-label="Diagramma architetturale di Monitor Contratti &amp; Bollette (ARERA)">
 <defs>
 <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path>
@@ -113,7 +113,7 @@
     <section class="section" aria-labelledby="deep-dive-heading">
       <div class="container detail-columns">
         <div class="prose-block">
-          <p class="section-kicker">Analisi Tecnica</p>
+          <p class="section-kicker">Approfondimento</p>
           <h2 id="deep-dive-heading">Il problema che risolve</h2>
           <p>Capire se una tariffa luce, gas o fibra conviene davvero rispetto alla bolletta attuale è quasi impossibile a occhio tra quote fisse, fasce orarie, coefficiente PCS locale del gas, sconti temporanei e condizioni per clienti vulnerabili.</p>
 
@@ -122,14 +122,14 @@
             <li>Ingestione Open Data ARERA: monitor_offerte.py interroga ogni giorno l&#x27;indice ufficiale del Portale Offerte ARERA e scarica i dataset XML/CSV di luce e gas con sola libreria standard Python.</li><li>Modellazione sui Profili Bolletta Reali: calcola la spesa annua effettiva applicando i consumi storici ripartiti per fasce (F1/F2/F3), il PCS gas della zona e separando utenze attive da utenze a consumo zero (ottimizzazione quota fissa).</li><li>Diff Giornaliero &amp; Snapshot: confronta la classifica Top 10 odierna con state/offerte_snapshot.json del giorno precedente per evidenziare solo nuove entrate, ribassi reali o rincari.</li><li>Output Multi-Formato &amp; Cloud Sync: produce Report-Giornaliero-Offerte.md, dossier PDF comparativi e sincronizza automaticamente su Google Drive.</li>
           </ol>
 
-          <h2>Scelte ingegneristiche &amp; guardrails</h2>
+          <h2>Scelte ingegneristiche &amp; dettagli tecnici</h2>
           <ul class="decision-list">
             <li>Zero dipendenze esterne nel core parser (solo stdlib Python: urllib, xml.etree, csv, json) per girare in qualsiasi ambiente senza fragilità.</li><li>Separazione completa di configurazioni/cataloghi e snapshot di stato per audit riproducibili nel tempo.</li><li>Anonimizzazione totale nella pubblicazione: nessun nome, indirizzo, codice POD/PDR o documento privato è esposto nel portfolio.</li>
           </ul>
         </div>
 
         <div>
-          <p class="section-kicker">Evidenze dal Codice</p>
+          <p class="section-kicker">Sotto il cofano</p>
           <h2 class="evidence-heading">Moduli e file chiave</h2>
           <table class="evidence-table">
             <thead>
@@ -155,11 +155,11 @@
         <div class="pager-grid">
           <a class="pager-link" href="../banco-alimentare-vision/index.html">
             <span class="pager-dir">← Progetto precedente</span>
-            <span class="pager-name">Banco Alimentare — AI Vision &amp; Scanner WIA</span>
+            <span class="pager-name">Banco Alimentare — Scanner &amp; AI Vision</span>
           </a>
           <a class="pager-link pager-link--next" href="../scuola-spaggiari/index.html">
             <span class="pager-dir">Progetto successivo →</span>
-            <span class="pager-name">Ecosistema Scuola &amp; Spaggiari (+ ClasseMorta WIP)</span>
+            <span class="pager-name">Ecosistema Scuola &amp; Spaggiari (+ ClasseMorta)</span>
           </a>
         </div>
       </div>
@@ -168,13 +168,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Giovanni Buco</strong> · AI Systems &amp; Always-On Agents Builder
-        <p class="footer-note">Sito statico zero-dipendenze · Metriche verificate dal codice reale · Dati sensibili anonimizzati</p>
+        <strong>Giovanni Buco</strong> · Studente di Informatica &amp; Builder
+        <p class="footer-note">Portfolio personale · Dati sensibili anonimizzati</p>
       </div>
       <div class="footer-links">
+        <a href="../../chi-sono/index.html">Chi sono</a>
         <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
         <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) ↗</a>
-        <a href="../../index.html#progetti">Tutti i progetti</a>
       </div>
     </div>
   </footer>

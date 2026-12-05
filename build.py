@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Static site generator for Giovanni Buco's Engineering Portfolio (https://john-hole.github.io/)."""
+"""Static site generator for Giovanni Buco's Personal Portfolio (https://john-hole.github.io/)."""
 
 from __future__ import annotations
 
 import html
 import json
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -18,9 +19,9 @@ def esc(value: Any) -> str:
 
 def status_pill_class(status: str) -> str:
     low = status.lower()
-    if any(k in low for k in ("wip", "sviluppo")):
+    if any(k in low for k in ("wip", "sviluppo", "prototipo")):
         return "pill pill-wip"
-    if any(k in low for k in ("produzione", "attivo", "live", "campo", "cron")):
+    if any(k in low for k in ("produzione", "attivo", "live", "campo", "cron", "usato", "funzionante")):
         return "pill pill-live"
     return "pill"
 
@@ -43,7 +44,8 @@ def render_head(title: str, description: str, root_prefix: str) -> str:
 </head>"""
 
 
-def render_header(meta: dict[str, Any], root_prefix: str) -> str:
+def render_header(meta: dict[str, Any], root_prefix: str, active_nav: str = "") -> str:
+    about_curr = ' aria-current="page"' if active_nav == "about" else ""
     return f"""  <a class="skip-link" href="#main-content">Vai al contenuto principale</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -53,8 +55,8 @@ def render_header(meta: dict[str, Any], root_prefix: str) -> str:
       </a>
       <nav aria-label="Navigazione principale">
         <ul class="nav-links">
-          <li><a href="{root_prefix}index.html#always-on">Always-On Agents</a></li>
-          <li><a href="{root_prefix}index.html#progetti">Progetti Principali</a></li>
+          <li><a href="{root_prefix}chi-sono/index.html"{about_curr}>Chi sono</a></li>
+          <li><a href="{root_prefix}index.html#progetti">Progetti</a></li>
           <li><a href="{root_prefix}index.html#archivio">Altri Progetti</a></li>
           <li><a href="{root_prefix}index.html#stack">Stack</a></li>
         </ul>
@@ -75,12 +77,12 @@ def render_footer(meta: dict[str, Any], root_prefix: str) -> str:
     <div class="container footer-inner">
       <div>
         <strong>{esc(meta["name"])}</strong> · {esc(meta["role"])}
-        <p class="footer-note">Sito statico zero-dipendenze · Metriche verificate dal codice reale · Dati sensibili anonimizzati</p>
+        <p class="footer-note">Portfolio personale · Dati sensibili anonimizzati</p>
       </div>
       <div class="footer-links">
+        <a href="{root_prefix}chi-sono/index.html">Chi sono</a>
         <a href="mailto:{esc(meta["email"])}">{esc(meta["email"])}</a>
         <a href="{esc(meta["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub ({esc(meta["handle"])}) ↗</a>
-        <a href="{root_prefix}index.html#progetti">Tutti i progetti</a>
       </div>
     </div>
   </footer>
@@ -113,11 +115,11 @@ def render_architecture_svg(nodes: list[dict[str, str]], title: str) -> str:
 
     parts: list[str] = [
         f'<svg class="diagram-svg" viewBox="0 0 {svg_w} {svg_h}" role="img" aria-label="Diagramma architetturale di {esc(title)}">',
-        '<defs>',
+        "<defs>",
         '<marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
         '<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path>',
-        '</marker>',
-        '</defs>',
+        "</marker>",
+        "</defs>",
     ]
     y = 18
     for idx, node in enumerate(nodes):
@@ -167,59 +169,6 @@ def render_architecture_svg(nodes: list[dict[str, str]], title: str) -> str:
     return "\n".join(parts)
 
 
-def render_always_on_section(primitives: list[dict[str, Any]]) -> str:
-    tabs_html: list[str] = []
-    panels_html: list[str] = []
-    for idx, prim in enumerate(primitives):
-        sel = "true" if idx == 0 else "false"
-        tindex = "0" if idx == 0 else "-1"
-        hidden_attr = "" if idx == 0 else " hidden"
-        pid = esc(prim["id"])
-        tabs_html.append(
-            f'<button class="tab-btn" type="button" role="tab" id="tab-{pid}" '
-            f'aria-selected="{sel}" aria-controls="panel-{pid}" tabindex="{tindex}">{esc(prim["tab_label"])}</button>'
-        )
-        mods = "\n".join(f"<li>{esc(m)}</li>" for m in prim["modules"])
-        panels_html.append(
-            f"""<div class="tabpanel" role="tabpanel" id="panel-{pid}" aria-labelledby="tab-{pid}"{hidden_attr}>
-          <div class="primitive-grid">
-            <div>
-              <h3 class="primitive-title">{esc(prim["title"])}</h3>
-              <p class="primitive-block-label">Il pattern Always-On</p>
-              <p class="primitive-text">{esc(prim["theory"])}</p>
-              <p class="primitive-block-label">Come l'ho costruito sul campo</p>
-              <p class="primitive-text">{esc(prim["implementation"])}</p>
-              <div class="primitive-actions">
-                <a class="card-link" href="projects/{esc(prim["project_slug"])}/index.html">Vedi architettura nel progetto →</a>
-              </div>
-            </div>
-            <div>
-              <p class="primitive-block-label">Moduli e primitivi reali nel codice</p>
-              <ul class="module-list">
-                {mods}
-              </ul>
-            </div>
-          </div>
-        </div>"""
-        )
-
-    return f"""    <section class="section" id="always-on" aria-labelledby="always-on-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Architettura Always-On Agents</p>
-          <h2 id="always-on-heading">Le 5 primitive degli agenti sempre attivi, già in produzione</h2>
-          <p class="section-lead">Un agente always-on non brucia token in loop: dorme a costo zero finché un evento o un timer non lo sveglia, usa memoria strutturata e passa da guardrails deterministici prima di agire.</p>
-        </div>
-        <div class="explorer-box">
-          <div class="tablist" role="tablist" aria-label="Primitive Always-On Agents">
-            {"".join(tabs_html)}
-          </div>
-          {"".join(panels_html)}
-        </div>
-      </div>
-    </section>"""
-
-
 def render_flagship_card(proj: dict[str, Any], featured: bool = False) -> str:
     slug = esc(proj["slug"])
     status_cls = status_pill_class(proj["status"])
@@ -228,14 +177,17 @@ def render_flagship_card(proj: dict[str, Any], featured: bool = False) -> str:
         f'<div class="kpi-box"><div class="kpi-box-val">{esc(m["value"])}</div><div class="kpi-box-lbl">{esc(m["label"])}</div></div>'
         for m in proj["metrics"][: (4 if featured else 2)]
     )
-    tags_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in proj["tech_stack"][:5])
+    tags_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in proj["tech_stack"][:4])
     gh_link = (
         f'<a class="card-ext" href="{esc(proj["github_url"])}" target="_blank" rel="noopener noreferrer">Repo GitHub ↗</a>'
         if proj.get("github_url")
-        else '<span class="card-ext">Sistema privato in produzione</span>'
+        else '<span class="card-ext">Progetto personale attivo</span>'
     )
 
     if featured:
+        highlights_html = "".join(
+            f"<li>{esc(h)}</li>" for h in proj.get("card_highlights", [])
+        )
         return f"""        <article class="card flagship-card--featured">
           <div>
             <div class="card-meta">
@@ -246,14 +198,14 @@ def render_flagship_card(proj: dict[str, Any], featured: bool = False) -> str:
             <p class="card-summary">{esc(proj["card_summary"])}</p>
             <div class="tag-row">{tags_html}</div>
             <div class="card-footer">
-              <a class="card-link" href="projects/{slug}/index.html">Apri scheda tecnica e diagramma →</a>
+              <a class="card-link" href="projects/{slug}/index.html">Scopri come funziona →</a>
               {gh_link}
             </div>
           </div>
           <div>
             <div class="{metrics_cls}">{metrics_html}</div>
-            <ul class="module-list">
-              {"".join(f'<li>{esc(ev["name"])}</li>' for ev in proj["evidence_modules"][:3])}
+            <ul class="highlight-list">
+              {highlights_html}
             </ul>
           </div>
         </article>"""
@@ -270,7 +222,7 @@ def render_flagship_card(proj: dict[str, Any], featured: bool = False) -> str:
             <div class="tag-row">{tags_html}</div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/{slug}/index.html">Apri scheda tecnica →</a>
+            <a class="card-link" href="projects/{slug}/index.html">Scopri come funziona →</a>
             {gh_link}
           </div>
         </article>"""
@@ -282,10 +234,15 @@ def render_archive_card(proj: dict[str, Any]) -> str:
     tags_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in proj["tech_stack"][:3])
     ext_parts: list[str] = []
     if proj.get("live_url"):
-        ext_parts.append(f'<a class="card-ext" href="{esc(proj["live_url"])}" target="_blank" rel="noopener noreferrer">Live ↗</a>')
-    elif proj.get("github_url"):
-        ext_parts.append(f'<a class="card-ext" href="{esc(proj["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>')
-    ext_html = " ".join(ext_parts)
+        live_label = "ClasseMorta ↗" if proj["slug"] == "scuola-spaggiari" else "Live ↗"
+        ext_parts.append(
+            f'<a class="card-ext" href="{esc(proj["live_url"])}" target="_blank" rel="noopener noreferrer">{live_label}</a>'
+        )
+    if proj.get("github_url"):
+        ext_parts.append(
+            f'<a class="card-ext" href="{esc(proj["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>'
+        )
+    ext_html = '<span class="card-ext-group">' + " · ".join(ext_parts) + "</span>" if ext_parts else ""
 
     return f"""        <article class="card archive-card" data-category="{esc(proj["category"])}">
           <div>
@@ -324,6 +281,14 @@ def build_index(data: dict[str, Any]) -> str:
         for m in meta["hero_metrics"]
     )
 
+    about_preview_cards = "".join(
+        f"""<div class="about-strip-card">
+          <h3>{esc(item["title"])}</h3>
+          <p>{esc(item["text"])}</p>
+        </div>"""
+        for item in meta["about_preview"]
+    )
+
     flagship_cards = "".join(
         render_flagship_card(p, featured=(idx == 0)) for idx, p in enumerate(flagships)
     )
@@ -351,30 +316,42 @@ def build_index(data: dict[str, Any]) -> str:
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="hero-badge"><span class="dot-live" aria-hidden="true"></span><span>Builder · Sistemi Always-On, Multi-Agente &amp; Vision</span></div>
+          <div class="hero-badge"><span class="dot-live" aria-hidden="true"></span><span>{esc(meta["role"])} · Perugia</span></div>
           <h1>{esc(meta["tagline"])}</h1>
           <p class="hero-intro">{esc(meta["intro"])}</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#progetti">Esplora i sistemi principali</a>
-            <a class="btn" href="#always-on">Architettura Always-On</a>
+            <a class="btn btn-primary" href="#progetti">Esplora i progetti</a>
+            <a class="btn" href="chi-sono/index.html">Chi sono →</a>
           </div>
         </div>
-        <div class="metrics-grid" aria-label="Metriche principali verificate">
+        <div class="metrics-grid" aria-label="Panoramica rapida">
           {hero_metrics_html}
         </div>
       </div>
     </section>
 
-{render_always_on_section(data["always_on_primitives"])}
-
-    <section class="section" id="progetti" aria-labelledby="flagship-heading">
+    <section class="section" id="chi-sono-breve" aria-labelledby="about-strip-heading">
       <div class="container">
         <div class="section-header section-header-row">
           <div>
-            <p class="section-kicker">Sistemi Principali</p>
-            <h2 id="flagship-heading">Architetture Agentiche, Vision e Automazioni</h2>
-            <p class="section-lead">Sintesi rapida qui in Home; cliccando ogni card si apre la scheda tecnica dedicata con diagramma di flusso, scelte ingegneristiche e moduli reali.</p>
+            <p class="section-kicker">Chi sono</p>
+            <h2 id="about-strip-heading">Dal codice per gioco ai sistemi che uso tutti i giorni</h2>
+            <p class="section-lead">Tre cose che raccontano come lavoro e da dove nascono i progetti che trovi qui sotto.</p>
           </div>
+          <a class="btn" href="chi-sono/index.html">Leggi il profilo completo →</a>
+        </div>
+        <div class="about-strip-grid">
+          {about_preview_cards}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="progetti" aria-labelledby="flagship-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Progetti Principali</p>
+          <h2 id="flagship-heading">Cosa costruisco e a cosa serve</h2>
+          <p class="section-lead">Qui trovi in parole semplici cosa fa ogni progetto; aprendo la sua pagina trovi tutti i dettagli tecnici, i moduli e il flusso dati.</p>
         </div>
         <div class="flagship-grid">
           {flagship_cards}
@@ -386,8 +363,8 @@ def build_index(data: dict[str, Any]) -> str:
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Altri Progetti</p>
-          <h2 id="archive-heading">Hardware, Scuola/Spaggiari, GREST &amp; Web</h2>
-          <p class="section-lead">Ogni progetto ha una propria pagina esplicativa dedicata. La suite per eventi dal vivo (GREST, Realmong Us, BANS) è raggruppata per mostrare l'ecosistema completo.</p>
+          <h2 id="archive-heading">Scuola, Hardware ESP32, GREST &amp; Primi Esperimenti</h2>
+          <p class="section-lead">Ogni progetto ha una sua pagina dedicata. La suite per eventi dal vivo (GREST, Realmong Us, BANS) è raggruppata insieme; gli ultimi due sono vecchi esperimenti di 3-4 anni fa.</p>
         </div>
         <div class="filter-bar" id="archive-filters" role="group" aria-label="Filtra progetti per categoria">
           {"".join(filter_buttons)}
@@ -402,9 +379,9 @@ def build_index(data: dict[str, Any]) -> str:
     <section class="section" id="stack" aria-labelledby="stack-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">Tooling &amp; Infrastruttura</p>
-          <h2 id="stack-heading">Stack, Agent Harnesses &amp; Homelab</h2>
-          <p class="section-lead">Oltre alle singole repo: sviluppo skill agentiche modulari, orchestrazione multi-subagent via MCP, Hermes Agent / Antigravity e un homelab Linux ARM64 operativo 24/7.</p>
+          <p class="section-kicker">Strumenti &amp; Laboratorio</p>
+          <h2 id="stack-heading">Tecnologie che uso sul serio</h2>
+          <p class="section-lead">Dal Python e gli agenti AI sul mio Raspberry Pi 24/7 fino a microcontrollori ESP32, smartwatch Zepp OS, app Next.js e desktop Windows.</p>
         </div>
         <div class="stack-grid">
           {stack_cols}
@@ -413,6 +390,84 @@ def build_index(data: dict[str, Any]) -> str:
     </section>
   </main>
 {render_footer(meta, "")}
+"""
+
+
+def build_about_page(data: dict[str, Any]) -> str:
+    meta = data["site_meta"]
+    about = meta["about_page"]
+    root_prefix = "../"
+
+    story_html = "".join(f"<p>{esc(p)}</p>" for p in about["story_paragraphs"])
+    setup_html = "".join(
+        f"""<li class="about-item">
+          <h3>{esc(item["title"])}</h3>
+          <p>{esc(item["detail"])}</p>
+        </li>"""
+        for item in about["setup_items"]
+    )
+    life_html = "".join(
+        f"""<li class="about-item">
+          <h3>{esc(item["title"])}</h3>
+          <p>{esc(item["detail"])}</p>
+        </li>"""
+        for item in about["life_items"]
+    )
+
+    return f"""{render_head(f'Chi sono — {meta["name"]}', about["subtitle"], root_prefix)}
+<body>
+{render_header(meta, root_prefix, active_nav="about")}
+  <main id="main-content">
+    <section class="detail-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Percorso">
+          <a href="{root_prefix}index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Chi sono</span>
+        </nav>
+
+        <div class="hero-badge"><span class="dot-live" aria-hidden="true"></span><span>{esc(meta["role"])}</span></div>
+        <h1 class="detail-title">Chi sono</h1>
+        <p class="detail-subtitle">{esc(about["subtitle"])}</p>
+
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="{root_prefix}index.html#progetti">Vai ai progetti →</a>
+          <a class="btn" href="{esc(meta["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub (@{esc(meta["handle"])}) ↗</a>
+          <a class="btn" href="mailto:{esc(meta["email"])}">Scrivimi via email</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="story-heading">
+      <div class="container about-story-wrap">
+        <div class="prose-block">
+          <p class="section-kicker">Il mio percorso</p>
+          <h2 id="story-heading">Come ho iniziato e cosa costruisco oggi</h2>
+          {story_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="lab-heading">
+      <div class="container about-page-grid">
+        <div class="about-col-card">
+          <p class="section-kicker">Il mio laboratorio</p>
+          <h2 id="lab-heading">Sul mio banco (Server, AI &amp; Hardware)</h2>
+          <ul class="about-item-list">
+            {setup_html}
+          </ul>
+        </div>
+        <div class="about-col-card">
+          <p class="section-kicker">Fuori dal codice</p>
+          <h2>Sport, Scout &amp; Collaborazioni</h2>
+          <ul class="about-item-list">
+            {life_html}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+{render_footer(meta, root_prefix)}
 """
 
 
@@ -427,8 +482,10 @@ def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: di
             f'<a class="btn btn-primary" href="{esc(proj["github_url"])}" target="_blank" rel="noopener noreferrer">Codice su GitHub ↗</a>'
         )
     if proj.get("live_url"):
+        live_cta = "Apri ClasseMorta (Login) ↗" if proj["slug"] == "scuola-spaggiari" else "Apri Live Demo ↗"
+        btn_cls = "btn btn-primary" if not proj.get("github_url") else "btn"
         action_btns.append(
-            f'<a class="btn" href="{esc(proj["live_url"])}" target="_blank" rel="noopener noreferrer">Apri Live Demo ↗</a>'
+            f'<a class="{btn_cls}" href="{esc(proj["live_url"])}" target="_blank" rel="noopener noreferrer">{live_cta}</a>'
         )
     action_btns.append(f'<a class="btn" href="{root_prefix}index.html#progetti">← Torna ai progetti</a>')
 
@@ -481,7 +538,7 @@ def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: di
         <nav class="breadcrumb" aria-label="Percorso">
           <a href="{root_prefix}index.html">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="{root_prefix}index.html#{'progetti' if proj['tier'] == 'flagship' else 'archivio'}">{'Sistemi Principali' if proj['tier'] == 'flagship' else 'Altri Progetti'}</a>
+          <a href="{root_prefix}index.html#{'progetti' if proj['tier'] == 'flagship' else 'archivio'}">{'Progetti Principali' if proj['tier'] == 'flagship' else 'Altri Progetti'}</a>
           <span aria-hidden="true">/</span>
           <span>{esc(proj["title"])}</span>
         </nav>
@@ -520,7 +577,7 @@ def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: di
     <section class="section" aria-labelledby="deep-dive-heading">
       <div class="container detail-columns">
         <div class="prose-block">
-          <p class="section-kicker">Analisi Tecnica</p>
+          <p class="section-kicker">Approfondimento</p>
           <h2 id="deep-dive-heading">Il problema che risolve</h2>
           <p>{esc(proj["problem"])}</p>
 
@@ -529,14 +586,14 @@ def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: di
             {steps_html}
           </ol>
 
-          <h2>Scelte ingegneristiche &amp; guardrails</h2>
+          <h2>Scelte ingegneristiche &amp; dettagli tecnici</h2>
           <ul class="decision-list">
             {decisions_html}
           </ul>
         </div>
 
         <div>
-          <p class="section-kicker">Evidenze dal Codice</p>
+          <p class="section-kicker">Sotto il cofano</p>
           <h2 class="evidence-heading">Moduli e file chiave</h2>
           <table class="evidence-table">
             <thead>
@@ -586,9 +643,10 @@ def build_404(data: dict[str, Any]) -> str:
       <div class="container">
         <p class="section-kicker">404</p>
         <h1>Pagina non trovata</h1>
-        <p class="hero-intro">Il percorso richiesto non esiste. Torna alla panoramica dei sistemi e dei progetti.</p>
+        <p class="hero-intro">Il percorso richiesto non esiste. Torna alla panoramica dei progetti o al mio profilo.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="/index.html">Torna alla Home</a>
+          <a class="btn" href="/chi-sono/index.html">Chi sono</a>
         </div>
       </div>
     </section>
@@ -602,19 +660,30 @@ def main() -> None:
     (ROOT / "index.html").write_text(build_index(data), encoding="utf-8")
     (ROOT / "404.html").write_text(build_404(data), encoding="utf-8")
 
+    about_dir = ROOT / "chi-sono"
+    about_dir.mkdir(parents=True, exist_ok=True)
+    (about_dir / "index.html").write_text(build_about_page(data), encoding="utf-8")
+
     projects = data["projects"]
+    valid_slugs = {p["slug"] for p in projects}
+    projects_root = ROOT / "projects"
+    projects_root.mkdir(parents=True, exist_ok=True)
+    for existing in projects_root.iterdir():
+        if existing.is_dir() and existing.name not in valid_slugs:
+            shutil.rmtree(existing)
+
     n = len(projects)
     for idx, proj in enumerate(projects):
         prev_p = projects[(idx - 1) % n]
         next_p = projects[(idx + 1) % n]
-        out_dir = ROOT / "projects" / proj["slug"]
+        out_dir = projects_root / proj["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(
             build_project_page(data, proj, prev_p, next_p),
             encoding="utf-8",
         )
 
-    print(f"Built index.html, 404.html, and {n} dedicated project pages.")
+    print(f"Built index.html, chi-sono/index.html, 404.html, and {n} project pages.")
 
 
 if __name__ == "__main__":

@@ -191,7 +191,8 @@ a {
   transition: color 0.15s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
   color: var(--accent-ink);
 }
 
@@ -445,118 +446,113 @@ h2 {
   line-height: 1.4;
 }
 
-/* Always-On Interactive Explorer */
-.explorer-box {
+/* About Preview Strip & Chi Sono Page */
+.about-strip-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .about-strip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.about-strip-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  overflow: hidden;
+  padding: 1.25rem;
 }
 
-.tablist {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-subtle);
-}
-
-.tab-btn {
-  flex: 1 0 auto;
-  appearance: none;
-  border: none;
-  border-right: 1px solid var(--border);
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--ink-secondary);
-  padding: 0.85rem 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 550;
-  text-align: left;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.tab-btn:last-child {
-  border-right: none;
-}
-
-.tab-btn:hover {
-  background: var(--surface);
+.about-strip-card h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin-bottom: 0.45rem;
   color: var(--ink);
 }
 
-.tab-btn[aria-selected="true"] {
-  background: var(--surface);
-  color: var(--accent-ink);
-  border-bottom-color: var(--accent);
+.about-strip-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
 }
 
-.tabpanel {
-  padding: 1.5rem;
+.about-story-wrap {
+  max-width: 72ch;
 }
 
-.tabpanel[hidden] {
-  display: none;
-}
-
-.primitive-grid {
+.about-page-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
 @media (min-width: 820px) {
-  .primitive-grid {
-    grid-template-columns: 1.15fr 1fr;
+  .about-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
   }
 }
 
-.primitive-title {
-  font-size: 1.2rem;
-  font-weight: 650;
-  margin-bottom: 0.6rem;
+.about-col-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
 }
 
-.primitive-block-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--ink-muted);
-  margin: 1rem 0 0.25rem;
+.about-col-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
 }
 
-.primitive-text {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--ink-secondary);
-}
-
-.module-list {
+.about-item-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
-.module-list li {
+.about-item {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.about-item:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.about-item h3 {
+  font-size: 0.98rem;
+  font-weight: 650;
+  margin-bottom: 0.25rem;
+}
+
+.about-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.highlight-list {
+  margin: 0.9rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+
+.card-ext-group {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  background: var(--surface-code);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 0.75rem;
-  color: var(--ink);
-}
-
-.primitive-actions {
-  margin-top: 1.15rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
 }
 
 /* Flagship Cards */

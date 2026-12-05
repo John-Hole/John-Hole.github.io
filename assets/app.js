@@ -1,7 +1,6 @@
 /* ==========================================================================
    Portfolio Client Interactivity
    - Theme toggle synced with <meta name="color-scheme"> + cross-tab storage
-   - WAI-ARIA Tabs for Always-On Agents 5-primitive explorer
    - Category filter for "Altri Progetti" archive grid
    ========================================================================== */
 
@@ -50,43 +49,6 @@
     });
   }
 
-  function initAlwaysOnTabs() {
-    const tablist = document.querySelector('[role="tablist"]');
-    if (!tablist) return;
-    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
-
-    function activateTab(tab, focusTab) {
-      tabs.forEach(function (t) {
-        const selected = t === tab;
-        t.setAttribute("aria-selected", selected ? "true" : "false");
-        t.setAttribute("tabindex", selected ? "0" : "-1");
-      });
-      const targetId = tab.getAttribute("aria-controls");
-      panels.forEach(function (p) {
-        p.hidden = p.id !== targetId;
-      });
-      if (focusTab) tab.focus();
-    }
-
-    tabs.forEach(function (tab, index) {
-      tab.addEventListener("click", function () {
-        activateTab(tab, false);
-      });
-      tab.addEventListener("keydown", function (e) {
-        let nextIndex = null;
-        if (e.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-        else if (e.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-        else if (e.key === "Home") nextIndex = 0;
-        else if (e.key === "End") nextIndex = tabs.length - 1;
-        if (nextIndex !== null) {
-          e.preventDefault();
-          activateTab(tabs[nextIndex], true);
-        }
-      });
-    });
-  }
-
   function initArchiveFilter() {
     const filterBar = document.getElementById("archive-filters");
     const statusEl = document.getElementById("archive-count");
@@ -131,6 +93,5 @@
   }
 
   initThemeToggle();
-  initAlwaysOnTabs();
   initArchiveFilter();
 })();
