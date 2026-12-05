@@ -1,0 +1,724 @@
+{
+  "site_meta": {
+    "name": "Giovanni Buco",
+    "handle": "John-Hole",
+    "role": "AI Systems & Always-On Agents Builder",
+    "tagline": "Sistemi multi-agente, orchestrazione asincrona e software che gira davvero 24/7.",
+    "intro": "Progetto e mando in produzione agenti autonomi stateful, pipeline AI Vision e automazioni end-to-end su Raspberry Pi Linux ARM64, desktop Windows e web app. Sotto il cofano di ogni progetto: state guard deterministici, SQLite WAL/FTS5, test automatici e zero fuffa.",
+    "github_url": "https://github.com/John-Hole",
+    "email": "giovannibuco2020@gmail.com",
+    "hero_metrics": [
+      {
+        "value": "65k+",
+        "label": "Righe di codice first-party",
+        "detail": "Python, TypeScript, JS e SQLite su sistemi reali"
+      },
+      {
+        "value": "5 / 5",
+        "label": "Primitive Always-On Agents",
+        "detail": "Inbox, Timers, Memory, Guardrails, Outbox testate"
+      },
+      {
+        "value": "56",
+        "label": "Test automatici pytest",
+        "detail": "Su state guard, pre-send gate e fisica paper-trading"
+      },
+      {
+        "value": "24 / 7",
+        "label": "Homelab Linux ARM64 attivo",
+        "detail": "Systemd, cron con flock, Docker, MQTT e tunnel"
+      }
+    ],
+    "stack_matrix": [
+      {
+        "group": "AI, Agenti & Harnesses",
+        "items": [
+          "Claude Code & Multi-Subagent Orchestration",
+          "Gemini API, Vision & Omni Flash",
+          "Hermes Agent, Antigravity & MCP",
+          "Custom Agent Skills modulari (Markdown + CLI)",
+          "Anti-Sycophancy Challenger & Evals (JSONL)",
+          "Pre-Send Quality Gate deterministico"
+        ]
+      },
+      {
+        "group": "Backend, Data & Testing",
+        "items": [
+          "Python 3.13 / 3.14 (stdlib + Pydantic)",
+          "SQLite WAL + Full-Text Search (FTS5)",
+          "pytest & unittest (56+ test automatici)",
+          "NumPy & Pandas (simulazioni Monte Carlo)",
+          "Node.js & Firebase Realtime Database",
+          "XML/CSV Open Data & Web Scraping resiliente"
+        ]
+      },
+      {
+        "group": "Frontend, Vision & Hardware",
+        "items": [
+          "HTML5 / CSS3 moderno / JS vanilla (zero-bloat)",
+          "PWA Offline-First & Service Worker",
+          "Next.js & TypeScript",
+          "Windows WIA Scanner + Excel OpenPyXL",
+          "PyMuPDF Bézier Extraction & G-code 3MF",
+          "Design System accessibili (WCAG AA)"
+        ]
+      },
+      {
+        "group": "Ops, Infrastruttura & Integrazioni",
+        "items": [
+          "Raspberry Pi Linux ARM64 (systemd + cron/flock)",
+          "Docker, Portainer & Mosquitto MQTT",
+          "Cloudflare Tunnel & Tailscale Mesh",
+          "Google Calendar / Drive / Gmail API",
+          "Intervals.icu, Strava & Registro Spaggiari",
+          "GitHub Actions & GitHub Pages"
+        ]
+      }
+    ]
+  },
+  "always_on_primitives": [
+    {
+      "id": "event-inbox",
+      "tab_label": "1. Event Inbox",
+      "title": "Event Inbox — Acquisizione Durabile e Asincrona",
+      "theory": "Un agente always-on resta a riposo a costo zero e si sveglia solo su trigger concreti (webhook, email, anomalie, cron), accodandoli in sicurezza senza race condition.",
+      "implementation": "In Business Brain v2 ogni email in ingresso, segnale o anomalia finisce come evento JSON nella coda su disco INBOX/events/, gestita in FIFO atomico con lock di processo (flock) prima del triage.",
+      "modules": [
+        "engine/event_triage.py (triage FIFO + logging conversazionale)",
+        "scripts/inbox_sync.py (sync email sicuro con whitelist)",
+        "b2b_agency_project/engine/daily_price_collector.py (emit_anomaly_event)",
+        "INBOX/events/ -> INBOX/processed/"
+      ],
+      "project_slug": "business-brain"
+    },
+    {
+      "id": "timers",
+      "tab_label": "2. Timers",
+      "title": "Timers & Schedules — Routine e Follow-Up Dinamici",
+      "theory": "Oltre ai cron fissi, l'agente deve poter schedulare sveglie one-shot e controlli di staleness per riprendere task a distanza di ore o giorni.",
+      "implementation": "Store persistente timers.json con API deterministiche (add_timer, cancel_timer, fire_due_timers), discovery scheduler per opportunità ferme, demoni systemd 24/7 (paper_lab) e cron protetti da flock ogni 15 minuti.",
+      "modules": [
+        "engine/state_guard.py (add_timer / fire_due_timers)",
+        "engine/discovery_scheduler.py (find_stale_opportunities)",
+        "systemd: business-weekly-test.service (arena 24/7)",
+        "cron + flock: Fantacalcio (15m), Second Brain & ARERA (daily)"
+      ],
+      "project_slug": "business-brain"
+    },
+    {
+      "id": "memory",
+      "tab_label": "3. Memory",
+      "title": "Memory — Indice Snello + Archivi Profondi Validati",
+      "theory": "Separare un piccolo indice di contesto sempre carico dai repository completi evita il context bloat e mantiene la continuità tra sessioni.",
+      "implementation": "Ogni workspace usa un manuale compatto (AGENTS.md) + BRIEF.md pre-calcolato; sotto, SQLite WAL + FTS5 (1.203 chunk nel Second Brain) e store JSON validati con Pydantic dove state_guard impedisce cancellazioni silenziose.",
+      "modules": [
+        "brain/_generated/BRIEF.md + corse.db (SQLite WAL + FTS5)",
+        "engine/state_guard.py (Pydantic validator + anti-deletion guard)",
+        "engine/state_guard.py (compact_conversation_log + snapshot)",
+        "memory/heuristics.json + run_evals.jsonl (34 run valutate)"
+      ],
+      "project_slug": "second-brain-jarvis"
+    },
+    {
+      "id": "permissions",
+      "tab_label": "4. Permissions",
+      "title": "Permissions & Guardrails — Isolamento e Approvazioni",
+      "theory": "Un agente autonomo che gira da solo ha bisogno di confini rigidi su credenziali, budget API e azioni irreversibili o esterne.",
+      "implementation": "Azioni sensibili messe in coda dentro OUTBOX/pending_approvals/ (propose_approval / decide_approval), budget token controllato da quota_guard.py, utente OS isolato per esecuzioni autonome e verifica SPF/DKIM in ingresso.",
+      "modules": [
+        "OUTBOX/pending_approvals/ + memory/approvals.json",
+        "scripts/quota_guard.py + state/quota_ledger.json",
+        "scripts/fix_system_permissions.sh (isolamento utente dedicato)",
+        "Whitelist mittenti con verifica SPF/DKIM prima del triage"
+      ],
+      "project_slug": "business-brain"
+    },
+    {
+      "id": "outbox",
+      "tab_label": "5. Outbox",
+      "title": "Outbox — Consegna Deliberata e Quality Gate",
+      "theory": "L'agente non deve spammare l'utente né inviare output incompleti o accomodanti: decide se e quando interrompere e valida il messaggio prima dell'invio.",
+      "implementation": "Prima che esca qualsiasi email o report interviene pre_send_gate.py: gate deterministico che blocca placeholder (TODO/TBD), frasi sycophantic ('funziona al 100%'), gergo superfluo e supporta report compatti nei giorni senza novità.",
+      "modules": [
+        "engine/pre_send_gate.py (evaluate_report deterministico)",
+        "DAILY_QUIET_SECTIONS (anti notification-fatigue)",
+        "scripts/mailer.py (consegna solo dopo gate PASS)",
+        "tests/test_pre_send_gate.py & test_always_on_primitives.py"
+      ],
+      "project_slug": "business-brain"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "business-brain",
+      "title": "Business Brain v2 + Paper Lab",
+      "subtitle": "Piattaforma autonoma multi-agente con primitive Always-On, Meta-Coach e arena paper-trading 24/7",
+      "tier": "flagship",
+      "category": "AI & Agenti",
+      "status": "In produzione 24/7",
+      "card_summary": "Sistema multi-agente always-on in Python (~37.6k LOC, 56 test pytest) con orchestratore a fasi, Anti-Sycophancy Skeptic, Quality Gate pre-invio, Meta-Coach settimanale e laboratorio trading 24/7 via systemd.",
+      "problem": "Gli agenti autonomi lasciati in esecuzione su cicli giornalieri tendono a perdere stato, degradare il contesto, diventare eccessivamente ottimisti (sycophancy) e inviare report pieni di fuffa o dati inventati.",
+      "how_it_works": [
+        "Event Triage & Inbox FIFO: acquisisce email e segnali asincroni dentro INBOX/events/ con file lock, li valida per mittente e li accoda in ordine deterministico.",
+        "Pipeline Multi-Agente a Fasi: l'orchestratore esegue Scout + Lab (test reali su dati e siti veri), poi passa l'output a un Anti-Sycophancy Challenger che cerca falle tecniche e infine allo Strategist.",
+        "Validazione Deterministica (State Guard + Pre-Send Gate): Pydantic valida ogni scrittura su memoria JSON con protezione anti-cancellazione; pre_send_gate.py blocca TODO, gergo o affermazioni assolute non dimostrate.",
+        "Meta-Coach Settimanale: ogni lunedì legge i log run_evals.jsonl, la scorecard del Paper Lab e i diff Git per aggiornare in autonomia le euristiche decisionali.",
+        "Paper Lab & Modulo B2B: parallelamente un demone systemd esegue 7 strategie di paper-trading con fisica di mercato realistica su SQLite WAL e alimenta uno scanner B2B con generazione report PDF."
+      ],
+      "architecture_nodes": [
+        {"label": "Event Inbox + Timers", "sub": "FIFO + flock + timers.json"},
+        {"label": "Multi-Phase Orchestrator", "sub": "Scout+Lab → Skeptic → Strategist"},
+        {"label": "State Guard (Pydantic)", "sub": "JSON Memory + Snapshot"},
+        {"label": "Pre-Send Gate", "sub": "Anti-placeholder & Anti-sycophancy"},
+        {"label": "Outbox & Paper Lab", "sub": "Mailer + Arena 24/7 (SQLite)"}
+      ],
+      "engineering_decisions": [
+        "Separazione netta tra memoria strutturata validata (JSON + Pydantic) e viste Markdown renderizzate in sola lettura per gli agenti.",
+        "Anti-Sycophancy esplicito sia a livello di ruolo agentico (Skeptic) sia deterministico via regex/regole nel pre_send_gate.py.",
+        "Suite pytest dedicata alle 5 primitive Always-On (test_always_on_primitives.py) più 16 test di resilienza per il Paper Lab.",
+        "Quota guard e pending approvals per evitare spesa API incontrollata o azioni esterne senza consenso."
+      ],
+      "evidence_modules": [
+        {"name": "engine/orchestrator.py", "role": "Ciclo multi-fase Triage → Scout → Skeptic → Strategist → Gate → Mail → Git"},
+        {"name": "engine/state_guard.py", "role": "Validatore Pydantic atomico, timer one-shot, approvals e renderer Markdown"},
+        {"name": "engine/pre_send_gate.py", "role": "Gate deterministico anti-placeholder, anti-sycophancy e quiet sections"},
+        {"name": "engine/event_triage.py & discovery_scheduler.py", "role": "Coda eventi FIFO e monitoraggio opportunità stale"},
+        {"name": "paper_lab/run_arena.py & core/physics.py", "role": "Arena paper-trading 24/7 su SQLite WAL con 7 strategie e slippage reale"},
+        {"name": "b2b_agency_project/engine/scanner.py", "role": "Scanner prezzi B2B, storico SQLite, verifica Gemini e generatore PDF"}
+      ],
+      "metrics": [
+        {"value": "37.6k+", "label": "LOC Python first-party"},
+        {"value": "56", "label": "Test pytest verdi (40 + 16)"},
+        {"value": "34", "label": "Run cognitive evals tracciate"},
+        {"value": "7", "label": "Strategie paper-trading 24/7"}
+      ],
+      "tech_stack": ["Python 3.13", "Pydantic", "pytest", "SQLite WAL", "systemd", "Claude & Gemini", "flock"],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "slug": "second-brain-jarvis",
+      "title": "Personal Jarvis & Multi-Agent Second Brain",
+      "subtitle": "Assistente personale e coach atletico con 5 sub-agenti, SQLite FTS5 e sync API automatici",
+      "tier": "flagship",
+      "category": "AI & Agenti",
+      "status": "Attivo ogni giorno",
+      "card_summary": "Ecosistema operativo personale (~7.1k LOC Python) con 5 sub-agenti specializzati, indice istantaneo pre-calcolato (BRIEF.md), ricerca full-text SQLite FTS5 su 1.203 chunk e sync cron multi-API.",
+      "problem": "Coordinare preparazione atletica (corsa/tennis), recupero fisiologico (HRV/sonno), scuola e calendario senza far esplorare decine di file agli agenti AI ad ogni turno (risparmiando tempo e token).",
+      "how_it_works": [
+        "Pre-Computed Context Loading: invece di fare esplorare il filesystem, l'optimizer genera brain/_generated/BRIEF.md con pronto stato, metrica recupero, agenda 48h e note recenti.",
+        "Hybrid Storage (Markdown + SQLite WAL/FTS5): 70 nodi Markdown leggibili dall'umano e indicizzati automaticamente in corse.db (1.203 chunk FTS5, 1.895 eventi calendario, 453 record wellness).",
+        "Orchestratore + 5 Sub-Agenti: John delega analisi parallele a 5 ruoli specializzati definiti via skill (fisiologia/sport, stratega domenicale, agenda scuola/scout, nutrizione, manutenzione/ottimizzazione).",
+        "Sync Cron Multi-API: due volte al giorno sync_all.py sincronizza Intervals.icu, Strava, Google Calendar e registro scolastico Spaggiari in locale."
+      ],
+      "architecture_nodes": [
+        {"label": "Multi-API Sync", "sub": "Intervals, Strava, Calendar, Scuola"},
+        {"label": "SQLite WAL + FTS5", "sub": "1.203 chunk + 453 wellness"},
+        {"label": "Optimizer & BRIEF.md", "sub": "Context pre-calcolato istantaneo"},
+        {"label": "CLI coach.py", "sub": "search / today / status / note"},
+        {"label": "5 Sub-Agenti", "sub": "Orchestrazione specialistica"}
+      ],
+      "engineering_decisions": [
+        "Regola di inviolabilità dei file di sistema: AGENTS.md resta puro manuale di routing, i dati vivono solo nei nodi brain/ e in SQLite.",
+        "Single-call context loading tramite BRIEF.md e CLI (python3 coach.py search) invece di grep lenti su decine di note.",
+        "Separazione tra eventi calendario e regole anti-notifica per zero interruzioni indesiderate."
+      ],
+      "evidence_modules": [
+        {"name": "coach.py & src/cli.py", "role": "CLI operativa (brief, today, search FTS5, status, pb, races, note, optimize)"},
+        {"name": "src/coach/optimizer.py & brain_engine.py", "role": "Ricostruzione indice FTS5, linting wikilink e generazione BRIEF.md"},
+        {"name": "src/sync/intervals.py & strava.py", "role": "Pipeline telemetria allenamenti, readiness e metriche HRV/TSB"},
+        {"name": "src/sync/calendar_push.py & classeviva.py", "role": "Sincronizzazione bidirezionale Google Calendar e impegni scolastici"},
+        {"name": ".agents/skills/team-agenti/SKILL.md", "role": "Protocollo e system prompt dei 5 sub-agenti specialisti"}
+      ],
+      "metrics": [
+        {"value": "7.1k", "label": "LOC Python first-party"},
+        {"value": "1.203", "label": "Chunk indicizzati FTS5"},
+        {"value": "5", "label": "Sub-agenti orchestrati"},
+        {"value": "4", "label": "Integrazioni API via cron"}
+      ],
+      "tech_stack": ["Python", "SQLite WAL + FTS5", "Google Calendar API", "Intervals.icu", "Strava API", "Subagents"],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "slug": "fantacalcio-engine",
+      "title": "Fantacalcio Autonomous Engine & Simulator",
+      "subtitle": "Pipeline autonoma con multi-scraper, cron ogni 15 minuti e simulatore Monte Carlo 10k+",
+      "tier": "flagship",
+      "category": "AI & Agenti",
+      "status": "Attivo via cron 15m",
+      "card_summary": "Sistema decisionale autonomo (~7.3k LOC Python, 13 tabelle SQLite) che raccoglie probabili formazioni e infortuni, simula i matchup con 10.000+ iterazioni Monte Carlo, genera dashboard HTML e invia alert pre-partita.",
+      "problem": "Le decisioni di formazione settimanali richiedono incrociare fonti eterogenee (probabili formazioni, ballottaggi, infermeria, calendario lega, regole personalizzate) con tempistiche critiche a ridosso dell'inizio giornata.",
+      "how_it_works": [
+        "Multi-Source Scraping Resiliente: 5 moduli dedicati acquisiscono rose, statistiche, probabili formazioni, bollettini infermeria e calendario Serie A salvando snapshot storici in SQLite (13 tabelle).",
+        "Modello Statistico & Simulatore Monte Carlo: simulator.py calcola Fixture Difficulty Rating (FDR), confronta i moduli tattici e lancia 10.000+ simulazioni Monte Carlo per stimare distribuzioni di probabilità e punteggi attesi.",
+        "Pipeline Multi-Modalità: pipeline.py supporta esecuzioni full, weekly (giovedì/venerdì), prematch (check a -2h e -1h) e postmatch.",
+        "Scheduler Autonomo & Dashboard: cron ogni 15 minuti con lock flock (scheduler_tick.py), genera automaticamente dashboard.html statica e lancia notifiche solo quando cambia una soglia critica."
+      ],
+      "architecture_nodes": [
+        {"label": "Cron 15m + flock", "sub": "scheduler_tick.py"},
+        {"label": "5 Scraper Dedicati", "sub": "Formazioni, infermeria, lega"},
+        {"label": "SQLite (13 tabelle)", "sub": "Snapshot & storico partite"},
+        {"label": "Monte Carlo 10k+", "sub": "NumPy / Pandas + FDR"},
+        {"label": "Dashboard & Alert", "sub": "HTML statico + notifier"}
+      ],
+      "engineering_decisions": [
+        "Lock di sistema flock sugli script cron per evitare sovrapposizioni in caso di rete lenta.",
+        "Separazione tra raccolta grezza (data/snapshots, raw JSON), normalizzazione team_map.py e motore di simulazione pura.",
+        "Architettura event-driven per la modalità prematch: silenzio durante la settimana, massima frequenza sotto deadline."
+      ],
+      "evidence_modules": [
+        {"name": "pipeline.py & scheduler_tick.py", "role": "Orchestratore modalità weekly/prematch/postmatch e tick ogni 15 minuti"},
+        {"name": "simulator.py & analyzer.py", "role": "Motore Monte Carlo 10.000+ iterazioni, FDR e confronto moduli"},
+        {"name": "scraper_*.py & league_sync.py", "role": "Acquisizione probabili formazioni, infermeria, calendario e lega"},
+        {"name": "db_schema.py & genera_dashboard.py", "role": "Schema relazionale 13 tabelle e generatore dashboard HTML"}
+      ],
+      "metrics": [
+        {"value": "7.3k", "label": "LOC Python first-party"},
+        {"value": "13", "label": "Tabelle SQLite relazionali"},
+        {"value": "10.000+", "label": "Iterazioni Monte Carlo / run"},
+        {"value": "15 min", "label": "Frequenza tick con flock"}
+      ],
+      "tech_stack": ["Python", "SQLite", "NumPy", "Pandas", "Cron + flock", "HTML Generator"],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "slug": "banco-alimentare-vision",
+      "title": "Banco Alimentare — AI Vision & Scanner WIA",
+      "subtitle": "Software desktop con scanner fisico, estrazione AI Vision a cascata e validazione matematica per il volontariato",
+      "tier": "flagship",
+      "category": "Hardware & Vision",
+      "status": "Usato sul campo · v4.3",
+      "card_summary": "Applicazione desktop Windows costruita per la Giornata Nazionale della Colletta Alimentare: acquisisce moduli cartacei da scanner ADF/WIA, estrae i dati con AI Vision a cascata, verifica le somme algebriche e scrive direttamente nei file Excel gestionali.",
+      "problem": "Durante la Colletta Alimentare centinaia di schede corriere cartacee (MOD. A) compilate a mano devono essere trascritte in Excel in poche ore senza errori di somma o battitura, da volontari non tecnici.",
+      "how_it_works": [
+        "Bootstrap 1-Clic Zero Competenze Tecniche: lo script AVVIA_BANCO_ALIMENTARE.bat configura ambiente e dipendenze al primo lancio e apre subito l'interfaccia grafica.",
+        "Acquisizione Hardware Diretta: modulo WIA (Windows Image Acquisition) che pilota scanner ADF multi-pagina o piano vetro direttamente dall'app, oltre all'import di file esistenti.",
+        "AI Vision Extraction a Cascata: modelli Vision analizzano le tabelle compilate a mano seguendo un prompt strutturato per estrarre categorie, colli e pesi.",
+        "Validazione Deterministica + Output Excel: prima di scrivere il file Excel gestionale (MOD. A), il motore verifica matematicamente righe, totali e coerenza segnalando eventuali discrepanze da correggere in UI."
+      ],
+      "architecture_nodes": [
+        {"label": "Scanner ADF / WIA", "sub": "Acquisizione hardware diretta"},
+        {"label": "AI Vision a Cascata", "sub": "Estrazione strutturata MOD. A"},
+        {"label": "Validatore Matematico", "sub": "Controllo somme & anomalie"},
+        {"label": "UI Revisione Rapida", "sub": "Conferma operatore umano"},
+        {"label": "Scrittura Excel Master", "sub": "Compilazione automatica"}
+      ],
+      "engineering_decisions": [
+        "Human-in-the-loop guidato dalla matematica: l'AI estrae, ma la validazione deterministica dei totali blocca gli errori silenziosi prima del salvataggio su Excel.",
+        "Distribuzione tramite GitHub Releases e pacchetto 1-clic per funzionare su PC Windows di magazzino senza Git né competenze CLI.",
+        "Architettura modulare separando driver scanner, estrattori AI, validazione e layer Excel."
+      ],
+      "evidence_modules": [
+        {"name": "APP_DATA/main_v3.py & src/ui/", "role": "Entry point e interfaccia operativa per i volontari"},
+        {"name": "APP_DATA/src/scanner/", "role": "Integrazione Windows WIA per scanner ADF e piano vetro"},
+        {"name": "APP_DATA/src/extractors/ & services/", "role": "Pipeline AI Vision a cascata guidata da prompt strutturato"},
+        {"name": "APP_DATA/src/validation/ & excel/", "role": "Verifica algebrica somme e scrittura su gestionale Excel"}
+      ],
+      "metrics": [
+        {"value": "v4.3", "label": "Release sul campo"},
+        {"value": "WIA + AI", "label": "Hardware scanner + Vision"},
+        {"value": "100%", "label": "Check matematico somme"},
+        {"value": "1-Clic", "label": "Avvio zero-terminale (.bat)"}
+      ],
+      "tech_stack": ["Python", "AI Vision", "Windows WIA", "Excel Automation", "Desktop UI", "GitHub Releases"],
+      "github_url": "https://github.com/John-Hole/banco-alimentare-gestione-schede",
+      "live_url": ""
+    },
+    {
+      "slug": "contratti-arera",
+      "title": "Monitor Contratti & Bollette (ARERA Open Data)",
+      "subtitle": "Motore giornaliero zero-dipendenze che analizza offerte Luce, Gas e Fibra sugli Open Data ufficiali ARERA",
+      "tier": "flagship",
+      "category": "AI & Agenti",
+      "status": "Attivo · Anonimizzato",
+      "card_summary": "Sistema automatico in Python puro (zero dipendenze esterne) che scarica ogni giorno gli Open Data XML/CSV di ARERA, simula il costo annuo reale sui profili estratti dalle bollette (fasce F1/F2/F3 e PCS gas) e genera report di risparmio con diff giornaliero.",
+      "problem": "Capire se una tariffa luce, gas o fibra conviene davvero rispetto alla bolletta attuale è quasi impossibile a occhio tra quote fisse, fasce orarie, coefficiente PCS locale del gas, sconti temporanei e condizioni per clienti vulnerabili.",
+      "how_it_works": [
+        "Ingestione Open Data ARERA: monitor_offerte.py interroga ogni giorno l'indice ufficiale del Portale Offerte ARERA e scarica i dataset XML/CSV di luce e gas con sola libreria standard Python.",
+        "Modellazione sui Profili Bolletta Reali: calcola la spesa annua effettiva applicando i consumi storici ripartiti per fasce (F1/F2/F3), il PCS gas della zona e separando utenze attive da utenze a consumo zero (ottimizzazione quota fissa).",
+        "Diff Giornaliero & Snapshot: confronta la classifica Top 10 odierna con state/offerte_snapshot.json del giorno precedente per evidenziare solo nuove entrate, ribassi reali o rincari.",
+        "Output Multi-Formato & Cloud Sync: produce Report-Giornaliero-Offerte.md, dossier PDF comparativi e sincronizza automaticamente su Google Drive."
+      ],
+      "architecture_nodes": [
+        {"label": "ARERA Open Data XML/CSV", "sub": "Fetch giornaliero stdlib"},
+        {"label": "Catalogo Fibra & SIM", "sub": "Check HTTP cataloghi telco"},
+        {"label": "Motore Calcolo Bollette", "sub": "Fasce F1/F2/F3 + PCS + Fisse"},
+        {"label": "Snapshot Diff Engine", "sub": "Variazioni vs giorno prima"},
+        {"label": "Markdown / PDF + Drive", "sub": "Report classifica risparmio"}
+      ],
+      "engineering_decisions": [
+        "Zero dipendenze esterne nel core parser (solo stdlib Python: urllib, xml.etree, csv, json) per girare in qualsiasi ambiente senza fragilità.",
+        "Separazione completa di configurazioni/cataloghi e snapshot di stato per audit riproducibili nel tempo.",
+        "Anonimizzazione totale nella pubblicazione: nessun nome, indirizzo, codice POD/PDR o documento privato è esposto nel portfolio."
+      ],
+      "evidence_modules": [
+        {"name": "monitor_offerte.py", "role": "Parser XML/CSV ARERA Open Data, motore calcolo fasce/PCS e diff snapshot"},
+        {"name": "config/telecom_catalog.json", "role": "Catalogo strutturato offerte Fibra e Mobile con regole di verifica HTTP"},
+        {"name": "state/offerte_snapshot.json", "role": "Stato storico giornaliero per tracciare delta prezzi e novità"},
+        {"name": "Report-Giornaliero-Offerte.md + Dossier PDF", "role": "Classifiche ordinate per risparmio netto rispetto alla baseline"}
+      ],
+      "metrics": [
+        {"value": "0 deps", "label": "Solo stdlib Python nel parser"},
+        {"value": "4", "label": "Verticali (Luce, Gas, Fibra, SIM)"},
+        {"value": "Daily", "label": "Diff automatico vs snapshot"},
+        {"value": "100%", "label": "Dati personali anonimizzati"}
+      ],
+      "tech_stack": ["Python stdlib", "XML/CSV Parsing", "ARERA Open Data", "Diff Engine", "PDF Reports", "Google Drive Sync"],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "slug": "scuola-spaggiari",
+      "title": "Ecosistema Scuola & Spaggiari (+ ClasseMorta WIP)",
+      "subtitle": "OrarioScuola PWA con Gemini Vision, sync automatico registro → Google Calendar e nuovo progetto ClasseMorta",
+      "tier": "other",
+      "category": "AI & Automazione",
+      "status": "Attivo + In sviluppo",
+      "card_summary": "Tre tasselli collegati attorno al registro scolastico Spaggiari: PWA OrarioScuola con Gemini Vision API e widget Samsung, cron sync_classeviva.py verso Google Calendar/SQLite e nuovo client sperimentale ClasseMorta.",
+      "problem": "Gli strumenti scolastici ufficiali hanno UI lente, nessuna integrazione nativa con calendari personali o assistenti AI e richiedono consultazione manuale continua di orari, compiti e verifiche.",
+      "how_it_works": [
+        "OrarioScuola PWA (GitHub): prende uno screenshot o URL dell'orario Spaggiari EDT, estrae lezioni, aule e docenti tramite Gemini Vision API e li serve in una PWA offline-first con Live Timeline.",
+        "Widget Feed Tempo Reale: espone un endpoint compatibile con widget Samsung Galaxy S24 (One UI / AOD) per vedere prossima materia e aula a colpo d'occhio.",
+        "ClasseViva Sync nel Second Brain: sync_classeviva.py gira via cron ogni giorno sincronizzando compiti, verifiche e assenze su Google Calendar e dentro corse.db (tabella classeviva_events).",
+        "Nuovo progetto in sviluppo — ClasseMorta: evoluzione attualmente in progettazione per creare un'esperienza alternativa più veloce, pulita e automatizzabile sopra i flussi Spaggiari."
+      ],
+      "architecture_nodes": [
+        {"label": "Screenshot / API Spaggiari", "sub": "Orari, compiti, verifiche"},
+        {"label": "Gemini Vision + Sync Script", "sub": "Estrazione strutturata"},
+        {"label": "OrarioScuola PWA", "sub": "Offline Timeline + Widget S24"},
+        {"label": "Google Calendar + SQLite", "sub": "48 eventi in Second Brain"},
+        {"label": "ClasseMorta (WIP)", "sub": "Nuovo client in sviluppo"}
+      ],
+      "engineering_decisions": [
+        "Uso di Gemini Vision per trasformare tabelle grafiche scolastiche (spesso esportate solo come immagini) in dati JSON strutturati senza trascrizioni manuali.",
+        "Integrazione diretta col Second Brain per incrociare il carico di verifiche scolastiche con allenamenti di corsa e sonno.",
+        "Sviluppo incrementale: da PWA singola (OrarioScuola) a demone cron (sync_classeviva.py) fino alla progettazione della nuova generazione (ClasseMorta)."
+      ],
+      "evidence_modules": [
+        {"name": "John-Hole/OrarioScuola (api/, public/, tests/)", "role": "PWA offline, parser Gemini Vision API e feed JSON widget"},
+        {"name": "run/sync_classeviva.py & src/sync/classeviva.py", "role": "Cron giornaliero verso Google Calendar e tabella SQLite classeviva_events"},
+        {"name": "ClasseMorta (In sviluppo)", "role": "Progettazione nuova interfaccia e workflow rapidi per studenti"}
+      ],
+      "note_wip": "ClasseMorta è il nuovo cantiere collegato a questo filone: l'obiettivo è unire le lezioni apprese tra OrarioScuola e il sync automatico del Second Brain in una nuova app/workflow dedicata.",
+      "metrics": [
+        {"value": "PWA", "label": "Offline-first + Galaxy Widget"},
+        {"value": "Vision", "label": "Parsing orari da screenshot"},
+        {"value": "48+", "label": "Eventi scuola sincronizzati in DB"},
+        {"value": "WIP", "label": "Nuova versione ClasseMorta"}
+      ],
+      "tech_stack": ["JavaScript", "Gemini Vision API", "Python", "PWA / Service Worker", "Google Calendar API", "SQLite"],
+      "github_url": "https://github.com/John-Hole/OrarioScuola",
+      "live_url": ""
+    },
+    {
+      "slug": "bambulab-plotter",
+      "title": "Bambu Lab A1 Calligraphic Pen Plotter",
+      "subtitle": "Trasforma una stampante 3D in un plotter corsivo estraendo la calligrafia vettoriale da iPad fino al G-code",
+      "tier": "other",
+      "category": "Hardware & Vision",
+      "status": "Pubblico su GitHub",
+      "card_summary": "Suite Python (~4.7k LOC) che cattura curve di Bézier dalla scrittura Apple Pencil su iPad, sintetizza legature corsive naturali con micro-variazioni umane, compila file .gcode.3mf per Bambu Lab A1 e li invia via FTPS sulla stampante.",
+      "problem": "Scrivere su quaderni veri tramite stampante 3D produce normalmente caratteri rigidi e robotici con continui stacchi della penna tra una lettera e l'altra.",
+      "how_it_works": [
+        "Acquisizione Vettoriale da iPad: extract_ipad_handwriting.py legge fogli di calibrazione compilati con Apple Pencil in PDF ed estrae le curve matematiche di Bézier tramite PyMuPDF (fitz).",
+        "Motore Corsivo & Humanizer: notebook_writer.py impagina su righe reali da quaderno (rigatura italiana 1R da 8.0 mm), calcola legature fluide tra lettere senza sollevamenti inutili e aggiunge micro-variazioni realistiche.",
+        "Compilazione G-code & 3MF: genera percorsi utensile ottimizzati con alzate rapide sull'asse Z e impacchetta il risultato nel formato .gcode.3mf nativo per Bambu Studio.",
+        "Anteprima & Deploy Wireless: genera specimen diagnostici ad alta risoluzione (PNG/SVG) e trasferisce il job direttamente sulla MicroSD della stampante via FTPS implicito."
+      ],
+      "architecture_nodes": [
+        {"label": "iPad PDF (Apple Pencil)", "sub": "Foglio calibrazione compilato"},
+        {"label": "PyMuPDF Bézier Extractor", "sub": "Normalizzazione font JSON"},
+        {"label": "Notebook Writer + Humanizer", "sub": "Legature corsive su rigo 1R"},
+        {"label": "G-code + .3mf Packager", "sub": "Z-hop rapido & specimen PNG"},
+        {"label": "FTPS Implicito (990)", "sub": "Upload diretto su stampante"}
+      ],
+      "engineering_decisions": [
+        "Estrazione matematica pura delle curve vettoriali dal PDF invece di rasterizzare e vettorializzare immagini (precisione sub-millimetrica).",
+        "Specimen visivo di debug per ogni glifo con marker verde di attacco e rosso di stacco per tarare le connessioni corsive.",
+        "Preset fisici tarati sulla rigatura reale 1R da 8.0 mm dei quaderni italiani."
+      ],
+      "evidence_modules": [
+        {"name": "extract_ipad_handwriting.py", "role": "Estrazione curve di Bézier da PDF Apple Pencil e normalizzazione baseline"},
+        {"name": "notebook_writer.py", "role": "Impaginazione quaderno 1R, legature corsive, humanizer e compilatore .gcode.3mf"},
+        {"name": "generate_alphabet_specimen.py", "role": "Rendering analitico con punti di attacco/stacco e guida rigo"},
+        {"name": "upload_to_printer.py", "role": "Client FTPS implicito per invio diretto su MicroSD (credenziali locali non committate)"}
+      ],
+      "images": [
+        {
+          "src": "assets/img/anteprima_alfabeto_quaderno.png",
+          "alt": "Simulazione di scrittura corsiva su rigo di quaderno 1R generata dal motore notebook_writer.py",
+          "caption": "Rendering su quaderno 1R simulato con connessioni corsive e micro-variazioni di tratto."
+        },
+        {
+          "src": "assets/img/anteprima_tabella_alfabeto.png",
+          "alt": "Tabella analitica dei glifi estratti con punti verdi di attacco e rossi di stacco",
+          "caption": "Specimen di calibrazione glifi: ogni carattere mostra i punti di ingresso (verde) e uscita (rosso) per le legature."
+        }
+      ],
+      "metrics": [
+        {"value": "4.7k", "label": "LOC Python"},
+        {"value": "Bézier", "label": "Vettoriale puro da Apple Pencil"},
+        {"value": "8.0 mm", "label": "Tarato su rigatura reale 1R"},
+        {"value": ".gcode.3mf", "label": "Compilazione & FTPS diretto"}
+      ],
+      "tech_stack": ["Python", "PyMuPDF (fitz)", "G-code / 3MF", "Bézier Curves", "FTPS", "Hardware 3D"],
+      "github_url": "https://github.com/John-Hole/Bambulab-Plotter",
+      "live_url": ""
+    },
+    {
+      "slug": "giornalino-redazione",
+      "title": "Redazione AI — Editorial Multi-Agent Second Brain",
+      "subtitle": "Redazione giornalistica aumentata con 5 sub-agenti, profilo di stile anti-cliché e SQLite FTS5",
+      "tier": "other",
+      "category": "AI & Automazione",
+      "status": "Attivo",
+      "card_summary": "Sistema editoriale per il giornalino d'istituto basato su SQLite FTS5 (redazione.db), CLI redazione.py, analisi quantitativa dello stile di scrittura reale e guardrails rigidi contro i cliché da LLM.",
+      "problem": "I modelli linguistici scrivono articoli pieni di frasi fatte e toni artificiali, perdendo il filo delle fonti e delle interviste tra un numero e l'altro.",
+      "how_it_works": [
+        "Training sullo Stile Reale: il comando redazione.py analizza-stile estrae metriche dagli articoli precedenti dell'autore per preservare ritmo e voce autentica.",
+        "Guardrails Anti-Cliché in AGENTS.md: elenco esplicito di formule vietate e obbligo di zero invenzioni su date, circolari o dichiarazioni.",
+        "Archivio Redazionale FTS5: articoli, messaggi per interviste e rubrica fonti indicizzati in SQLite FTS5 per recupero istantaneo.",
+        "Flusso Idea → Articolo: comando CLI redazione.py idea genera scheda fonti e bozza messaggi pronti per raccogliere dichiarazioni."
+      ],
+      "architecture_nodes": [
+        {"label": "Training Corpus", "sub": "Analisi stile reale"},
+        {"label": "CLI redazione.py", "sub": "idea / msg / search / list"},
+        {"label": "SQLite FTS5 (redazione.db)", "sub": "Articoli, fonti, stile"},
+        {"label": "5 Ruoli Redazionali", "sub": "Scout, Interviste, Stesura, Edit"},
+        {"label": "Guardrail Zero-Cliché", "sub": "Verifica fonti & voce umana"}
+      ],
+      "engineering_decisions": [
+        "Stessa architettura collaudata del Second Brain adattata a un dominio completamente diverso (produzione editoriale).",
+        "Divieto esplicito di allucinazione su citazioni e dati: se manca una fonte, l'agente prepara la domanda per l'intervista invece di inventare."
+      ],
+      "evidence_modules": [
+        {"name": "redazione.py", "role": "CLI con sottocomandi brief, idea, msg, analizza-stile, search, status, list"},
+        {"name": "redazione.db", "role": "Database SQLite con tabelle articoli, messaggi, storico_stile e fts_redazione"},
+        {"name": "AGENTS.md & brain/", "role": "Regole anti-AI-slop e rubrica fonti strutturata"}
+      ],
+      "metrics": [
+        {"value": "FTS5", "label": "Ricerca full-text su fonti/bozze"},
+        {"value": "5", "label": "Ruoli editoriali specializzati"},
+        {"value": "CLI", "label": "Workflow completo da terminale"}
+      ],
+      "tech_stack": ["Python", "SQLite FTS5", "Style Profiling", "Prompt Guardrails", "CLI"],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "slug": "dealfinder-cli",
+      "title": "DealFinder — Agent-Ready Price Comparator",
+      "subtitle": "Comparatore prezzi multi-marketplace con normalizzazione FX in €/mese e output JSON per agenti",
+      "tier": "other",
+      "category": "AI & Automazione",
+      "status": "Completato · 6 file test",
+      "card_summary": "Package Python modulare (~3k LOC, 6 suite di test) per interrogare marketplace digitali, normalizzare valute e durate in €/mese, importare pagine HTML salvate offline ed esporre JSON pulito pronto per tool-calling agentico.",
+      "problem": "I prezzi di servizi digitali su marketplace internazionali variano per valuta, durata (1/3/12 mesi) e tipologia di offerta, rendendo il confronto manuale lento e difficile da automatizzare.",
+      "how_it_works": [
+        "Query & Scraping Flessibile: raccoglie offerte via API dei marketplace accessibili o da snapshot HTML salvati localmente nella cartella inbox/.",
+        "Classificazione & Normalizzazione FX: classify.py etichetta automaticamente la tipologia di offerta (senza scarti silenziosi) e fx.py converte tutto in costo mensile equivalente in EUR.",
+        "Doppio Output (Umano + Agente): genera automaticamente report Markdown leggibili in reports/ oppure JSON strutturato (--json --no-save) pensati per pipeline agentiche."
+      ],
+      "architecture_nodes": [
+        {"label": "CLI Query (--months, --max)", "sub": "cli.py & query.py"},
+        {"label": "Sources / HTML Inbox", "sub": "API o parsing offline"},
+        {"label": "Classify + FX Engine", "sub": "Tagging + €/mese in EUR"},
+        {"label": "Report MD o Raw JSON", "sub": "Output per umani o agenti AI"}
+      ],
+      "engineering_decisions": [
+        "Design agent-ready: flag --json --no-save per trasformare il tool in una skill/tool invocabile da un agente superiore.",
+        "6 moduli di test separati per FX, parsing query, classificazione, report e sorgenti."
+      ],
+      "evidence_modules": [
+        {"name": "dealfinder/cli.py & models.py", "role": "Interfaccia CLI e modelli dati tipizzati per offerte e query"},
+        {"name": "dealfinder/classify.py & fx.py", "role": "Classificazione offerte e conversione valuta normalizzata al mese"},
+        {"name": "tests/ (6 suite)", "role": "test_classify, test_fx, test_query, test_report, test_sources, test_legacy_real_data"}
+      ],
+      "metrics": [
+        {"value": "3.0k", "label": "LOC Python package"},
+        {"value": "6", "label": "File suite di test unitari"},
+        {"value": "JSON/MD", "label": "Output nativo agent-ready"}
+      ],
+      "tech_stack": ["Python", "CLI / JSON", "HTML Parsing", "FX Normalization", "unittest"],
+      "github_url": "",
+      "live_url": ""
+    },
+    {
+      "slug": "grest-tournament",
+      "title": "GREST — Sistema Gestione Torneo",
+      "subtitle": "Applicazione full-stack Node.js per tornei estivi con classifica live, bonus/malus e pannello admin",
+      "tier": "other",
+      "category": "GREST & Eventi",
+      "status": "Usato dal vivo",
+      "card_summary": "Suite web Node.js progettata per gestire sul campo tornei di oratori e campi estivi: calendario partite, classifica aggiornata in tempo reale, gestione bonus/malus e avvio server locale con 1 clic.",
+      "problem": "Durante un torneo estivo con decine di ragazzi, fogli volanti e classifiche aggiornate a fine giornata creano confusione continua su punteggi, spareggi e calendario.",
+      "how_it_works": [
+        "Server Locale Zero-Config: avviabile con doppio clic tramite script .bat (AVVIA_SERVER.bat) anche senza connessione internet sul PC dell'oratorio.",
+        "Classifica Live & Bonus/Malus: l'area admin registra risultati e punti extra di gioco/comportamento, aggiornando istantaneamente classifica e grafici.",
+        "Separazione Ruoli: vista pubblica leggibile da telefono/proiettore e pannello amministratore protetto da accesso dedicato."
+      ],
+      "architecture_nodes": [
+        {"label": "Avvio 1-Clic Node.js", "sub": "Server locale http://3000"},
+        {"label": "API Gestione Torneo", "sub": "Partite, squadre, bonus/malus"},
+        {"label": "Area Admin Protetta", "sub": "Inserimento rapido risultati"},
+        {"label": "Classifica & Calendario Live", "sub": "Vista pubblico & proiettore"}
+      ],
+      "engineering_decisions": [
+        "Progettato per funzionare su LAN locale senza dipendere dal Wi-Fi esterno durante gli eventi estivi.",
+        "Strumenti operativi completi di backup/reset per preparare rapidamente una nuova edizione."
+      ],
+      "evidence_modules": [
+        {"name": "Grest/ & frontend/", "role": "Server Node.js, logiche torneo e interfaccia grafica classifica"},
+        {"name": "AVVIA_SERVER.bat & RESET_DB.bat", "role": "Automazione avvio e manutenzione per animatori non tecnici"}
+      ],
+      "metrics": [
+        {"value": "Node.js", "label": "Full-stack self-hosted"},
+        {"value": "Live", "label": "Classifica e bonus/malus"},
+        {"value": "1-Clic", "label": "Avvio immediato in LAN"}
+      ],
+      "tech_stack": ["Node.js", "JavaScript", "HTML/CSS", "Local Server", "Admin Panel"],
+      "github_url": "https://github.com/John-Hole/GREST",
+      "live_url": ""
+    },
+    {
+      "slug": "realmong-us",
+      "title": "Realmong Us — Live Multiplayer Platform",
+      "subtitle": "Among Us nella vita reale sincronizzato in tempo reale con Firebase Realtime Database e schermi dedicati",
+      "tier": "other",
+      "category": "GREST & Eventi",
+      "status": "Usato dal vivo",
+      "card_summary": "Piattaforma web multiplayer per giocare ad Among Us dal vivo in campi estivi, GREST e feste: sincronizza istantaneamente telefoni dei giocatori, vista Master, ruolo Scienziato e maxischermo di sala via Firebase.",
+      "problem": "Organizzare un gioco di deduzione dal vivo con 15-30 partecipanti è caotico senza un sistema centrale che assegni ruoli segreti, tracci task completate e coordini votazioni e riunioni di emergenza in tempo reale.",
+      "how_it_works": [
+        "Viste Multi-Ruolo Dedicate: interfacce separate per Giocatore (giocatore.html), Regia Master (master.html), Scienziato (scienziato.html) e Maxischermo comune (schermo.html).",
+        "Stato Real-Time su Firebase: Firebase Realtime Database propaga in millisecondi stato partita, sabotaggi, riunioni d'emergenza e avanzamento task a tutti i dispositivi connessi.",
+        "Security Rules & Deploy Rapido: regole Firebase dedicate (firebase-rules.json) e deploy immediato su Vercel."
+      ],
+      "architecture_nodes": [
+        {"label": "Master Console", "sub": "master.html (regia partita)"},
+        {"label": "Firebase Realtime DB", "sub": "Sync stato + firebase-rules"},
+        {"label": "Client Giocatori", "sub": "giocatore.html & scienziato.html"},
+        {"label": "Maxischermo Sala", "sub": "schermo.html (progress & vote)"}
+      ],
+      "engineering_decisions": [
+        "Separazione degli endpoint HTML per ruolo per ridurre al minimo il carico UI su smartphone durante la corsa dal vivo.",
+        "Sincronizzazione basata su stato condiviso Firebase per zero necessità di installare app dagli store."
+      ],
+      "evidence_modules": [
+        {"name": "master.html, giocatore.html, scienziato.html, schermo.html", "role": "4 interfacce sincronizzate per ogni attore del gioco dal vivo"},
+        {"name": "js/ & firebase-rules.json", "role": "Logica di stato real-time e regole di accesso Firebase"},
+        {"name": "vercel.json", "role": "Configurazione deploy immediato HTTPS"}
+      ],
+      "metrics": [
+        {"value": "4 Viste", "label": "Master, Player, Scientist, Screen"},
+        {"value": "Real-Time", "label": "Sync Firebase multi-device"},
+        {"value": "Zero App", "label": "Giocabile subito da browser"}
+      ],
+      "tech_stack": ["JavaScript", "Firebase Realtime DB", "HTML5/CSS3", "Vercel", "Multi-Screen UX"],
+      "github_url": "https://github.com/John-Hole/Realmong-Us",
+      "live_url": ""
+    },
+    {
+      "slug": "bans-player",
+      "title": "BANS — Offline-First Audio PWA",
+      "subtitle": "Web app audio progressiva con cache Service Worker per animazione, campi estivi e attività scout",
+      "tier": "other",
+      "category": "GREST & Eventi",
+      "status": "Usato dal vivo",
+      "card_summary": "Progressive Web App leggera e installabile per gestire playlist di bans e canzoni d'animazione in contesti all'aperto (GREST e scout) con funzionamento garantito anche a zero segnale.",
+      "problem": "Nei campi estivi o in montagna la connessione dati manca proprio quando serve far partire al volo una base musicale o un gioco d'animazione dal telefono collegato alle casse.",
+      "how_it_works": [
+        "Caching Completo via Service Worker: sw.js pre-carica asset, playlist e tracce audio per la riproduzione istantanea senza rete.",
+        "Generazione Automatica Playlist: script Node.js (generate-playlist.js) indicizza i file audio presenti in un indice JSON pronto per il player.",
+        "UX da Palco / Campo: pulsanti grandi e ricerca rapida in app.js ottimizzata per uso veloce su smartphone."
+      ],
+      "architecture_nodes": [
+        {"label": "Playlist Builder", "sub": "generate-playlist.js -> JSON"},
+        {"label": "Service Worker (sw.js)", "sub": "Precache asset & tracce"},
+        {"label": "PWA Mobile Player", "sub": "Riproduzione 100% offline"}
+      ],
+      "engineering_decisions": [
+        "Scelta di PWA zero-framework (vanilla JS + Service Worker) per massima reattività anche su smartphone economici.",
+        "Pipeline di build playlist automatizzata per aggiungere nuove tracce senza toccare il codice dell'interfaccia."
+      ],
+      "evidence_modules": [
+        {"name": "app.js, sw.js & manifest.json", "role": "Core player audio, caching offline Service Worker e installabilità PWA"},
+        {"name": "generate-playlist.js & playlist.json", "role": "Indicizzazione automatica del catalogo tracce"}
+      ],
+      "metrics": [
+        {"value": "100%", "label": "Offline-ready via Service Worker"},
+        {"value": "PWA", "label": "Installabile su iOS/Android"},
+        {"value": "Zero deps", "label": "Vanilla JS senza framework"}
+      ],
+      "tech_stack": ["JavaScript", "PWA", "Service Worker", "HTML5 Audio", "Node.js tooling"],
+      "github_url": "https://github.com/John-Hole/BANS",
+      "live_url": ""
+    },
+    {
+      "slug": "crypto-robber",
+      "title": "CryptoRobber",
+      "subtitle": "Sito web interattivo bilingue IT/EN pubblicato su GitHub Pages",
+      "tier": "other",
+      "category": "Web & Showcase",
+      "status": "Live su GitHub Pages",
+      "card_summary": "Progetto web leggero dedicato a una storia narrativa a tema crypto, dotato di switch linguistico istantaneo Italiano/Inglese e pubblicato direttamente su GitHub Pages.",
+      "problem": "Costruire un micro-sito narrativo rapido da navigare su qualsiasi dispositivo e consultabile sia in italiano sia in inglese senza ricaricare la pagina.",
+      "how_it_works": [
+        "Switch Bilingue Istantaneo: script.js aggiorna dinamicamente i testi dell'interfaccia tra italiano e inglese lato client.",
+        "Static Hosting Pulito: zero build step complessi, solo HTML/CSS/JS serviti direttamente via GitHub Pages."
+      ],
+      "architecture_nodes": [
+        {"label": "Markup Semantico", "sub": "index.html + style.css"},
+        {"label": "Motore i18n Client", "sub": "Switch IT / EN in script.js"},
+        {"label": "GitHub Pages CDN", "sub": "john-hole.github.io/CryptoRobber"}
+      ],
+      "engineering_decisions": [
+        "Zero framework e peso minimo per caricamento istantaneo da mobile."
+      ],
+      "evidence_modules": [
+        {"name": "index.html, style.css, script.js", "role": "Interfaccia statica e switch lingua istantaneo IT/EN"}
+      ],
+      "metrics": [
+        {"value": "IT / EN", "label": "Switch bilingue live"},
+        {"value": "Live", "label": "Ospitato su GitHub Pages"}
+      ],
+      "tech_stack": ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
+      "github_url": "https://github.com/John-Hole/CryptoRobber",
+      "live_url": "https://john-hole.github.io/CryptoRobber/"
+    },
+    {
+      "slug": "opera-restaurant",
+      "title": "L'Opera Restaurant",
+      "subtitle": "Landing page mobile-first per gastronomia e take away pubblicata su GitHub Pages",
+      "tier": "other",
+      "category": "Web & Showcase",
+      "status": "Live su GitHub Pages",
+      "card_summary": "Sito vetrina responsivo e veloce progettato per ristorante e take away con navigazione da smartphone e chiamata diretta click-to-call.",
+      "problem": "Dare a un'attività di ristorazione locale una presenza web immediata, pulita su mobile e orientata all'azione diretta del cliente (menu e telefonata).",
+      "how_it_works": [
+        "Layout Mobile-First: ottimizzato prima per schermi smartphone (dove arrivano quasi tutte le visite locali) con adattamento pulito su desktop.",
+        "Azioni Rapide: pulsante click-to-call diretto e struttura semplice servita in statico su GitHub Pages."
+      ],
+      "architecture_nodes": [
+        {"label": "Struttura Vetrina", "sub": "index.html + static/"},
+        {"label": "Layout Mobile-First", "sub": "Click-to-call & menu chiaro"},
+        {"label": "GitHub Pages", "sub": "john-hole.github.io/Opera-Restaurant"}
+      ],
+      "engineering_decisions": [
+        "Priorità assoluta a velocità di apertura da rete mobile e zero dipendenze esterne pesanti."
+      ],
+      "evidence_modules": [
+        {"name": "index.html & static/", "role": "Landing page statica e asset ottimizzati"}
+      ],
+      "metrics": [
+        {"value": "Mobile 1st", "label": "Ottimizzata smartphone"},
+        {"value": "Live", "label": "Ospitato su GitHub Pages"}
+      ],
+      "tech_stack": ["HTML5", "CSS3", "Responsive Design", "GitHub Pages"],
+      "github_url": "https://github.com/John-Hole/Opera-Restaurant",
+      "live_url": "https://john-hole.github.io/Opera-Restaurant/"
+    }
+  ]
+}

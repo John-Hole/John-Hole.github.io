@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fantacalcio Autonomous Engine &amp; Simulator — Giovanni Buco</title>
+  <meta name="description" content="Pipeline autonoma con multi-scraper, cron ogni 15 minuti e simulatore Monte Carlo 10k+">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
+  <script>try{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Vai al contenuto principale</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span>Giovanni Buco</span>
+        <span class="brand-handle">@John-Hole</span>
+      </a>
+      <nav aria-label="Navigazione principale">
+        <ul class="nav-links">
+          <li><a href="../../index.html#always-on">Always-On Agents</a></li>
+          <li><a href="../../index.html#progetti">Progetti Principali</a></li>
+          <li><a href="../../index.html#archivio">Altri Progetti</a></li>
+          <li><a href="../../index.html#stack">Stack</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm" href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button id="theme-toggle" class="btn btn-sm theme-toggle" type="button" aria-label="Cambia tema chiaro o scuro">
+          <span class="when-light">◐ Dark</span>
+          <span class="when-dark">☀ Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="detail-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Percorso">
+          <a href="../../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../index.html#progetti">Sistemi Principali</a>
+          <span aria-hidden="true">/</span>
+          <span>Fantacalcio Autonomous Engine &amp; Simulator</span>
+        </nav>
+
+        <div class="card-meta">
+          <span class="pill">AI &amp; Agenti</span>
+          <span class="pill pill-live">Attivo via cron 15m</span>
+        </div>
+
+        <h1 class="detail-title">Fantacalcio Autonomous Engine &amp; Simulator</h1>
+        <p class="detail-subtitle">Pipeline autonoma con multi-scraper, cron ogni 15 minuti e simulatore Monte Carlo 10k+</p>
+
+        <div class="detail-actions">
+          <a class="btn" href="../../index.html#progetti">← Torna ai progetti</a>
+        </div>
+
+        <div class="kpi-strip kpi-strip--4">
+          <div class="kpi-box"><div class="kpi-box-val">7.3k</div><div class="kpi-box-lbl">LOC Python first-party</div></div><div class="kpi-box"><div class="kpi-box-val">13</div><div class="kpi-box-lbl">Tabelle SQLite relazionali</div></div><div class="kpi-box"><div class="kpi-box-val">10.000+</div><div class="kpi-box-lbl">Iterazioni Monte Carlo / run</div></div><div class="kpi-box"><div class="kpi-box-val">15 min</div><div class="kpi-box-lbl">Frequenza tick con flock</div></div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Flusso Dati &amp; Componenti</p>
+          <h2 id="arch-heading">Architettura del sistema</h2>
+        </div>
+        <div class="diagram-wrap">
+          <svg class="diagram-svg" viewBox="0 0 1244 134" role="img" aria-label="Diagramma architetturale di Fantacalcio Autonomous Engine &amp; Simulator">
+<defs>
+<marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path>
+</marker>
+</defs>
+<rect x="14" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.5"></rect>
+<text x="26" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">01</text>
+<text x="26" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">Cron 15m + flock</text>
+<text x="26" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">scheduler_tick.py</text>
+<line x1="234" y1="67" x2="258" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+<rect x="264" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.5"></rect>
+<text x="276" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">02</text>
+<text x="276" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">5 Scraper Dedicati</text>
+<text x="276" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Formazioni, infermeria, lega</text>
+<line x1="484" y1="67" x2="508" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+<rect x="514" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.5"></rect>
+<text x="526" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">03</text>
+<text x="526" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">SQLite (13 tabelle)</text>
+<text x="526" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">Snapshot &amp; storico partite</text>
+<line x1="734" y1="67" x2="758" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+<rect x="764" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.5"></rect>
+<text x="776" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">04</text>
+<text x="776" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">Monte Carlo 10k+</text>
+<text x="776" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">NumPy / Pandas + FDR</text>
+<line x1="984" y1="67" x2="1008" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+<rect x="1014" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.5"></rect>
+<text x="1026" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">05</text>
+<text x="1026" y="56" font-family="var(--font-sans)" font-size="12" font-weight="650" fill="var(--ink)">Dashboard &amp; Alert</text>
+<text x="1026" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">HTML statico + notifier</text>
+</svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="deep-dive-heading">
+      <div class="container detail-columns">
+        <div class="prose-block">
+          <p class="section-kicker">Analisi Tecnica</p>
+          <h2 id="deep-dive-heading">Il problema che risolve</h2>
+          <p>Le decisioni di formazione settimanali richiedono incrociare fonti eterogenee (probabili formazioni, ballottaggi, infermeria, calendario lega, regole personalizzate) con tempistiche critiche a ridosso dell&#x27;inizio giornata.</p>
+
+          <h2>Come funziona passo dopo passo</h2>
+          <ol class="step-list">
+            <li>Multi-Source Scraping Resiliente: 5 moduli dedicati acquisiscono rose, statistiche, probabili formazioni, bollettini infermeria e calendario Serie A salvando snapshot storici in SQLite (13 tabelle).</li><li>Modello Statistico &amp; Simulatore Monte Carlo: simulator.py calcola Fixture Difficulty Rating (FDR), confronta i moduli tattici e lancia 10.000+ simulazioni Monte Carlo per stimare distribuzioni di probabilità e punteggi attesi.</li><li>Pipeline Multi-Modalità: pipeline.py supporta esecuzioni full, weekly (giovedì/venerdì), prematch (check a -2h e -1h) e postmatch.</li><li>Scheduler Autonomo &amp; Dashboard: cron ogni 15 minuti con lock flock (scheduler_tick.py), genera automaticamente dashboard.html statica e lancia notifiche solo quando cambia una soglia critica.</li>
+          </ol>
+
+          <h2>Scelte ingegneristiche &amp; guardrails</h2>
+          <ul class="decision-list">
+            <li>Lock di sistema flock sugli script cron per evitare sovrapposizioni in caso di rete lenta.</li><li>Separazione tra raccolta grezza (data/snapshots, raw JSON), normalizzazione team_map.py e motore di simulazione pura.</li><li>Architettura event-driven per la modalità prematch: silenzio durante la settimana, massima frequenza sotto deadline.</li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="section-kicker">Evidenze dal Codice</p>
+          <h2 class="evidence-heading">Moduli e file chiave</h2>
+          <table class="evidence-table">
+            <thead>
+              <tr><th>Modulo / File</th><th>Responsabilità</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>pipeline.py &amp; scheduler_tick.py</code></td><td>Orchestratore modalità weekly/prematch/postmatch e tick ogni 15 minuti</td></tr><tr><td><code>simulator.py &amp; analyzer.py</code></td><td>Motore Monte Carlo 10.000+ iterazioni, FDR e confronto moduli</td></tr><tr><td><code>scraper_*.py &amp; league_sync.py</code></td><td>Acquisizione probabili formazioni, infermeria, calendario e lega</td></tr><tr><td><code>db_schema.py &amp; genera_dashboard.py</code></td><td>Schema relazionale 13 tabelle e generatore dashboard HTML</td></tr>
+            </tbody>
+          </table>
+
+          <p class="section-kicker stack-kicker">Stack Tecnologico</p>
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Cron + flock</span><span class="tag">HTML Generator</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section" aria-label="Navigazione tra progetti">
+      <div class="container">
+        <div class="pager-grid">
+          <a class="pager-link" href="../second-brain-jarvis/index.html">
+            <span class="pager-dir">← Progetto precedente</span>
+            <span class="pager-name">Personal Jarvis &amp; Multi-Agent Second Brain</span>
+          </a>
+          <a class="pager-link pager-link--next" href="../banco-alimentare-vision/index.html">
+            <span class="pager-dir">Progetto successivo →</span>
+            <span class="pager-name">Banco Alimentare — AI Vision &amp; Scanner WIA</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Giovanni Buco</strong> · AI Systems &amp; Always-On Agents Builder
+        <p class="footer-note">Sito statico zero-dipendenze · Metriche verificate dal codice reale · Dati sensibili anonimizzati</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
+        <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) ↗</a>
+        <a href="../../index.html#progetti">Tutti i progetti</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

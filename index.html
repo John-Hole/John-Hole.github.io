@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giovanni Buco — AI Systems &amp; Always-On Agents Builder</title>
+  <meta name="description" content="Sistemi multi-agente, orchestrazione asincrona e software che gira davvero 24/7.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
+  <script>try{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Vai al contenuto principale</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span>Giovanni Buco</span>
+        <span class="brand-handle">@John-Hole</span>
+      </a>
+      <nav aria-label="Navigazione principale">
+        <ul class="nav-links">
+          <li><a href="index.html#always-on">Always-On Agents</a></li>
+          <li><a href="index.html#progetti">Progetti Principali</a></li>
+          <li><a href="index.html#archivio">Altri Progetti</a></li>
+          <li><a href="index.html#stack">Stack</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm" href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button id="theme-toggle" class="btn btn-sm theme-toggle" type="button" aria-label="Cambia tema chiaro o scuro">
+          <span class="when-light">◐ Dark</span>
+          <span class="when-dark">☀ Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge"><span class="dot-live" aria-hidden="true"></span><span>Builder · Sistemi Always-On, Multi-Agente &amp; Vision</span></div>
+          <h1>Sistemi multi-agente, orchestrazione asincrona e software che gira davvero 24/7.</h1>
+          <p class="hero-intro">Progetto e mando in produzione agenti autonomi stateful, pipeline AI Vision e automazioni end-to-end su Raspberry Pi Linux ARM64, desktop Windows e web app. Sotto il cofano di ogni progetto: state guard deterministici, SQLite WAL/FTS5, test automatici e zero fuffa.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#progetti">Esplora i sistemi principali</a>
+            <a class="btn" href="#always-on">Architettura Always-On</a>
+          </div>
+        </div>
+        <div class="metrics-grid" aria-label="Metriche principali verificate">
+          <div class="metric-cell">
+          <div class="metric-value">65k+</div>
+          <div class="metric-label">Righe di codice first-party</div>
+          <div class="metric-detail">Python, TypeScript, JS e SQLite su sistemi reali</div>
+        </div><div class="metric-cell">
+          <div class="metric-value">5 / 5</div>
+          <div class="metric-label">Primitive Always-On Agents</div>
+          <div class="metric-detail">Inbox, Timers, Memory, Guardrails, Outbox testate</div>
+        </div><div class="metric-cell">
+          <div class="metric-value">56</div>
+          <div class="metric-label">Test automatici pytest</div>
+          <div class="metric-detail">Su state guard, pre-send gate e fisica paper-trading</div>
+        </div><div class="metric-cell">
+          <div class="metric-value">24 / 7</div>
+          <div class="metric-label">Homelab Linux ARM64 attivo</div>
+          <div class="metric-detail">Systemd, cron con flock, Docker, MQTT e tunnel</div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="always-on" aria-labelledby="always-on-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Architettura Always-On Agents</p>
+          <h2 id="always-on-heading">Le 5 primitive degli agenti sempre attivi, già in produzione</h2>
+          <p class="section-lead">Un agente always-on non brucia token in loop: dorme a costo zero finché un evento o un timer non lo sveglia, usa memoria strutturata e passa da guardrails deterministici prima di agire.</p>
+        </div>
+        <div class="explorer-box">
+          <div class="tablist" role="tablist" aria-label="Primitive Always-On Agents">
+            <button class="tab-btn" type="button" role="tab" id="tab-event-inbox" aria-selected="true" aria-controls="panel-event-inbox" tabindex="0">1. Event Inbox</button><button class="tab-btn" type="button" role="tab" id="tab-timers" aria-selected="false" aria-controls="panel-timers" tabindex="-1">2. Timers</button><button class="tab-btn" type="button" role="tab" id="tab-memory" aria-selected="false" aria-controls="panel-memory" tabindex="-1">3. Memory</button><button class="tab-btn" type="button" role="tab" id="tab-permissions" aria-selected="false" aria-controls="panel-permissions" tabindex="-1">4. Permissions</button><button class="tab-btn" type="button" role="tab" id="tab-outbox" aria-selected="false" aria-controls="panel-outbox" tabindex="-1">5. Outbox</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-event-inbox" aria-labelledby="tab-event-inbox">
+          <div class="primitive-grid">
+            <div>
+              <h3 class="primitive-title">Event Inbox — Acquisizione Durabile e Asincrona</h3>
+              <p class="primitive-block-label">Il pattern Always-On</p>
+              <p class="primitive-text">Un agente always-on resta a riposo a costo zero e si sveglia solo su trigger concreti (webhook, email, anomalie, cron), accodandoli in sicurezza senza race condition.</p>
+              <p class="primitive-block-label">Come l'ho costruito sul campo</p>
+              <p class="primitive-text">In Business Brain v2 ogni email in ingresso, segnale o anomalia finisce come evento JSON nella coda su disco INBOX/events/, gestita in FIFO atomico con lock di processo (flock) prima del triage.</p>
+              <div class="primitive-actions">
+                <a class="card-link" href="projects/business-brain/index.html">Vedi architettura nel progetto →</a>
+              </div>
+            </div>
+            <div>
+              <p class="primitive-block-label">Moduli e primitivi reali nel codice</p>
+              <ul class="module-list">
+                <li>engine/event_triage.py (triage FIFO + logging conversazionale)</li>
+<li>scripts/inbox_sync.py (sync email sicuro con whitelist)</li>
+<li>b2b_agency_project/engine/daily_price_collector.py (emit_anomaly_event)</li>
+<li>INBOX/events/ -&gt; INBOX/processed/</li>
+              </ul>
+            </div>
+          </div>
+        </div><div class="tabpanel" role="tabpanel" id="panel-timers" aria-labelledby="tab-timers" hidden>
+          <div class="primitive-grid">
+            <div>
+              <h3 class="primitive-title">Timers &amp; Schedules — Routine e Follow-Up Dinamici</h3>
+              <p class="primitive-block-label">Il pattern Always-On</p>
+              <p class="primitive-text">Oltre ai cron fissi, l&#x27;agente deve poter schedulare sveglie one-shot e controlli di staleness per riprendere task a distanza di ore o giorni.</p>
+              <p class="primitive-block-label">Come l'ho costruito sul campo</p>
+              <p class="primitive-text">Store persistente timers.json con API deterministiche (add_timer, cancel_timer, fire_due_timers), discovery scheduler per opportunità ferme, demoni systemd 24/7 (paper_lab) e cron protetti da flock ogni 15 minuti.</p>
+              <div class="primitive-actions">
+                <a class="card-link" href="projects/business-brain/index.html">Vedi architettura nel progetto →</a>
+              </div>
+            </div>
+            <div>
+              <p class="primitive-block-label">Moduli e primitivi reali nel codice</p>
+              <ul class="module-list">
+                <li>engine/state_guard.py (add_timer / fire_due_timers)</li>
+<li>engine/discovery_scheduler.py (find_stale_opportunities)</li>
+<li>systemd: business-weekly-test.service (arena 24/7)</li>
+<li>cron + flock: Fantacalcio (15m), Second Brain &amp; ARERA (daily)</li>
+              </ul>
+            </div>
+          </div>
+        </div><div class="tabpanel" role="tabpanel" id="panel-memory" aria-labelledby="tab-memory" hidden>
+          <div class="primitive-grid">
+            <div>
+              <h3 class="primitive-title">Memory — Indice Snello + Archivi Profondi Validati</h3>
+              <p class="primitive-block-label">Il pattern Always-On</p>
+              <p class="primitive-text">Separare un piccolo indice di contesto sempre carico dai repository completi evita il context bloat e mantiene la continuità tra sessioni.</p>
+              <p class="primitive-block-label">Come l'ho costruito sul campo</p>
+              <p class="primitive-text">Ogni workspace usa un manuale compatto (AGENTS.md) + BRIEF.md pre-calcolato; sotto, SQLite WAL + FTS5 (1.203 chunk nel Second Brain) e store JSON validati con Pydantic dove state_guard impedisce cancellazioni silenziose.</p>
+              <div class="primitive-actions">
+                <a class="card-link" href="projects/second-brain-jarvis/index.html">Vedi architettura nel progetto →</a>
+              </div>
+            </div>
+            <div>
+              <p class="primitive-block-label">Moduli e primitivi reali nel codice</p>
+              <ul class="module-list">
+                <li>brain/_generated/BRIEF.md + corse.db (SQLite WAL + FTS5)</li>
+<li>engine/state_guard.py (Pydantic validator + anti-deletion guard)</li>
+<li>engine/state_guard.py (compact_conversation_log + snapshot)</li>
+<li>memory/heuristics.json + run_evals.jsonl (34 run valutate)</li>
+              </ul>
+            </div>
+          </div>
+        </div><div class="tabpanel" role="tabpanel" id="panel-permissions" aria-labelledby="tab-permissions" hidden>
+          <div class="primitive-grid">
+            <div>
+              <h3 class="primitive-title">Permissions &amp; Guardrails — Isolamento e Approvazioni</h3>
+              <p class="primitive-block-label">Il pattern Always-On</p>
+              <p class="primitive-text">Un agente autonomo che gira da solo ha bisogno di confini rigidi su credenziali, budget API e azioni irreversibili o esterne.</p>
+              <p class="primitive-block-label">Come l'ho costruito sul campo</p>
+              <p class="primitive-text">Azioni sensibili messe in coda dentro OUTBOX/pending_approvals/ (propose_approval / decide_approval), budget token controllato da quota_guard.py, utente OS isolato per esecuzioni autonome e verifica SPF/DKIM in ingresso.</p>
+              <div class="primitive-actions">
+                <a class="card-link" href="projects/business-brain/index.html">Vedi architettura nel progetto →</a>
+              </div>
+            </div>
+            <div>
+              <p class="primitive-block-label">Moduli e primitivi reali nel codice</p>
+              <ul class="module-list">
+                <li>OUTBOX/pending_approvals/ + memory/approvals.json</li>
+<li>scripts/quota_guard.py + state/quota_ledger.json</li>
+<li>scripts/fix_system_permissions.sh (isolamento utente dedicato)</li>
+<li>Whitelist mittenti con verifica SPF/DKIM prima del triage</li>
+              </ul>
+            </div>
+          </div>
+        </div><div class="tabpanel" role="tabpanel" id="panel-outbox" aria-labelledby="tab-outbox" hidden>
+          <div class="primitive-grid">
+            <div>
+              <h3 class="primitive-title">Outbox — Consegna Deliberata e Quality Gate</h3>
+              <p class="primitive-block-label">Il pattern Always-On</p>
+              <p class="primitive-text">L&#x27;agente non deve spammare l&#x27;utente né inviare output incompleti o accomodanti: decide se e quando interrompere e valida il messaggio prima dell&#x27;invio.</p>
+              <p class="primitive-block-label">Come l'ho costruito sul campo</p>
+              <p class="primitive-text">Prima che esca qualsiasi email o report interviene pre_send_gate.py: gate deterministico che blocca placeholder (TODO/TBD), frasi sycophantic (&#x27;funziona al 100%&#x27;), gergo superfluo e supporta report compatti nei giorni senza novità.</p>
+              <div class="primitive-actions">
+                <a class="card-link" href="projects/business-brain/index.html">Vedi architettura nel progetto →</a>
+              </div>
+            </div>
+            <div>
+              <p class="primitive-block-label">Moduli e primitivi reali nel codice</p>
+              <ul class="module-list">
+                <li>engine/pre_send_gate.py (evaluate_report deterministico)</li>
+<li>DAILY_QUIET_SECTIONS (anti notification-fatigue)</li>
+<li>scripts/mailer.py (consegna solo dopo gate PASS)</li>
+<li>tests/test_pre_send_gate.py &amp; test_always_on_primitives.py</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="progetti" aria-labelledby="flagship-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="section-kicker">Sistemi Principali</p>
+            <h2 id="flagship-heading">Architetture Agentiche, Vision e Automazioni</h2>
+            <p class="section-lead">Sintesi rapida qui in Home; cliccando ogni card si apre la scheda tecnica dedicata con diagramma di flusso, scelte ingegneristiche e moduli reali.</p>
+          </div>
+        </div>
+        <div class="flagship-grid">
+                  <article class="card flagship-card--featured">
+          <div>
+            <div class="card-meta">
+              <span class="pill">AI &amp; Agenti</span>
+              <span class="pill pill-live">In produzione 24/7</span>
+            </div>
+            <h3 class="card-title"><a href="projects/business-brain/index.html">Business Brain v2 + Paper Lab</a></h3>
+            <p class="card-summary">Sistema multi-agente always-on in Python (~37.6k LOC, 56 test pytest) con orchestratore a fasi, Anti-Sycophancy Skeptic, Quality Gate pre-invio, Meta-Coach settimanale e laboratorio trading 24/7 via systemd.</p>
+            <div class="tag-row"><span class="tag">Python 3.13</span><span class="tag">Pydantic</span><span class="tag">pytest</span><span class="tag">SQLite WAL</span><span class="tag">systemd</span></div>
+            <div class="card-footer">
+              <a class="card-link" href="projects/business-brain/index.html">Apri scheda tecnica e diagramma →</a>
+              <span class="card-ext">Sistema privato in produzione</span>
+            </div>
+          </div>
+          <div>
+            <div class="kpi-strip kpi-strip--4"><div class="kpi-box"><div class="kpi-box-val">37.6k+</div><div class="kpi-box-lbl">LOC Python first-party</div></div><div class="kpi-box"><div class="kpi-box-val">56</div><div class="kpi-box-lbl">Test pytest verdi (40 + 16)</div></div><div class="kpi-box"><div class="kpi-box-val">34</div><div class="kpi-box-lbl">Run cognitive evals tracciate</div></div><div class="kpi-box"><div class="kpi-box-val">7</div><div class="kpi-box-lbl">Strategie paper-trading 24/7</div></div></div>
+            <ul class="module-list">
+              <li>engine/orchestrator.py</li><li>engine/state_guard.py</li><li>engine/pre_send_gate.py</li>
+            </ul>
+          </div>
+        </article>        <article class="card">
+          <div>
+            <div class="card-meta">
+              <span class="pill">AI &amp; Agenti</span>
+              <span class="pill pill-live">Attivo ogni giorno</span>
+            </div>
+            <h3 class="card-title"><a href="projects/second-brain-jarvis/index.html">Personal Jarvis &amp; Multi-Agent Second Brain</a></h3>
+            <p class="card-summary">Ecosistema operativo personale (~7.1k LOC Python) con 5 sub-agenti specializzati, indice istantaneo pre-calcolato (BRIEF.md), ricerca full-text SQLite FTS5 su 1.203 chunk e sync cron multi-API.</p>
+            <div class="kpi-strip"><div class="kpi-box"><div class="kpi-box-val">7.1k</div><div class="kpi-box-lbl">LOC Python first-party</div></div><div class="kpi-box"><div class="kpi-box-val">1.203</div><div class="kpi-box-lbl">Chunk indicizzati FTS5</div></div></div>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">SQLite WAL + FTS5</span><span class="tag">Google Calendar API</span><span class="tag">Intervals.icu</span><span class="tag">Strava API</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/second-brain-jarvis/index.html">Apri scheda tecnica →</a>
+            <span class="card-ext">Sistema privato in produzione</span>
+          </div>
+        </article>        <article class="card">
+          <div>
+            <div class="card-meta">
+              <span class="pill">AI &amp; Agenti</span>
+              <span class="pill pill-live">Attivo via cron 15m</span>
+            </div>
+            <h3 class="card-title"><a href="projects/fantacalcio-engine/index.html">Fantacalcio Autonomous Engine &amp; Simulator</a></h3>
+            <p class="card-summary">Sistema decisionale autonomo (~7.3k LOC Python, 13 tabelle SQLite) che raccoglie probabili formazioni e infortuni, simula i matchup con 10.000+ iterazioni Monte Carlo, genera dashboard HTML e invia alert pre-partita.</p>
+            <div class="kpi-strip"><div class="kpi-box"><div class="kpi-box-val">7.3k</div><div class="kpi-box-lbl">LOC Python first-party</div></div><div class="kpi-box"><div class="kpi-box-val">13</div><div class="kpi-box-lbl">Tabelle SQLite relazionali</div></div></div>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Cron + flock</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/fantacalcio-engine/index.html">Apri scheda tecnica →</a>
+            <span class="card-ext">Sistema privato in produzione</span>
+          </div>
+        </article>        <article class="card">
+          <div>
+            <div class="card-meta">
+              <span class="pill">Hardware &amp; Vision</span>
+              <span class="pill pill-live">Usato sul campo · v4.3</span>
+            </div>
+            <h3 class="card-title"><a href="projects/banco-alimentare-vision/index.html">Banco Alimentare — AI Vision &amp; Scanner WIA</a></h3>
+            <p class="card-summary">Applicazione desktop Windows costruita per la Giornata Nazionale della Colletta Alimentare: acquisisce moduli cartacei da scanner ADF/WIA, estrae i dati con AI Vision a cascata, verifica le somme algebriche e scrive direttamente nei file Excel gestionali.</p>
+            <div class="kpi-strip"><div class="kpi-box"><div class="kpi-box-val">v4.3</div><div class="kpi-box-lbl">Release sul campo</div></div><div class="kpi-box"><div class="kpi-box-val">WIA + AI</div><div class="kpi-box-lbl">Hardware scanner + Vision</div></div></div>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">AI Vision</span><span class="tag">Windows WIA</span><span class="tag">Excel Automation</span><span class="tag">Desktop UI</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/banco-alimentare-vision/index.html">Apri scheda tecnica →</a>
+            <a class="card-ext" href="https://github.com/John-Hole/banco-alimentare-gestione-schede" target="_blank" rel="noopener noreferrer">Repo GitHub ↗</a>
+          </div>
+        </article>        <article class="card">
+          <div>
+            <div class="card-meta">
+              <span class="pill">AI &amp; Agenti</span>
+              <span class="pill pill-live">Attivo · Anonimizzato</span>
+            </div>
+            <h3 class="card-title"><a href="projects/contratti-arera/index.html">Monitor Contratti &amp; Bollette (ARERA Open Data)</a></h3>
+            <p class="card-summary">Sistema automatico in Python puro (zero dipendenze esterne) che scarica ogni giorno gli Open Data XML/CSV di ARERA, simula il costo annuo reale sui profili estratti dalle bollette (fasce F1/F2/F3 e PCS gas) e genera report di risparmio con diff giornaliero.</p>
+            <div class="kpi-strip"><div class="kpi-box"><div class="kpi-box-val">0 deps</div><div class="kpi-box-lbl">Solo stdlib Python nel parser</div></div><div class="kpi-box"><div class="kpi-box-val">4</div><div class="kpi-box-lbl">Verticali (Luce, Gas, Fibra, SIM)</div></div></div>
+            <div class="tag-row"><span class="tag">Python stdlib</span><span class="tag">XML/CSV Parsing</span><span class="tag">ARERA Open Data</span><span class="tag">Diff Engine</span><span class="tag">PDF Reports</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/contratti-arera/index.html">Apri scheda tecnica →</a>
+            <span class="card-ext">Sistema privato in produzione</span>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="archivio" aria-labelledby="archive-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Altri Progetti</p>
+          <h2 id="archive-heading">Hardware, Scuola/Spaggiari, GREST &amp; Web</h2>
+          <p class="section-lead">Ogni progetto ha una propria pagina esplicativa dedicata. La suite per eventi dal vivo (GREST, Realmong Us, BANS) è raggruppata per mostrare l'ecosistema completo.</p>
+        </div>
+        <div class="filter-bar" id="archive-filters" role="group" aria-label="Filtra progetti per categoria">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tutti</button><button class="filter-btn" type="button" data-filter="AI &amp; Automazione" aria-pressed="false">AI &amp; Automazione</button><button class="filter-btn" type="button" data-filter="Hardware &amp; Vision" aria-pressed="false">Hardware &amp; Vision</button><button class="filter-btn" type="button" data-filter="GREST &amp; Eventi" aria-pressed="false">GREST &amp; Eventi</button><button class="filter-btn" type="button" data-filter="Web &amp; Showcase" aria-pressed="false">Web &amp; Showcase</button>
+          <span id="archive-count" class="filter-status" aria-live="polite">9 progetti</span>
+        </div>
+        <div class="archive-grid">
+                  <article class="card archive-card" data-category="AI &amp; Automazione">
+          <div>
+            <div class="card-meta">
+              <span class="pill">AI &amp; Automazione</span>
+              <span class="pill pill-wip">Attivo + In sviluppo</span>
+            </div>
+            <h3 class="card-title"><a href="projects/scuola-spaggiari/index.html">Ecosistema Scuola &amp; Spaggiari (+ ClasseMorta WIP)</a></h3>
+            <p class="card-summary">Tre tasselli collegati attorno al registro scolastico Spaggiari: PWA OrarioScuola con Gemini Vision API e widget Samsung, cron sync_classeviva.py verso Google Calendar/SQLite e nuovo client sperimentale ClasseMorta.</p>
+            <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Gemini Vision API</span><span class="tag">Python</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/scuola-spaggiari/index.html">Approfondisci →</a>
+            <a class="card-ext" href="https://github.com/John-Hole/OrarioScuola" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>        <article class="card archive-card" data-category="Hardware &amp; Vision">
+          <div>
+            <div class="card-meta">
+              <span class="pill">Hardware &amp; Vision</span>
+              <span class="pill">Pubblico su GitHub</span>
+            </div>
+            <h3 class="card-title"><a href="projects/bambulab-plotter/index.html">Bambu Lab A1 Calligraphic Pen Plotter</a></h3>
+            <p class="card-summary">Suite Python (~4.7k LOC) che cattura curve di Bézier dalla scrittura Apple Pencil su iPad, sintetizza legature corsive naturali con micro-variazioni umane, compila file .gcode.3mf per Bambu Lab A1 e li invia via FTPS sulla stampante.</p>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">PyMuPDF (fitz)</span><span class="tag">G-code / 3MF</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/bambulab-plotter/index.html">Approfondisci →</a>
+            <a class="card-ext" href="https://github.com/John-Hole/Bambulab-Plotter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>        <article class="card archive-card" data-category="AI &amp; Automazione">
+          <div>
+            <div class="card-meta">
+              <span class="pill">AI &amp; Automazione</span>
+              <span class="pill pill-live">Attivo</span>
+            </div>
+            <h3 class="card-title"><a href="projects/giornalino-redazione/index.html">Redazione AI — Editorial Multi-Agent Second Brain</a></h3>
+            <p class="card-summary">Sistema editoriale per il giornalino d&#x27;istituto basato su SQLite FTS5 (redazione.db), CLI redazione.py, analisi quantitativa dello stile di scrittura reale e guardrails rigidi contro i cliché da LLM.</p>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">SQLite FTS5</span><span class="tag">Style Profiling</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/giornalino-redazione/index.html">Approfondisci →</a>
+            
+          </div>
+        </article>        <article class="card archive-card" data-category="AI &amp; Automazione">
+          <div>
+            <div class="card-meta">
+              <span class="pill">AI &amp; Automazione</span>
+              <span class="pill">Completato · 6 file test</span>
+            </div>
+            <h3 class="card-title"><a href="projects/dealfinder-cli/index.html">DealFinder — Agent-Ready Price Comparator</a></h3>
+            <p class="card-summary">Package Python modulare (~3k LOC, 6 suite di test) per interrogare marketplace digitali, normalizzare valute e durate in €/mese, importare pagine HTML salvate offline ed esporre JSON pulito pronto per tool-calling agentico.</p>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">CLI / JSON</span><span class="tag">HTML Parsing</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/dealfinder-cli/index.html">Approfondisci →</a>
+            
+          </div>
+        </article>        <article class="card archive-card" data-category="GREST &amp; Eventi">
+          <div>
+            <div class="card-meta">
+              <span class="pill">GREST &amp; Eventi</span>
+              <span class="pill">Usato dal vivo</span>
+            </div>
+            <h3 class="card-title"><a href="projects/grest-tournament/index.html">GREST — Sistema Gestione Torneo</a></h3>
+            <p class="card-summary">Suite web Node.js progettata per gestire sul campo tornei di oratori e campi estivi: calendario partite, classifica aggiornata in tempo reale, gestione bonus/malus e avvio server locale con 1 clic.</p>
+            <div class="tag-row"><span class="tag">Node.js</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/grest-tournament/index.html">Approfondisci →</a>
+            <a class="card-ext" href="https://github.com/John-Hole/GREST" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>        <article class="card archive-card" data-category="GREST &amp; Eventi">
+          <div>
+            <div class="card-meta">
+              <span class="pill">GREST &amp; Eventi</span>
+              <span class="pill">Usato dal vivo</span>
+            </div>
+            <h3 class="card-title"><a href="projects/realmong-us/index.html">Realmong Us — Live Multiplayer Platform</a></h3>
+            <p class="card-summary">Piattaforma web multiplayer per giocare ad Among Us dal vivo in campi estivi, GREST e feste: sincronizza istantaneamente telefoni dei giocatori, vista Master, ruolo Scienziato e maxischermo di sala via Firebase.</p>
+            <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Firebase Realtime DB</span><span class="tag">HTML5/CSS3</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/realmong-us/index.html">Approfondisci →</a>
+            <a class="card-ext" href="https://github.com/John-Hole/Realmong-Us" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>        <article class="card archive-card" data-category="GREST &amp; Eventi">
+          <div>
+            <div class="card-meta">
+              <span class="pill">GREST &amp; Eventi</span>
+              <span class="pill">Usato dal vivo</span>
+            </div>
+            <h3 class="card-title"><a href="projects/bans-player/index.html">BANS — Offline-First Audio PWA</a></h3>
+            <p class="card-summary">Progressive Web App leggera e installabile per gestire playlist di bans e canzoni d&#x27;animazione in contesti all&#x27;aperto (GREST e scout) con funzionamento garantito anche a zero segnale.</p>
+            <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Service Worker</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/bans-player/index.html">Approfondisci →</a>
+            <a class="card-ext" href="https://github.com/John-Hole/BANS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>        <article class="card archive-card" data-category="Web &amp; Showcase">
+          <div>
+            <div class="card-meta">
+              <span class="pill">Web &amp; Showcase</span>
+              <span class="pill pill-live">Live su GitHub Pages</span>
+            </div>
+            <h3 class="card-title"><a href="projects/crypto-robber/index.html">CryptoRobber</a></h3>
+            <p class="card-summary">Progetto web leggero dedicato a una storia narrativa a tema crypto, dotato di switch linguistico istantaneo Italiano/Inglese e pubblicato direttamente su GitHub Pages.</p>
+            <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/crypto-robber/index.html">Approfondisci →</a>
+            <a class="card-ext" href="https://john-hole.github.io/CryptoRobber/" target="_blank" rel="noopener noreferrer">Live ↗</a>
+          </div>
+        </article>        <article class="card archive-card" data-category="Web &amp; Showcase">
+          <div>
+            <div class="card-meta">
+              <span class="pill">Web &amp; Showcase</span>
+              <span class="pill pill-live">Live su GitHub Pages</span>
+            </div>
+            <h3 class="card-title"><a href="projects/opera-restaurant/index.html">L&#x27;Opera Restaurant</a></h3>
+            <p class="card-summary">Sito vetrina responsivo e veloce progettato per ristorante e take away con navigazione da smartphone e chiamata diretta click-to-call.</p>
+            <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive Design</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/opera-restaurant/index.html">Approfondisci →</a>
+            <a class="card-ext" href="https://john-hole.github.io/Opera-Restaurant/" target="_blank" rel="noopener noreferrer">Live ↗</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Tooling &amp; Infrastruttura</p>
+          <h2 id="stack-heading">Stack, Agent Harnesses &amp; Homelab</h2>
+          <p class="section-lead">Oltre alle singole repo: sviluppo skill agentiche modulari, orchestrazione multi-subagent via MCP, Hermes Agent / Antigravity e un homelab Linux ARM64 operativo 24/7.</p>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-col">
+          <h3>AI, Agenti &amp; Harnesses</h3>
+          <ul><li>Claude Code &amp; Multi-Subagent Orchestration</li><li>Gemini API, Vision &amp; Omni Flash</li><li>Hermes Agent, Antigravity &amp; MCP</li><li>Custom Agent Skills modulari (Markdown + CLI)</li><li>Anti-Sycophancy Challenger &amp; Evals (JSONL)</li><li>Pre-Send Quality Gate deterministico</li></ul>
+        </div><div class="stack-col">
+          <h3>Backend, Data &amp; Testing</h3>
+          <ul><li>Python 3.13 / 3.14 (stdlib + Pydantic)</li><li>SQLite WAL + Full-Text Search (FTS5)</li><li>pytest &amp; unittest (56+ test automatici)</li><li>NumPy &amp; Pandas (simulazioni Monte Carlo)</li><li>Node.js &amp; Firebase Realtime Database</li><li>XML/CSV Open Data &amp; Web Scraping resiliente</li></ul>
+        </div><div class="stack-col">
+          <h3>Frontend, Vision &amp; Hardware</h3>
+          <ul><li>HTML5 / CSS3 moderno / JS vanilla (zero-bloat)</li><li>PWA Offline-First &amp; Service Worker</li><li>Next.js &amp; TypeScript</li><li>Windows WIA Scanner + Excel OpenPyXL</li><li>PyMuPDF Bézier Extraction &amp; G-code 3MF</li><li>Design System accessibili (WCAG AA)</li></ul>
+        </div><div class="stack-col">
+          <h3>Ops, Infrastruttura &amp; Integrazioni</h3>
+          <ul><li>Raspberry Pi Linux ARM64 (systemd + cron/flock)</li><li>Docker, Portainer &amp; Mosquitto MQTT</li><li>Cloudflare Tunnel &amp; Tailscale Mesh</li><li>Google Calendar / Drive / Gmail API</li><li>Intervals.icu, Strava &amp; Registro Spaggiari</li><li>GitHub Actions &amp; GitHub Pages</li></ul>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Giovanni Buco</strong> · AI Systems &amp; Always-On Agents Builder
+        <p class="footer-note">Sito statico zero-dipendenze · Metriche verificate dal codice reale · Dati sensibili anonimizzati</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
+        <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) ↗</a>
+        <a href="index.html#progetti">Tutti i progetti</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
