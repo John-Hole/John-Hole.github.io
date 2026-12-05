@@ -17,6 +17,7 @@ FORBIDDEN_TERMS = [
     # Excluded / removed projects
     "giornalino",
     "dealfinder",
+    "pluviometro",
     "rizzo-flow",
     "rizzo flow",
     "libri digitali",

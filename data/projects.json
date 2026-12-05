@@ -9,7 +9,7 @@
     "email": "giovannibuco2020@gmail.com",
     "hero_metrics": [
       {
-        "value": "19",
+        "value": "18",
         "label": "Progetti nel portfolio",
         "detail": "Tra AI, app usate sul campo, hardware ESP32 e web"
       },
@@ -672,43 +672,6 @@
         {"value": "Auto", "label": "Switch Prestazioni / Efficienza"}
       ],
       "tech_stack": ["PowerShell 5.1", "Windows Power API", "JSON Config", "CSV Telemetry"],
-      "github_url": "",
-      "live_url": ""
-    },
-    {
-      "slug": "pluviometro-esp32",
-      "title": "Pluviometro & Sensori IoT ESP32",
-      "subtitle": "Firmware Arduino/C++ per stazione meteo pluviometrica a bascula (0.173 mm/impulso) più esperimenti RFID e I2C",
-      "tier": "other",
-      "category": "Hardware & Embedded",
-      "status": "Prototipo IoT",
-      "card_summary": "Un progetto di elettronica e IoT su scheda ESP32: combina un sensore pioggia analogico con un pluviometro meccanico a bascula calibrato al millimetro, affiancato da prove con lettori RFID e bus I2C.",
-      "problem": "I semplici sensori di pioggia resistivi rilevano solo se la superficie è bagnata, senza poter misurare davvero quanti millimetri di acqua siano caduti.",
-      "how_it_works": [
-        "Doppia Rilevazione Pioggia: unisce il sensore analogico (presenza pioggia istantanea) a un sensore magnetico Hall collegato a una bascula calibrata.",
-        "Calibrazione Fisica: ogni scatto della bascula genera un impulso preciso pari a 0.173 mm di pioggia accumulata.",
-        "Laboratorio Sensori ESP32: nello stesso percorso IoT ho realizzato anche sketch di prova per moduli RFID e dispositivi su bus I2C."
-      ],
-      "architecture_nodes": [
-        {"label": "Bascula + Sensore Hall", "sub": "0.173 mm / impulso"},
-        {"label": "Sensore Pioggia Analogico", "sub": "Rilevamento gocce istantaneo"},
-        {"label": "Microcontrollore ESP32", "sub": "Firmware C++ / Arduino"},
-        {"label": "Moduli Lab RFID & I2C", "sub": "Prototipazione bus & tag"}
-      ],
-      "engineering_decisions": [
-        "Conteggio a interrupt su sensore Hall per non perdere impulsi di pioggia intensa.",
-        "Combinazione di rilevamento qualitativo (analogico) e quantitativo (bascula) per evitare falsi accumuli."
-      ],
-      "evidence_modules": [
-        {"name": "pluviometro_completo (ESP32 .ino)", "role": "Firmware C++/Arduino con calcolo 0.173 mm/impulso e lettura analogica"},
-        {"name": "Sketch Lab RFID & I2C", "role": "Sperimentazioni su lettura tag RFID e comunicazione I2C su ESP32"}
-      ],
-      "metrics": [
-        {"value": "0.173 mm", "label": "Risoluzione per impulso bascula"},
-        {"value": "ESP32", "label": "Firmware C++ / Arduino"},
-        {"value": "IoT Lab", "label": "Hall + Analogico + RFID/I2C"}
-      ],
-      "tech_stack": ["C++ / Arduino", "ESP32", "Sensore Hall", "I2C", "RFID"],
       "github_url": "",
       "live_url": ""
     },
