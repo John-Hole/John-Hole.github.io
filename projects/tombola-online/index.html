@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tombola Online — Web App &amp; PWA — Giovanni Buco</title>
+  <meta name="description" content="Web app statica e PWA offline-first senza dipendenze per giocare alla tombola italiana con cartelle 3×9 regolari e tabellone con Smorfia">
+  <meta name="author" content="Giovanni Buco">
+  <link rel="canonical" href="https://john-hole.github.io/projects/tombola-online/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Giovanni Buco — Portfolio">
+  <meta property="og:title" content="Tombola Online — Web App &amp; PWA — Giovanni Buco">
+  <meta property="og:description" content="Web app statica e PWA offline-first senza dipendenze per giocare alla tombola italiana con cartelle 3×9 regolari e tabellone con Smorfia">
+  <meta property="og:url" content="https://john-hole.github.io/projects/tombola-online/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Tombola Online — Web App &amp; PWA — Giovanni Buco">
+  <meta name="twitter:description" content="Web app statica e PWA offline-first senza dipendenze per giocare alla tombola italiana con cartelle 3×9 regolari e tabellone con Smorfia">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");try{var c=localStorage.getItem("color-scheme");var m=(c==="dark"||c==="light")?c:"light";document.querySelector('meta[name="color-scheme"]').content=m;document.documentElement.dataset.theme=m;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Tombola Online — Web App & PWA", "description": "Web app statica e PWA offline-first senza dipendenze per giocare alla tombola italiana con cartelle 3×9 regolari e tabellone con Smorfia", "url": "https://john-hole.github.io/projects/tombola-online/", "author": {"@type": "Person", "name": "Giovanni Buco", "url": "https://john-hole.github.io/"}, "keywords": "HTML5, CSS3, JavaScript, PWA / Service Worker, Web Audio API, GitHub Pages", "codeRepository": "https://github.com/John-Hole/tombola-online"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Vai al contenuto principale</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html">
+        <span>Giovanni Buco</span>
+        <span class="brand-handle">@John-Hole</span>
+      </a>
+      <nav id="primary-nav" class="site-nav" aria-label="Navigazione principale">
+        <ul class="nav-links">
+          <li><a href="../../chi-sono/index.html">Chi sono</a></li>
+          <li><a href="../../index.html#progetti">Progetti</a></li>
+          <li><a href="../../index.html#archivio">Altri Progetti</a></li>
+          <li><a href="../../index.html#stack">Stack</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-sm" href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button id="theme-toggle" class="btn btn-sm theme-toggle" type="button" aria-pressed="false" aria-label="Passa al tema scuro">
+          <span class="when-light"><span aria-hidden="true">◐</span> Dark</span>
+          <span class="when-dark"><span aria-hidden="true">☀</span> Light</span>
+        </button>
+        <button id="nav-toggle" class="btn btn-sm nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Apri menu di navigazione">
+          <span aria-hidden="true">☰</span> Menu
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="detail-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Percorso">
+          <a href="../../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../index.html#archivio">Altri Progetti</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Tombola Online — Web App &amp; PWA</span>
+        </nav>
+
+        <div class="card-meta">
+          <span class="pill">GREST &amp; Eventi</span>
+          <span class="pill pill-live">Live · GitHub Pages</span>
+        </div>
+
+        <h1 class="detail-title">Tombola Online — Web App &amp; PWA</h1>
+        <p class="detail-subtitle">Web app statica e PWA offline-first senza dipendenze per giocare alla tombola italiana con cartelle 3×9 regolari e tabellone con Smorfia</p>
+
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="https://github.com/John-Hole/tombola-online" target="_blank" rel="noopener noreferrer">Codice su GitHub <span aria-hidden="true">↗</span></a><a class="btn" href="https://john-hole.github.io/tombola-online/" target="_blank" rel="noopener noreferrer">Apri Live Demo <span aria-hidden="true">↗</span></a><a class="btn" href="../../index.html#archivio"><span aria-hidden="true">←</span> Torna ai progetti</a>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box"><div class="kpi-box-val">0 deps</div><div class="kpi-box-lbl">HTML, CSS e JS vanilla</div></div><div class="kpi-box"><div class="kpi-box-val">1–6</div><div class="kpi-box-lbl">Cartelle 3×9 senza duplicati</div></div><div class="kpi-box"><div class="kpi-box-val">PWA</div><div class="kpi-box-lbl">Offline-ready su GitHub Pages</div></div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Flusso Dati &amp; Componenti</p>
+          <h2 id="arch-heading">Architettura del sistema</h2>
+        </div>
+        <div class="diagram-wrap" tabindex="0" role="region" aria-label="Diagramma architetturale scorrevole di Tombola Online — Web App &amp; PWA">
+          <svg class="diagram-svg" viewBox="0 0 994 134" role="img" aria-label="Diagramma architetturale di Tombola Online — Web App &amp; PWA">
+<title>Diagramma architetturale di Tombola Online — Web App &amp; PWA</title>
+<defs>
+<marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path>
+</marker>
+</defs>
+<rect x="14" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.5"></rect>
+<text x="26" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">01</text>
+<text x="26" y="56" font-family="var(--font-sans)" font-size="12" font-weight="600" fill="var(--ink)">Engine Cartelle 3×9</text>
+<text x="26" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">engine.js (serie 1–6 regolari)</text>
+<line x1="234" y1="67" x2="258" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+<rect x="264" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.5"></rect>
+<text x="276" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">02</text>
+<text x="276" y="56" font-family="var(--font-sans)" font-size="12" font-weight="600" fill="var(--ink)">UI &amp; Tabellone 1–90</text>
+<text x="276" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">app.js + Smorfia + Web Audio</text>
+<line x1="484" y1="67" x2="508" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+<rect x="514" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1.5"></rect>
+<text x="526" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">03</text>
+<text x="526" y="56" font-family="var(--font-sans)" font-size="12" font-weight="600" fill="var(--ink)">Stato &amp; Deep Link</text>
+<text x="526" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">localStorage + #1..#6</text>
+<line x1="734" y1="67" x2="758" y2="67" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-head)"></line>
+<rect x="764" y="18" width="216" height="98" rx="6" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.5"></rect>
+<text x="776" y="38" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--accent-ink)">04</text>
+<text x="776" y="56" font-family="var(--font-sans)" font-size="12" font-weight="600" fill="var(--ink)">PWA Offline-First</text>
+<text x="776" y="78" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-muted)">sw.js + manifest + GitHub Pages</text>
+</svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="deep-dive-heading">
+      <div class="container detail-columns">
+        <div class="prose-block">
+          <p class="section-kicker">Approfondimento</p>
+          <h2 id="deep-dive-heading">Il problema che risolve</h2>
+          <p>Durante le serate in famiglia o in oratorio spesso mancano cartelle cartacee e segnanumeri, mentre molte app gratuite sono piene di pubblicità o non rispettano le regole classiche della tombola italiana.</p>
+
+          <h2>Come funziona passo dopo passo</h2>
+          <ol class="step-list">
+            <li>Generatore Cartelle Classiche (engine.js): genera serie regolari da 1 a 6 cartelle 3×9 senza numeri duplicati tra cartelle, con 5 numeri per riga, decine corrette (1–9, 10–19, ..., 80–90) e ordine verticale crescente.</li><li>Tabellone 1–90 &amp; Smorfia Napoletana: supporta estrazione casuale o manuale con i significati tradizionali della Smorfia e copertura animata con fagiolo SVG e audio opzionale via Web Audio API.</li><li>Layout Adattivo &amp; Persistenza: mostra la griglia completa 3×9 su desktop/tablet e la vista compatta 3×5 su smartphone, con tema chiaro/scuro, deep link rapidi (#1..#6) e salvataggio automatico in localStorage.</li><li>PWA Offline-First (sw.js + manifest.json): installabile su smartphone e desktop con icone dedicate e cache offline completa gestita dal Service Worker.</li>
+          </ol>
+
+          <h2>Scelte ingegneristiche &amp; dettagli tecnici</h2>
+          <ul class="decision-list">
+            <li>Zero dipendenze runtime (solo HTML5, CSS3 e JavaScript vanilla) per caricamento immediato e affidabilità offline anche su smartphone datati.</li><li>Separazione netta tra il motore matematico di generazione delle serie (engine.js) e la gestione UI/stato (app.js).</li><li>Supporto a tema chiaro/scuro e link diretti via hash (#1..#6) per iniziare subito la partita durante feste ed eventi di gruppo.</li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="section-kicker">Sotto il cofano</p>
+          <h2 class="evidence-heading">Moduli e file chiave</h2>
+          <div class="table-wrap">
+            <table class="evidence-table">
+              <thead>
+                <tr><th>Modulo / File</th><th>Responsabilità</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>engine.js</code></td><td>Generatore matematico di serie 1–6 cartelle 3×9 secondo le regole classiche della tombola italiana</td></tr><tr><td><code>app.js &amp; style.css</code></td><td>Interfaccia responsive (3×9 desktop / 3×5 mobile), tabellone con Smorfia, Web Audio API e salvataggio localStorage</td></tr><tr><td><code>sw.js &amp; manifest.json</code></td><td>Cache offline Service Worker, icone PWA (192/512/maskable) e installabilità su smartphone</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="section-kicker stack-kicker">Stack Tecnologico</p>
+          <div class="tag-row">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">PWA / Service Worker</span><span class="tag">Web Audio API</span><span class="tag">GitHub Pages</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section" aria-label="Navigazione tra progetti">
+      <div class="container">
+        <div class="pager-grid">
+          <a class="pager-link" href="../bans-player/index.html">
+            <span class="pager-dir">← Progetto precedente</span>
+            <span class="pager-name">BANS — Offline Audio PWA</span>
+          </a>
+          <a class="pager-link pager-link--next" href="../crypto-robber/index.html">
+            <span class="pager-dir">Progetto successivo →</span>
+            <span class="pager-name">CryptoRobber</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Giovanni Buco</strong> · Studente di Informatica &amp; Builder
+        <p class="footer-note">Portfolio personale · Dati sensibili anonimizzati</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../chi-sono/index.html">Chi sono</a>
+        <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
+        <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

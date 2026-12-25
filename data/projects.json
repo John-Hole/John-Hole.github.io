@@ -9,7 +9,7 @@
     "email": "giovannibuco2020@gmail.com",
     "hero_metrics": [
       {
-        "value": "18",
+        "value": "19",
         "label": "Progetti nel portfolio",
         "detail": "Tra AI, app usate sul campo, hardware ESP32 e web"
       },
@@ -749,7 +749,7 @@
       ],
       "tech_stack": ["JS ES Modules", "Firebase Auth", "Firebase Realtime DB", "SVG Map", "Vercel"],
       "github_url": "https://github.com/John-Hole/Realmong-Us",
-      "live_url": ""
+      "live_url": "https://grest-among-us.vercel.app"
     },
     {
       "slug": "bans-player",
@@ -786,6 +786,46 @@
       "tech_stack": ["JavaScript", "PWA", "Service Worker", "HTML5 Audio", "Node.js tooling"],
       "github_url": "https://github.com/John-Hole/BANS",
       "live_url": "https://bans.grest2026.it"
+    },
+    {
+      "slug": "tombola-online",
+      "title": "Tombola Online — Web App & PWA",
+      "subtitle": "Web app statica e PWA offline-first senza dipendenze per giocare alla tombola italiana con cartelle 3×9 regolari e tabellone con Smorfia",
+      "tier": "other",
+      "category": "GREST & Eventi",
+      "status": "Live · GitHub Pages",
+      "card_summary": "Una web app statica e installabile come PWA (online su GitHub Pages) per giocare alla tombola italiana da telefono, tablet o PC: genera serie regolari da 1 a 6 cartelle 3×9 senza duplicati e include tabellone 1–90 con Smorfia napoletana.",
+      "problem": "Durante le serate in famiglia o in oratorio spesso mancano cartelle cartacee e segnanumeri, mentre molte app gratuite sono piene di pubblicità o non rispettano le regole classiche della tombola italiana.",
+      "how_it_works": [
+        "Generatore Cartelle Classiche (engine.js): genera serie regolari da 1 a 6 cartelle 3×9 senza numeri duplicati tra cartelle, con 5 numeri per riga, decine corrette (1–9, 10–19, ..., 80–90) e ordine verticale crescente.",
+        "Tabellone 1–90 & Smorfia Napoletana: supporta estrazione casuale o manuale con i significati tradizionali della Smorfia e copertura animata con fagiolo SVG e audio opzionale via Web Audio API.",
+        "Layout Adattivo & Persistenza: mostra la griglia completa 3×9 su desktop/tablet e la vista compatta 3×5 su smartphone, con tema chiaro/scuro, deep link rapidi (#1..#6) e salvataggio automatico in localStorage.",
+        "PWA Offline-First (sw.js + manifest.json): installabile su smartphone e desktop con icone dedicate e cache offline completa gestita dal Service Worker."
+      ],
+      "architecture_nodes": [
+        {"label": "Engine Cartelle 3×9", "sub": "engine.js (serie 1–6 regolari)"},
+        {"label": "UI & Tabellone 1–90", "sub": "app.js + Smorfia + Web Audio"},
+        {"label": "Stato & Deep Link", "sub": "localStorage + #1..#6"},
+        {"label": "PWA Offline-First", "sub": "sw.js + manifest + GitHub Pages"}
+      ],
+      "engineering_decisions": [
+        "Zero dipendenze runtime (solo HTML5, CSS3 e JavaScript vanilla) per caricamento immediato e affidabilità offline anche su smartphone datati.",
+        "Separazione netta tra il motore matematico di generazione delle serie (engine.js) e la gestione UI/stato (app.js).",
+        "Supporto a tema chiaro/scuro e link diretti via hash (#1..#6) per iniziare subito la partita durante feste ed eventi di gruppo."
+      ],
+      "evidence_modules": [
+        {"name": "engine.js", "role": "Generatore matematico di serie 1–6 cartelle 3×9 secondo le regole classiche della tombola italiana"},
+        {"name": "app.js & style.css", "role": "Interfaccia responsive (3×9 desktop / 3×5 mobile), tabellone con Smorfia, Web Audio API e salvataggio localStorage"},
+        {"name": "sw.js & manifest.json", "role": "Cache offline Service Worker, icone PWA (192/512/maskable) e installabilità su smartphone"}
+      ],
+      "metrics": [
+        {"value": "0 deps", "label": "HTML, CSS e JS vanilla"},
+        {"value": "1–6", "label": "Cartelle 3×9 senza duplicati"},
+        {"value": "PWA", "label": "Offline-ready su GitHub Pages"}
+      ],
+      "tech_stack": ["HTML5", "CSS3", "JavaScript", "PWA / Service Worker", "Web Audio API", "GitHub Pages"],
+      "github_url": "https://github.com/John-Hole/tombola-online",
+      "live_url": "https://john-hole.github.io/tombola-online/"
     },
     {
       "slug": "crypto-robber",

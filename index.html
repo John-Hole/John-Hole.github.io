@@ -5,40 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Giovanni Buco — Studente di Informatica &amp; Builder</title>
   <meta name="description" content="Ciao, sono Giovanni. Costruisco software, agenti AI e automazioni per problemi veri.">
+  <meta name="author" content="Giovanni Buco">
+  <link rel="canonical" href="https://john-hole.github.io/">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Giovanni Buco — Portfolio">
+  <meta property="og:title" content="Giovanni Buco — Studente di Informatica &amp; Builder">
+  <meta property="og:description" content="Ciao, sono Giovanni. Costruisco software, agenti AI e automazioni per problemi veri.">
+  <meta property="og:url" content="https://john-hole.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Giovanni Buco — Studente di Informatica &amp; Builder">
+  <meta name="twitter:description" content="Ciao, sono Giovanni. Costruisco software, agenti AI e automazioni per problemi veri.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
-  <script>try{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{var c=localStorage.getItem("color-scheme");var m=(c==="dark"||c==="light")?c:"light";document.querySelector('meta[name="color-scheme"]').content=m;document.documentElement.dataset.theme=m;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Giovanni Buco", "alternateName": "@John-Hole", "jobTitle": "Studente di Informatica & Builder", "description": "Ciao, sono Giovanni. Costruisco software, agenti AI e automazioni per problemi veri.", "url": "https://john-hole.github.io/", "sameAs": ["https://github.com/John-Hole"]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Vai al contenuto principale</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-current="page">
         <span>Giovanni Buco</span>
         <span class="brand-handle">@John-Hole</span>
       </a>
-      <nav aria-label="Navigazione principale">
+      <nav id="primary-nav" class="site-nav" aria-label="Navigazione principale">
         <ul class="nav-links">
           <li><a href="chi-sono/index.html">Chi sono</a></li>
-          <li><a href="index.html#progetti">Progetti</a></li>
-          <li><a href="index.html#archivio">Altri Progetti</a></li>
-          <li><a href="index.html#stack">Stack</a></li>
+          <li><a href="#progetti">Progetti</a></li>
+          <li><a href="#archivio">Altri Progetti</a></li>
+          <li><a href="#stack">Stack</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-sm" href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <button id="theme-toggle" class="btn btn-sm theme-toggle" type="button" aria-label="Cambia tema chiaro o scuro">
-          <span class="when-light">◐ Dark</span>
-          <span class="when-dark">☀ Light</span>
+        <a class="btn btn-sm" href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button id="theme-toggle" class="btn btn-sm theme-toggle" type="button" aria-pressed="false" aria-label="Passa al tema scuro">
+          <span class="when-light"><span aria-hidden="true">◐</span> Dark</span>
+          <span class="when-dark"><span aria-hidden="true">☀</span> Light</span>
+        </button>
+        <button id="nav-toggle" class="btn btn-sm nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Apri menu di navigazione">
+          <span aria-hidden="true">☰</span> Menu
         </button>
       </div>
     </div>
   </header>
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -47,12 +64,12 @@
           <p class="hero-intro">Ho 17 anni, studio Informatica a Perugia e nel tempo libero progetto sistemi che uso davvero ogni giorno: assistenti personali, agenti autonomi sul mio Raspberry Pi acceso 24/7, app per il volontariato, hardware su ESP32 e strumenti per la scuola e gli eventi dal vivo. Qui trovi chi sono e quello che ho costruito finora.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#progetti">Esplora i progetti</a>
-            <a class="btn" href="chi-sono/index.html">Chi sono →</a>
+            <a class="btn" href="chi-sono/index.html">Chi sono <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="metrics-grid" aria-label="Panoramica rapida">
           <div class="metric-cell">
-          <div class="metric-value">18</div>
+          <div class="metric-value">19</div>
           <div class="metric-label">Progetti nel portfolio</div>
           <div class="metric-detail">Tra AI, app usate sul campo, hardware ESP32 e web</div>
         </div><div class="metric-cell">
@@ -80,7 +97,7 @@
             <h2 id="about-strip-heading">Dal codice per gioco ai sistemi che uso tutti i giorni</h2>
             <p class="section-lead">Tre cose che raccontano come lavoro e da dove nascono i progetti che trovi qui sotto.</p>
           </div>
-          <a class="btn" href="chi-sono/index.html">Leggi il profilo completo →</a>
+          <a class="btn" href="chi-sono/index.html">Leggi il profilo completo <span aria-hidden="true">→</span></a>
         </div>
         <div class="about-strip-grid">
           <div class="about-strip-card">
@@ -115,7 +132,7 @@
             <p class="card-summary">Un hub autonomo che gira 24/7 sul mio Raspberry Pi per ricercare opportunità, testare idee di micro-business e far girare strategie di trading simulato su dati reali, con controlli automatici che verificano ogni report prima di inviarmelo via email.</p>
             <div class="tag-row"><span class="tag">Python 3.13</span><span class="tag">Pydantic</span><span class="tag">pytest</span><span class="tag">SQLite WAL</span></div>
             <div class="card-footer">
-              <a class="card-link" href="projects/business-brain/index.html">Scopri come funziona →</a>
+              <a class="card-link" href="projects/business-brain/index.html">Scopri come funziona <span aria-hidden="true">→</span></a>
               <span class="card-ext">Progetto personale attivo</span>
             </div>
           </div>
@@ -137,7 +154,7 @@
             <div class="tag-row"><span class="tag">Python</span><span class="tag">SQLite FTS5</span><span class="tag">Google Calendar API</span><span class="tag">Intervals.icu</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/second-brain-jarvis/index.html">Scopri come funziona →</a>
+            <a class="card-link" href="projects/second-brain-jarvis/index.html">Scopri come funziona <span aria-hidden="true">→</span></a>
             <span class="card-ext">Progetto personale attivo</span>
           </div>
         </article>        <article class="card">
@@ -152,7 +169,7 @@
             <div class="tag-row"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">NumPy</span><span class="tag">Pandas</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/fantacalcio-engine/index.html">Scopri come funziona →</a>
+            <a class="card-link" href="projects/fantacalcio-engine/index.html">Scopri come funziona <span aria-hidden="true">→</span></a>
             <span class="card-ext">Progetto personale attivo</span>
           </div>
         </article>        <article class="card">
@@ -167,8 +184,8 @@
             <div class="tag-row"><span class="tag">Python</span><span class="tag">CustomTkinter</span><span class="tag">Gemini &amp; OpenRouter</span><span class="tag">OpenCV / WIA</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/banco-alimentare-vision/index.html">Scopri come funziona →</a>
-            <a class="card-ext" href="https://github.com/John-Hole/banco-alimentare-gestione-schede" target="_blank" rel="noopener noreferrer">Repo GitHub ↗</a>
+            <a class="card-link" href="projects/banco-alimentare-vision/index.html">Scopri come funziona <span aria-hidden="true">→</span></a>
+            <a class="card-ext" href="https://github.com/John-Hole/banco-alimentare-gestione-schede" target="_blank" rel="noopener noreferrer">Repo GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </article>        <article class="card">
           <div>
@@ -182,7 +199,7 @@
             <div class="tag-row"><span class="tag">Python stdlib</span><span class="tag">XML/CSV Parsing</span><span class="tag">ARERA Open Data</span><span class="tag">Diff Engine</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/contratti-arera/index.html">Scopri come funziona →</a>
+            <a class="card-link" href="projects/contratti-arera/index.html">Scopri come funziona <span aria-hidden="true">→</span></a>
             <span class="card-ext">Progetto personale attivo</span>
           </div>
         </article>
@@ -195,11 +212,11 @@
         <div class="section-header">
           <p class="section-kicker">Altri Progetti</p>
           <h2 id="archive-heading">Scuola, Hardware ESP32, GREST &amp; Primi Esperimenti</h2>
-          <p class="section-lead">Ogni progetto ha una sua pagina dedicata. La suite per eventi dal vivo (GREST, Realmong Us, BANS) è raggruppata insieme; gli ultimi due sono vecchi esperimenti di 3-4 anni fa.</p>
+          <p class="section-lead">Ogni progetto ha una sua pagina dedicata. La suite per eventi e giochi di gruppo (GREST, Realmong Us, BANS, Tombola Online) è raggruppata insieme; gli ultimi due sono vecchi esperimenti di 3-4 anni fa.</p>
         </div>
         <div class="filter-bar" id="archive-filters" role="group" aria-label="Filtra progetti per categoria">
           <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tutti</button><button class="filter-btn" type="button" data-filter="Scuola &amp; Web" aria-pressed="false">Scuola &amp; Web</button><button class="filter-btn" type="button" data-filter="Hardware &amp; Embedded" aria-pressed="false">Hardware &amp; Embedded</button><button class="filter-btn" type="button" data-filter="GREST &amp; Eventi" aria-pressed="false">GREST &amp; Eventi</button><button class="filter-btn" type="button" data-filter="Primi Progetti" aria-pressed="false">Primi Progetti</button>
-          <span id="archive-count" class="filter-status" aria-live="polite">13 progetti</span>
+          <span id="archive-count" class="filter-status" aria-live="polite">14 progetti</span>
         </div>
         <div class="archive-grid">
                   <article class="card archive-card" data-category="Scuola &amp; Web">
@@ -213,8 +230,8 @@
             <div class="tag-row"><span class="tag">PWA / Vanilla JS</span><span class="tag">Vercel Serverless</span><span class="tag">Gemini Vision AI</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/scuola-spaggiari/index.html">Approfondisci →</a>
-            <span class="card-ext-group"><a class="card-ext" href="https://classemorta.free.nf/login" target="_blank" rel="noopener noreferrer">ClasseMorta ↗</a> · <a class="card-ext" href="https://github.com/John-Hole/OrarioScuola" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+            <a class="card-link" href="projects/scuola-spaggiari/index.html">Approfondisci <span aria-hidden="true">→</span></a>
+            <span class="card-ext-group"><a class="card-ext" href="https://classemorta.free.nf/login" target="_blank" rel="noopener noreferrer">ClasseMorta <span aria-hidden="true">↗</span></a> · <a class="card-ext" href="https://github.com/John-Hole/OrarioScuola" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></span>
           </div>
         </article>        <article class="card archive-card" data-category="Scuola &amp; Web">
           <div>
@@ -227,7 +244,7 @@
             <div class="tag-row"><span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/volta-planetarium/index.html">Approfondisci →</a>
+            <a class="card-link" href="projects/volta-planetarium/index.html">Approfondisci <span aria-hidden="true">→</span></a>
             
           </div>
         </article>        <article class="card archive-card" data-category="Hardware &amp; Embedded">
@@ -241,8 +258,8 @@
             <div class="tag-row"><span class="tag">Python</span><span class="tag">PyMuPDF (fitz)</span><span class="tag">G-code / 3MF</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/bambulab-plotter/index.html">Approfondisci →</a>
-            <span class="card-ext-group"><a class="card-ext" href="https://github.com/John-Hole/Bambulab-Plotter" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+            <a class="card-link" href="projects/bambulab-plotter/index.html">Approfondisci <span aria-hidden="true">→</span></a>
+            <span class="card-ext-group"><a class="card-ext" href="https://github.com/John-Hole/Bambulab-Plotter" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></span>
           </div>
         </article>        <article class="card archive-card" data-category="Hardware &amp; Embedded">
           <div>
@@ -255,7 +272,7 @@
             <div class="tag-row"><span class="tag">C++ / Arduino</span><span class="tag">ESP32-CAM</span><span class="tag">Python</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/esp32-cam-studio/index.html">Approfondisci →</a>
+            <a class="card-link" href="projects/esp32-cam-studio/index.html">Approfondisci <span aria-hidden="true">→</span></a>
             
           </div>
         </article>        <article class="card archive-card" data-category="Hardware &amp; Embedded">
@@ -269,7 +286,7 @@
             <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Zepp OS v3.0</span><span class="tag">Wearable UI</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/shuttle-timer/index.html">Approfondisci →</a>
+            <a class="card-link" href="projects/shuttle-timer/index.html">Approfondisci <span aria-hidden="true">→</span></a>
             
           </div>
         </article>        <article class="card archive-card" data-category="Hardware &amp; Embedded">
@@ -283,7 +300,7 @@
             <div class="tag-row"><span class="tag">Python 3.11+</span><span class="tag">Flask</span><span class="tag">Local RPC</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/pagina-quota-gemini/index.html">Approfondisci →</a>
+            <a class="card-link" href="projects/pagina-quota-gemini/index.html">Approfondisci <span aria-hidden="true">→</span></a>
             
           </div>
         </article>        <article class="card archive-card" data-category="Hardware &amp; Embedded">
@@ -297,7 +314,7 @@
             <div class="tag-row"><span class="tag">Python</span><span class="tag">USB HID</span><span class="tag">SMBus</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/rgbpc-controller/index.html">Approfondisci →</a>
+            <a class="card-link" href="projects/rgbpc-controller/index.html">Approfondisci <span aria-hidden="true">→</span></a>
             
           </div>
         </article>        <article class="card archive-card" data-category="Hardware &amp; Embedded">
@@ -311,7 +328,7 @@
             <div class="tag-row"><span class="tag">PowerShell 5.1</span><span class="tag">Windows Power API</span><span class="tag">JSON Config</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/potenzapc/index.html">Approfondisci →</a>
+            <a class="card-link" href="projects/potenzapc/index.html">Approfondisci <span aria-hidden="true">→</span></a>
             
           </div>
         </article>        <article class="card archive-card" data-category="GREST &amp; Eventi">
@@ -325,8 +342,8 @@
             <div class="tag-row"><span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">SQLite / Turso</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/grest-tournament/index.html">Approfondisci →</a>
-            <span class="card-ext-group"><a class="card-ext" href="https://github.com/John-Hole/GREST" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+            <a class="card-link" href="projects/grest-tournament/index.html">Approfondisci <span aria-hidden="true">→</span></a>
+            <span class="card-ext-group"><a class="card-ext" href="https://github.com/John-Hole/GREST" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></span>
           </div>
         </article>        <article class="card archive-card" data-category="GREST &amp; Eventi">
           <div>
@@ -339,8 +356,8 @@
             <div class="tag-row"><span class="tag">JS ES Modules</span><span class="tag">Firebase Auth</span><span class="tag">Firebase Realtime DB</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/realmong-us/index.html">Approfondisci →</a>
-            <span class="card-ext-group"><a class="card-ext" href="https://github.com/John-Hole/Realmong-Us" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+            <a class="card-link" href="projects/realmong-us/index.html">Approfondisci <span aria-hidden="true">→</span></a>
+            <span class="card-ext-group"><a class="card-ext" href="https://grest-among-us.vercel.app" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a> · <a class="card-ext" href="https://github.com/John-Hole/Realmong-Us" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></span>
           </div>
         </article>        <article class="card archive-card" data-category="GREST &amp; Eventi">
           <div>
@@ -353,8 +370,22 @@
             <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Service Worker</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/bans-player/index.html">Approfondisci →</a>
-            <span class="card-ext-group"><a class="card-ext" href="https://bans.grest2026.it" target="_blank" rel="noopener noreferrer">Live ↗</a> · <a class="card-ext" href="https://github.com/John-Hole/BANS" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+            <a class="card-link" href="projects/bans-player/index.html">Approfondisci <span aria-hidden="true">→</span></a>
+            <span class="card-ext-group"><a class="card-ext" href="https://bans.grest2026.it" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a> · <a class="card-ext" href="https://github.com/John-Hole/BANS" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></span>
+          </div>
+        </article>        <article class="card archive-card" data-category="GREST &amp; Eventi">
+          <div>
+            <div class="card-meta">
+              <span class="pill">GREST &amp; Eventi</span>
+              <span class="pill pill-live">Live · GitHub Pages</span>
+            </div>
+            <h3 class="card-title"><a href="projects/tombola-online/index.html">Tombola Online — Web App &amp; PWA</a></h3>
+            <p class="card-summary">Una web app statica e installabile come PWA (online su GitHub Pages) per giocare alla tombola italiana da telefono, tablet o PC: genera serie regolari da 1 a 6 cartelle 3×9 senza duplicati e include tabellone 1–90 con Smorfia napoletana.</p>
+            <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+          </div>
+          <div class="card-footer">
+            <a class="card-link" href="projects/tombola-online/index.html">Approfondisci <span aria-hidden="true">→</span></a>
+            <span class="card-ext-group"><a class="card-ext" href="https://john-hole.github.io/tombola-online/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a> · <a class="card-ext" href="https://github.com/John-Hole/tombola-online" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></span>
           </div>
         </article>        <article class="card archive-card" data-category="Primi Progetti">
           <div>
@@ -367,8 +398,8 @@
             <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/crypto-robber/index.html">Approfondisci →</a>
-            <span class="card-ext-group"><a class="card-ext" href="https://john-hole.github.io/CryptoRobber/" target="_blank" rel="noopener noreferrer">Live ↗</a> · <a class="card-ext" href="https://github.com/John-Hole/CryptoRobber" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+            <a class="card-link" href="projects/crypto-robber/index.html">Approfondisci <span aria-hidden="true">→</span></a>
+            <span class="card-ext-group"><a class="card-ext" href="https://john-hole.github.io/CryptoRobber/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a> · <a class="card-ext" href="https://github.com/John-Hole/CryptoRobber" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></span>
           </div>
         </article>        <article class="card archive-card" data-category="Primi Progetti">
           <div>
@@ -381,8 +412,8 @@
             <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive Design</span></div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/opera-restaurant/index.html">Approfondisci →</a>
-            <span class="card-ext-group"><a class="card-ext" href="https://john-hole.github.io/Opera-Restaurant/" target="_blank" rel="noopener noreferrer">Live ↗</a> · <a class="card-ext" href="https://github.com/John-Hole/Opera-Restaurant" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+            <a class="card-link" href="projects/opera-restaurant/index.html">Approfondisci <span aria-hidden="true">→</span></a>
+            <span class="card-ext-group"><a class="card-ext" href="https://john-hole.github.io/Opera-Restaurant/" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a> · <a class="card-ext" href="https://github.com/John-Hole/Opera-Restaurant" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></span>
           </div>
         </article>
         </div>
@@ -423,7 +454,7 @@
       <div class="footer-links">
         <a href="chi-sono/index.html">Chi sono</a>
         <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
-        <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) ↗</a>
+        <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </footer>

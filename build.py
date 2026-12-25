@@ -6,11 +6,13 @@ from __future__ import annotations
 import html
 import json
 import shutil
+import struct
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "projects.json"
+SITE_URL = "https://john-hole.github.io"
 
 
 def esc(value: Any) -> str:
@@ -26,7 +28,76 @@ def status_pill_class(status: str) -> str:
     return "pill"
 
 
-def render_head(title: str, description: str, root_prefix: str) -> str:
+def read_image_dimensions(rel_src: str) -> tuple[int, int] | None:
+    """Return (width, height) for a local PNG asset using stdlib only."""
+    path = ROOT / rel_src
+    if not path.is_file():
+        return None
+    header = path.read_bytes()[:24]
+    if len(header) >= 24 and header[:8] == b"\x89PNG\r\n\x1a\n":
+        width, height = struct.unpack(">II", header[16:24])
+        return width, height
+    return None
+
+
+def render_json_ld(payload: dict[str, Any] | list[dict[str, Any]] | None) -> str:
+    if not payload:
+        return ""
+    serialized = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    return f'\n  <script type="application/ld+json">{serialized}</script>'
+
+
+def render_head(
+    title: str,
+    description: str,
+    root_prefix: str,
+    *,
+    page_path: str | None = None,
+    og_type: str = "website",
+    og_image: str | None = None,
+    og_image_alt: str | None = None,
+    noindex: bool = False,
+    json_ld: dict[str, Any] | list[dict[str, Any]] | None = None,
+) -> str:
+    canonical_url = f"{SITE_URL}/{page_path}" if page_path is not None else None
+
+    seo_lines: list[str] = [
+        '  <meta name="author" content="Giovanni Buco">',
+    ]
+    if noindex:
+        seo_lines.append('  <meta name="robots" content="noindex, follow">')
+    elif canonical_url:
+        seo_lines.append(f'  <link rel="canonical" href="{esc(canonical_url)}">')
+
+    seo_lines.extend(
+        [
+            '  <meta name="color-scheme" content="light dark">',
+            '  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">',
+            '  <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">',
+            '  <meta property="og:locale" content="it_IT">',
+            f'  <meta property="og:type" content="{esc(og_type)}">',
+            '  <meta property="og:site_name" content="Giovanni Buco — Portfolio">',
+            f'  <meta property="og:title" content="{esc(title)}">',
+            f'  <meta property="og:description" content="{esc(description)}">',
+        ]
+    )
+    if canonical_url and not noindex:
+        seo_lines.append(f'  <meta property="og:url" content="{esc(canonical_url)}">')
+    if og_image:
+        full_img = f"{SITE_URL}/{og_image.lstrip('/')}"
+        seo_lines.append(f'  <meta property="og:image" content="{esc(full_img)}">')
+        if og_image_alt:
+            seo_lines.append(f'  <meta property="og:image:alt" content="{esc(og_image_alt)}">')
+        seo_lines.append('  <meta name="twitter:card" content="summary_large_image">')
+        seo_lines.append(f'  <meta name="twitter:image" content="{esc(full_img)}">')
+    else:
+        seo_lines.append('  <meta name="twitter:card" content="summary">')
+    seo_lines.append(f'  <meta name="twitter:title" content="{esc(title)}">')
+    seo_lines.append(f'  <meta name="twitter:description" content="{esc(description)}">')
+
+    seo_block = "\n".join(seo_lines)
+    ld_block = render_json_ld(json_ld)
+
     return f"""<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -34,38 +105,43 @@ def render_head(title: str, description: str, root_prefix: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
-  <meta name="color-scheme" content="light dark">
+{seo_block}
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
-  <script>try{{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}}catch(e){{}}</script>
+  <script>document.documentElement.classList.add("js");try{{var c=localStorage.getItem("color-scheme");var m=(c==="dark"||c==="light")?c:"light";document.querySelector('meta[name="color-scheme"]').content=m;document.documentElement.dataset.theme=m;}}catch(e){{}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{root_prefix}assets/styles.css">
+  <link rel="stylesheet" href="{root_prefix}assets/styles.css">{ld_block}
 </head>"""
 
 
 def render_header(meta: dict[str, Any], root_prefix: str, active_nav: str = "") -> str:
+    home_curr = ' aria-current="page"' if active_nav == "home" else ""
     about_curr = ' aria-current="page"' if active_nav == "about" else ""
+    home_anchor_prefix = "" if root_prefix == "" else f"{root_prefix}index.html"
     return f"""  <a class="skip-link" href="#main-content">Vai al contenuto principale</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="{root_prefix}index.html">
+      <a class="brand" href="{root_prefix}index.html"{home_curr}>
         <span>{esc(meta["name"])}</span>
         <span class="brand-handle">@{esc(meta["handle"])}</span>
       </a>
-      <nav aria-label="Navigazione principale">
+      <nav id="primary-nav" class="site-nav" aria-label="Navigazione principale">
         <ul class="nav-links">
           <li><a href="{root_prefix}chi-sono/index.html"{about_curr}>Chi sono</a></li>
-          <li><a href="{root_prefix}index.html#progetti">Progetti</a></li>
-          <li><a href="{root_prefix}index.html#archivio">Altri Progetti</a></li>
-          <li><a href="{root_prefix}index.html#stack">Stack</a></li>
+          <li><a href="{home_anchor_prefix}#progetti">Progetti</a></li>
+          <li><a href="{home_anchor_prefix}#archivio">Altri Progetti</a></li>
+          <li><a href="{home_anchor_prefix}#stack">Stack</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-sm" href="{esc(meta["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <button id="theme-toggle" class="btn btn-sm theme-toggle" type="button" aria-label="Cambia tema chiaro o scuro">
-          <span class="when-light">◐ Dark</span>
-          <span class="when-dark">☀ Light</span>
+        <a class="btn btn-sm" href="{esc(meta["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button id="theme-toggle" class="btn btn-sm theme-toggle" type="button" aria-pressed="false" aria-label="Passa al tema scuro">
+          <span class="when-light"><span aria-hidden="true">◐</span> Dark</span>
+          <span class="when-dark"><span aria-hidden="true">☀</span> Light</span>
+        </button>
+        <button id="nav-toggle" class="btn btn-sm nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Apri menu di navigazione">
+          <span aria-hidden="true">☰</span> Menu
         </button>
       </div>
     </div>
@@ -82,7 +158,7 @@ def render_footer(meta: dict[str, Any], root_prefix: str) -> str:
       <div class="footer-links">
         <a href="{root_prefix}chi-sono/index.html">Chi sono</a>
         <a href="mailto:{esc(meta["email"])}">{esc(meta["email"])}</a>
-        <a href="{esc(meta["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub ({esc(meta["handle"])}) ↗</a>
+        <a href="{esc(meta["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub ({esc(meta["handle"])}) <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </footer>
@@ -115,6 +191,7 @@ def render_architecture_svg(nodes: list[dict[str, str]], title: str) -> str:
 
     parts: list[str] = [
         f'<svg class="diagram-svg" viewBox="0 0 {svg_w} {svg_h}" role="img" aria-label="Diagramma architetturale di {esc(title)}">',
+        f"<title>Diagramma architetturale di {esc(title)}</title>",
         "<defs>",
         '<marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
         '<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path>',
@@ -136,12 +213,12 @@ def render_architecture_svg(nodes: list[dict[str, str]], title: str) -> str:
         l1, l2 = wrap_svg_text(node["label"], 25)
         parts.append(
             f'<text x="{x + 12}" y="{y + 38}" font-family="var(--font-sans)" font-size="12" '
-            f'font-weight="650" fill="var(--ink)">{esc(l1)}</text>'
+            f'font-weight="600" fill="var(--ink)">{esc(l1)}</text>'
         )
         if l2:
             parts.append(
                 f'<text x="{x + 12}" y="{y + 52}" font-family="var(--font-sans)" font-size="12" '
-                f'font-weight="650" fill="var(--ink)">{esc(l2)}</text>'
+                f'font-weight="600" fill="var(--ink)">{esc(l2)}</text>'
             )
             sub_start_y = y + 69
         else:
@@ -179,7 +256,7 @@ def render_flagship_card(proj: dict[str, Any], featured: bool = False) -> str:
     )
     tags_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in proj["tech_stack"][:4])
     gh_link = (
-        f'<a class="card-ext" href="{esc(proj["github_url"])}" target="_blank" rel="noopener noreferrer">Repo GitHub ↗</a>'
+        f'<a class="card-ext" href="{esc(proj["github_url"])}" target="_blank" rel="noopener noreferrer">Repo GitHub <span aria-hidden="true">↗</span></a>'
         if proj.get("github_url")
         else '<span class="card-ext">Progetto personale attivo</span>'
     )
@@ -198,7 +275,7 @@ def render_flagship_card(proj: dict[str, Any], featured: bool = False) -> str:
             <p class="card-summary">{esc(proj["card_summary"])}</p>
             <div class="tag-row">{tags_html}</div>
             <div class="card-footer">
-              <a class="card-link" href="projects/{slug}/index.html">Scopri come funziona →</a>
+              <a class="card-link" href="projects/{slug}/index.html">Scopri come funziona <span aria-hidden="true">→</span></a>
               {gh_link}
             </div>
           </div>
@@ -222,7 +299,7 @@ def render_flagship_card(proj: dict[str, Any], featured: bool = False) -> str:
             <div class="tag-row">{tags_html}</div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/{slug}/index.html">Scopri come funziona →</a>
+            <a class="card-link" href="projects/{slug}/index.html">Scopri come funziona <span aria-hidden="true">→</span></a>
             {gh_link}
           </div>
         </article>"""
@@ -234,13 +311,13 @@ def render_archive_card(proj: dict[str, Any]) -> str:
     tags_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in proj["tech_stack"][:3])
     ext_parts: list[str] = []
     if proj.get("live_url"):
-        live_label = "ClasseMorta ↗" if proj["slug"] == "scuola-spaggiari" else "Live ↗"
+        live_label = "ClasseMorta" if proj["slug"] == "scuola-spaggiari" else "Live"
         ext_parts.append(
-            f'<a class="card-ext" href="{esc(proj["live_url"])}" target="_blank" rel="noopener noreferrer">{live_label}</a>'
+            f'<a class="card-ext" href="{esc(proj["live_url"])}" target="_blank" rel="noopener noreferrer">{live_label} <span aria-hidden="true">↗</span></a>'
         )
     if proj.get("github_url"):
         ext_parts.append(
-            f'<a class="card-ext" href="{esc(proj["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>'
+            f'<a class="card-ext" href="{esc(proj["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>'
         )
     ext_html = '<span class="card-ext-group">' + " · ".join(ext_parts) + "</span>" if ext_parts else ""
 
@@ -255,7 +332,7 @@ def render_archive_card(proj: dict[str, Any]) -> str:
             <div class="tag-row">{tags_html}</div>
           </div>
           <div class="card-footer">
-            <a class="card-link" href="projects/{slug}/index.html">Approfondisci →</a>
+            <a class="card-link" href="projects/{slug}/index.html">Approfondisci <span aria-hidden="true">→</span></a>
             {ext_html}
           </div>
         </article>"""
@@ -309,10 +386,21 @@ def build_index(data: dict[str, Any]) -> str:
         for col in meta["stack_matrix"]
     )
 
-    return f"""{render_head(f'{meta["name"]} — {meta["role"]}', meta["tagline"], "")}
+    home_ld = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": meta["name"],
+        "alternateName": f"@{meta['handle']}",
+        "jobTitle": meta["role"],
+        "description": meta["tagline"],
+        "url": f"{SITE_URL}/",
+        "sameAs": [meta["github_url"]],
+    }
+
+    return f"""{render_head(f'{meta["name"]} — {meta["role"]}', meta["tagline"], "", page_path="", og_type="website", json_ld=home_ld)}
 <body>
-{render_header(meta, "")}
-  <main id="main-content">
+{render_header(meta, "", active_nav="home")}
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -321,7 +409,7 @@ def build_index(data: dict[str, Any]) -> str:
           <p class="hero-intro">{esc(meta["intro"])}</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#progetti">Esplora i progetti</a>
-            <a class="btn" href="chi-sono/index.html">Chi sono →</a>
+            <a class="btn" href="chi-sono/index.html">Chi sono <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="metrics-grid" aria-label="Panoramica rapida">
@@ -338,7 +426,7 @@ def build_index(data: dict[str, Any]) -> str:
             <h2 id="about-strip-heading">Dal codice per gioco ai sistemi che uso tutti i giorni</h2>
             <p class="section-lead">Tre cose che raccontano come lavoro e da dove nascono i progetti che trovi qui sotto.</p>
           </div>
-          <a class="btn" href="chi-sono/index.html">Leggi il profilo completo →</a>
+          <a class="btn" href="chi-sono/index.html">Leggi il profilo completo <span aria-hidden="true">→</span></a>
         </div>
         <div class="about-strip-grid">
           {about_preview_cards}
@@ -364,7 +452,7 @@ def build_index(data: dict[str, Any]) -> str:
         <div class="section-header">
           <p class="section-kicker">Altri Progetti</p>
           <h2 id="archive-heading">Scuola, Hardware ESP32, GREST &amp; Primi Esperimenti</h2>
-          <p class="section-lead">Ogni progetto ha una sua pagina dedicata. La suite per eventi dal vivo (GREST, Realmong Us, BANS) è raggruppata insieme; gli ultimi due sono vecchi esperimenti di 3-4 anni fa.</p>
+          <p class="section-lead">Ogni progetto ha una sua pagina dedicata. La suite per eventi e giochi di gruppo (GREST, Realmong Us, BANS, Tombola Online) è raggruppata insieme; gli ultimi due sono vecchi esperimenti di 3-4 anni fa.</p>
         </div>
         <div class="filter-bar" id="archive-filters" role="group" aria-label="Filtra progetti per categoria">
           {"".join(filter_buttons)}
@@ -414,16 +502,31 @@ def build_about_page(data: dict[str, Any]) -> str:
         for item in about["life_items"]
     )
 
-    return f"""{render_head(f'Chi sono — {meta["name"]}', about["subtitle"], root_prefix)}
+    about_ld = {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": f"{SITE_URL}/chi-sono/",
+        "mainEntity": {
+            "@type": "Person",
+            "name": meta["name"],
+            "alternateName": f"@{meta['handle']}",
+            "jobTitle": meta["role"],
+            "description": about["subtitle"],
+            "url": f"{SITE_URL}/",
+            "sameAs": [meta["github_url"]],
+        },
+    }
+
+    return f"""{render_head(f'Chi sono — {meta["name"]}', about["subtitle"], root_prefix, page_path="chi-sono/", og_type="profile", json_ld=about_ld)}
 <body>
 {render_header(meta, root_prefix, active_nav="about")}
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="detail-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Percorso">
           <a href="{root_prefix}index.html">Home</a>
           <span aria-hidden="true">/</span>
-          <span>Chi sono</span>
+          <span aria-current="page">Chi sono</span>
         </nav>
 
         <div class="hero-badge"><span class="dot-live" aria-hidden="true"></span><span>{esc(meta["role"])}</span></div>
@@ -431,8 +534,8 @@ def build_about_page(data: dict[str, Any]) -> str:
         <p class="detail-subtitle">{esc(about["subtitle"])}</p>
 
         <div class="detail-actions">
-          <a class="btn btn-primary" href="{root_prefix}index.html#progetti">Vai ai progetti →</a>
-          <a class="btn" href="{esc(meta["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub (@{esc(meta["handle"])}) ↗</a>
+          <a class="btn btn-primary" href="{root_prefix}index.html#progetti">Vai ai progetti <span aria-hidden="true">→</span></a>
+          <a class="btn" href="{esc(meta["github_url"])}" target="_blank" rel="noopener noreferrer">GitHub (@{esc(meta["handle"])}) <span aria-hidden="true">↗</span></a>
           <a class="btn" href="mailto:{esc(meta["email"])}">Scrivimi via email</a>
         </div>
       </div>
@@ -471,7 +574,12 @@ def build_about_page(data: dict[str, Any]) -> str:
 """
 
 
-def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: dict[str, Any], next_proj: dict[str, Any]) -> str:
+def build_project_page(
+    data: dict[str, Any],
+    proj: dict[str, Any],
+    prev_proj: dict[str, Any],
+    next_proj: dict[str, Any],
+) -> str:
     meta = data["site_meta"]
     root_prefix = "../../"
     status_cls = status_pill_class(proj["status"])
@@ -479,15 +587,16 @@ def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: di
     action_btns: list[str] = []
     if proj.get("github_url"):
         action_btns.append(
-            f'<a class="btn btn-primary" href="{esc(proj["github_url"])}" target="_blank" rel="noopener noreferrer">Codice su GitHub ↗</a>'
+            f'<a class="btn btn-primary" href="{esc(proj["github_url"])}" target="_blank" rel="noopener noreferrer">Codice su GitHub <span aria-hidden="true">↗</span></a>'
         )
     if proj.get("live_url"):
-        live_cta = "Apri ClasseMorta (Login) ↗" if proj["slug"] == "scuola-spaggiari" else "Apri Live Demo ↗"
+        live_cta = "Apri ClasseMorta (Login)" if proj["slug"] == "scuola-spaggiari" else "Apri Live Demo"
         btn_cls = "btn btn-primary" if not proj.get("github_url") else "btn"
         action_btns.append(
-            f'<a class="{btn_cls}" href="{esc(proj["live_url"])}" target="_blank" rel="noopener noreferrer">{live_cta}</a>'
+            f'<a class="{btn_cls}" href="{esc(proj["live_url"])}" target="_blank" rel="noopener noreferrer">{live_cta} <span aria-hidden="true">↗</span></a>'
         )
-    action_btns.append(f'<a class="btn" href="{root_prefix}index.html#progetti">← Torna ai progetti</a>')
+    back_anchor = "progetti" if proj["tier"] == "flagship" else "archivio"
+    action_btns.append(f'<a class="btn" href="{root_prefix}index.html#{back_anchor}"><span aria-hidden="true">←</span> Torna ai progetti</a>')
 
     metrics_html = "".join(
         f'<div class="kpi-box"><div class="kpi-box-val">{esc(m["value"])}</div><div class="kpi-box-lbl">{esc(m["label"])}</div></div>'
@@ -513,14 +622,23 @@ def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: di
     tags_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in proj["tech_stack"])
 
     gallery_html = ""
+    og_image: str | None = None
+    og_image_alt: str | None = None
     if proj.get("images"):
-        figs = "".join(
-            f"""<figure class="gallery-figure">
-              <img src="{root_prefix}{esc(img["src"])}" alt="{esc(img["alt"])}" loading="lazy">
+        first_img = proj["images"][0]
+        og_image = first_img["src"]
+        og_image_alt = first_img["alt"]
+        fig_parts: list[str] = []
+        for img in proj["images"]:
+            dims = read_image_dimensions(img["src"])
+            dim_attrs = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
+            fig_parts.append(
+                f"""<figure class="gallery-figure">
+              <img src="{root_prefix}{esc(img["src"])}" alt="{esc(img["alt"])}"{dim_attrs} loading="lazy" decoding="async">
               <figcaption>{esc(img["caption"])}</figcaption>
             </figure>"""
-            for img in proj["images"]
-        )
+            )
+        figs = "".join(fig_parts)
         gallery_html = f"""<section class="section" aria-labelledby="gallery-heading">
       <div class="container">
         <p class="section-kicker">Output Reali</p>
@@ -529,18 +647,35 @@ def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: di
       </div>
     </section>"""
 
-    return f"""{render_head(f'{proj["title"]} — {meta["name"]}', proj["subtitle"], root_prefix)}
+    page_path = f"projects/{proj['slug']}/"
+    proj_ld: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode" if proj.get("github_url") else "CreativeWork",
+        "name": proj["title"],
+        "description": proj["subtitle"],
+        "url": f"{SITE_URL}/{page_path}",
+        "author": {
+            "@type": "Person",
+            "name": meta["name"],
+            "url": f"{SITE_URL}/",
+        },
+        "keywords": ", ".join(proj["tech_stack"]),
+    }
+    if proj.get("github_url"):
+        proj_ld["codeRepository"] = proj["github_url"]
+
+    return f"""{render_head(f'{proj["title"]} — {meta["name"]}', proj["subtitle"], root_prefix, page_path=page_path, og_type="article", og_image=og_image, og_image_alt=og_image_alt, json_ld=proj_ld)}
 <body>
 {render_header(meta, root_prefix)}
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="detail-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Percorso">
           <a href="{root_prefix}index.html">Home</a>
           <span aria-hidden="true">/</span>
-          <a href="{root_prefix}index.html#{'progetti' if proj['tier'] == 'flagship' else 'archivio'}">{'Progetti Principali' if proj['tier'] == 'flagship' else 'Altri Progetti'}</a>
+          <a href="{root_prefix}index.html#{back_anchor}">{'Progetti Principali' if proj['tier'] == 'flagship' else 'Altri Progetti'}</a>
           <span aria-hidden="true">/</span>
-          <span>{esc(proj["title"])}</span>
+          <span aria-current="page">{esc(proj["title"])}</span>
         </nav>
 
         <div class="card-meta">
@@ -568,7 +703,7 @@ def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: di
           <p class="section-kicker">Flusso Dati &amp; Componenti</p>
           <h2 id="arch-heading">Architettura del sistema</h2>
         </div>
-        <div class="diagram-wrap">
+        <div class="diagram-wrap" tabindex="0" role="region" aria-label="Diagramma architetturale scorrevole di {esc(proj['title'])}">
           {diagram_svg}
         </div>
       </div>
@@ -595,14 +730,16 @@ def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: di
         <div>
           <p class="section-kicker">Sotto il cofano</p>
           <h2 class="evidence-heading">Moduli e file chiave</h2>
-          <table class="evidence-table">
-            <thead>
-              <tr><th>Modulo / File</th><th>Responsabilità</th></tr>
-            </thead>
-            <tbody>
-              {evidence_rows}
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table class="evidence-table">
+              <thead>
+                <tr><th>Modulo / File</th><th>Responsabilità</th></tr>
+              </thead>
+              <tbody>
+                {evidence_rows}
+              </tbody>
+            </table>
+          </div>
 
           <p class="section-kicker stack-kicker">Stack Tecnologico</p>
           <div class="tag-row">
@@ -635,10 +772,10 @@ def build_project_page(data: dict[str, Any], proj: dict[str, Any], prev_proj: di
 
 def build_404(data: dict[str, Any]) -> str:
     meta = data["site_meta"]
-    return f"""{render_head(f'Pagina non trovata — {meta["name"]}', "Pagina non trovata", "/")}
+    return f"""{render_head(f'Pagina non trovata — {meta["name"]}', "Pagina non trovata", "/", noindex=True)}
 <body>
 {render_header(meta, "/")}
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="container">
         <p class="section-kicker">404</p>
@@ -653,6 +790,25 @@ def build_404(data: dict[str, Any]) -> str:
   </main>
 {render_footer(meta, "/")}
 """
+
+
+def build_sitemap(projects: list[dict[str, Any]]) -> str:
+    urls = [
+        f"{SITE_URL}/",
+        f"{SITE_URL}/chi-sono/",
+        *[f"{SITE_URL}/projects/{p['slug']}/" for p in projects],
+    ]
+    entries = "\n".join(f"  <url><loc>{esc(u)}</loc></url>" for u in urls)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}\n"
+        "</urlset>\n"
+    )
+
+
+def build_robots() -> str:
+    return f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
 
 
 def main() -> None:
@@ -683,7 +839,10 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    print(f"Built index.html, chi-sono/index.html, 404.html, and {n} project pages.")
+    (ROOT / "sitemap.xml").write_text(build_sitemap(projects), encoding="utf-8")
+    (ROOT / "robots.txt").write_text(build_robots(), encoding="utf-8")
+
+    print(f"Built index.html, chi-sono/index.html, 404.html, sitemap.xml, robots.txt, and {n} project pages.")
 
 
 if __name__ == "__main__":

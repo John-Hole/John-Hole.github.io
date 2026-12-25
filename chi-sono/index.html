@@ -5,13 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chi sono — Giovanni Buco</title>
   <meta name="description" content="17 anni, studente di Informatica all&#x27;ITTS &quot;A. Volta&quot; di Perugia, smanettone curioso con un debole per l&#x27;AI applicata, l&#x27;hardware e i progetti che funzionano davvero.">
+  <meta name="author" content="Giovanni Buco">
+  <link rel="canonical" href="https://john-hole.github.io/chi-sono/">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Giovanni Buco — Portfolio">
+  <meta property="og:title" content="Chi sono — Giovanni Buco">
+  <meta property="og:description" content="17 anni, studente di Informatica all&#x27;ITTS &quot;A. Volta&quot; di Perugia, smanettone curioso con un debole per l&#x27;AI applicata, l&#x27;hardware e i progetti che funzionano davvero.">
+  <meta property="og:url" content="https://john-hole.github.io/chi-sono/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Chi sono — Giovanni Buco">
+  <meta name="twitter:description" content="17 anni, studente di Informatica all&#x27;ITTS &quot;A. Volta&quot; di Perugia, smanettone curioso con un debole per l&#x27;AI applicata, l&#x27;hardware e i progetti che funzionano davvero.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161614'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF9F6'%3EJB%3C/text%3E%3C/svg%3E">
-  <script>try{var c=localStorage.getItem("color-scheme");document.querySelector('meta[name="color-scheme"]').content=(c==="dark"||c==="light")?c:"light";}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");try{var c=localStorage.getItem("color-scheme");var m=(c==="dark"||c==="light")?c:"light";document.querySelector('meta[name="color-scheme"]').content=m;document.documentElement.dataset.theme=m;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://john-hole.github.io/chi-sono/", "mainEntity": {"@type": "Person", "name": "Giovanni Buco", "alternateName": "@John-Hole", "jobTitle": "Studente di Informatica & Builder", "description": "17 anni, studente di Informatica all'ITTS \"A. Volta\" di Perugia, smanettone curioso con un debole per l'AI applicata, l'hardware e i progetti che funzionano davvero.", "url": "https://john-hole.github.io/", "sameAs": ["https://github.com/John-Hole"]}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Vai al contenuto principale</a>
@@ -21,7 +35,7 @@
         <span>Giovanni Buco</span>
         <span class="brand-handle">@John-Hole</span>
       </a>
-      <nav aria-label="Navigazione principale">
+      <nav id="primary-nav" class="site-nav" aria-label="Navigazione principale">
         <ul class="nav-links">
           <li><a href="../chi-sono/index.html" aria-current="page">Chi sono</a></li>
           <li><a href="../index.html#progetti">Progetti</a></li>
@@ -30,21 +44,24 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-sm" href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <button id="theme-toggle" class="btn btn-sm theme-toggle" type="button" aria-label="Cambia tema chiaro o scuro">
-          <span class="when-light">◐ Dark</span>
-          <span class="when-dark">☀ Light</span>
+        <a class="btn btn-sm" href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button id="theme-toggle" class="btn btn-sm theme-toggle" type="button" aria-pressed="false" aria-label="Passa al tema scuro">
+          <span class="when-light"><span aria-hidden="true">◐</span> Dark</span>
+          <span class="when-dark"><span aria-hidden="true">☀</span> Light</span>
+        </button>
+        <button id="nav-toggle" class="btn btn-sm nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Apri menu di navigazione">
+          <span aria-hidden="true">☰</span> Menu
         </button>
       </div>
     </div>
   </header>
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="detail-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Percorso">
           <a href="../index.html">Home</a>
           <span aria-hidden="true">/</span>
-          <span>Chi sono</span>
+          <span aria-current="page">Chi sono</span>
         </nav>
 
         <div class="hero-badge"><span class="dot-live" aria-hidden="true"></span><span>Studente di Informatica &amp; Builder</span></div>
@@ -52,8 +69,8 @@
         <p class="detail-subtitle">17 anni, studente di Informatica all&#x27;ITTS &quot;A. Volta&quot; di Perugia, smanettone curioso con un debole per l&#x27;AI applicata, l&#x27;hardware e i progetti che funzionano davvero.</p>
 
         <div class="detail-actions">
-          <a class="btn btn-primary" href="../index.html#progetti">Vai ai progetti →</a>
-          <a class="btn" href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (@John-Hole) ↗</a>
+          <a class="btn btn-primary" href="../index.html#progetti">Vai ai progetti <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (@John-Hole) <span aria-hidden="true">↗</span></a>
           <a class="btn" href="mailto:giovannibuco2020@gmail.com">Scrivimi via email</a>
         </div>
       </div>
@@ -115,7 +132,7 @@
       <div class="footer-links">
         <a href="../chi-sono/index.html">Chi sono</a>
         <a href="mailto:giovannibuco2020@gmail.com">giovannibuco2020@gmail.com</a>
-        <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) ↗</a>
+        <a href="https://github.com/John-Hole" target="_blank" rel="noopener noreferrer">GitHub (John-Hole) <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </footer>
